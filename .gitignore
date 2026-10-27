@@ -38,3 +38,9 @@ run/
 **/src/generated/**/.cache/
 repo/
 !**/src/**/repo/
+
+### Logs & Dumps ###
+*.log
+*.hprof
+hs_err_pid*
+
