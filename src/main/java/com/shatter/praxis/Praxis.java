@@ -19,14 +19,6 @@ public class Praxis {
         modEventBus.addListener(this::onNewDatapackRegistry);
         PraxisSkills.SKILLS.register(modEventBus);
         PraxisAttachments.ATTACHMENTS.register(modEventBus);
-
-        //LOG
-        modEventBus.addListener((net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent e) ->
-            e.enqueueWork(() -> {
-                System.out.println("Praxis: " + PraxisRegistries.SKILL_REGISTRY.size() + " skills registradas");
-                PraxisRegistries.SKILL_REGISTRY.keySet()
-                        .forEach(id -> System.out.println(" - " + id));
-            }));
     }
 
     private void onNewRegistry(NewRegistryEvent event) {

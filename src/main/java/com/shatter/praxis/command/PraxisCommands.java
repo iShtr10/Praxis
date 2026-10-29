@@ -7,7 +7,6 @@ import com.shatter.praxis.skill.Skill;
 import com.shatter.praxis.skill.SkillDefinition;
 import com.shatter.praxis.skill.SkillManager;
 import net.minecraft.ChatFormatting;
-import net.minecraft.commands.CommandSource;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;

@@ -28,9 +28,6 @@ import net.neoforged.neoforge.event.level.BlockEvent;
 @EventBusSubscriber(modid =Praxis.MOD_ID)
 public class BlockBreakXpHandler {
 
-    //Placeholder para pruebas
-    private static final long MINING_XP_PER_BLOCK = 10;
-
     @SubscribeEvent
     public static void onBlockBreak(BlockEvent.BreakEvent event) {
         if (!(event.getPlayer() instanceof ServerPlayer player)) return;
