@@ -10,12 +10,12 @@ public class PraxisSkills {
     public static final DeferredRegister<Skill> SKILLS =
             DeferredRegister.create(PraxisRegistries.SKILL_KEY, Praxis.MOD_ID);
 
-    public static final DeferredHolder<Skill, Skill> MINING = SKILLS.register("mining", Skill::new);
-    public static final DeferredHolder<Skill, Skill> WOODCUTTING = SKILLS.register("woodcutting", Skill::new);
-    public static final DeferredHolder<Skill, Skill> FARMING = SKILLS.register("farming", Skill::new);
-    public static final DeferredHolder<Skill, Skill> COMBAT = SKILLS.register("combat", Skill::new);
-    public static final DeferredHolder<Skill, Skill> FISHING = SKILLS.register("fishing", Skill::new);
-    public static final DeferredHolder<Skill, Skill> EXPLORATION = SKILLS.register("exploration", Skill::new);
-    public static final DeferredHolder<Skill, Skill> PROTECTION = SKILLS.register("protection", Skill::new);
-    public static final DeferredHolder<Skill, Skill> ARCHERY = SKILLS.register("archery", Skill::new);
+    public static final DeferredHolder<Skill, Skill> MINING         = SKILLS.register("mining",         () -> new Skill(0x2EC4B6));
+    public static final DeferredHolder<Skill, Skill> WOODCUTTING    = SKILLS.register("woodcutting",    () -> new Skill(0xB5793C));
+    public static final DeferredHolder<Skill, Skill> FARMING        = SKILLS.register("farming",        () -> new Skill(0x7BC043));
+    public static final DeferredHolder<Skill, Skill> COMBAT         = SKILLS.register("combat",         () -> new Skill(0xE0483E));
+    public static final DeferredHolder<Skill, Skill> FISHING        = SKILLS.register("fishing",        () -> new Skill(0x3DB8E8));
+    public static final DeferredHolder<Skill, Skill> EXPLORATION    = SKILLS.register("exploration",    () -> new Skill(0xE8B93A));
+    public static final DeferredHolder<Skill, Skill> PROTECTION     = SKILLS.register("protection",     () -> new Skill(0x4A6FE3));
+    public static final DeferredHolder<Skill, Skill> ARCHERY        = SKILLS.register("archery",        () -> new Skill(0xB06AE8));
 }
