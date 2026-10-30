@@ -26,6 +26,11 @@ public final class XpNotifier {
     private XpNotifier() {}
 
     public static void show(ServerPlayer player, Skill skill) {
+
+        boolean max = SkillManager.isMaxLevel(player, skill);
+        long next = SkillManager.getNextLevelXp(player, skill);
+        if (!max && next < 0) return;
+
         long now = player.level().getGameTime();
         Map<ResourceLocation, Long> shown =
                 LAST_SHOWN.computeIfAbsent(player.getUUID(), id -> new HashMap<>());
@@ -34,17 +39,21 @@ public final class XpNotifier {
         if (last != null && now - last < COOLDOWN_TICKS) return;
         shown.put(skill.getId(), now);
 
-        MutableComponent message = Component.translatable("message.praxis.xp",
-                skill.getDisplayName(),
-                SkillManager.getXp(player, skill),
-                SkillManager.getLevel(player, skill))
-                .withStyle(ChatFormatting.GRAY);
+        long xp = SkillManager.getXp(player, skill);
+        int level = SkillManager.getLevel(player, skill);
 
-        if (SkillManager.isMaxLevel(player, skill)) {
-
+        MutableComponent message;
+        if (max) {
+            message = Component.translatable("message.praxis.xp_max",
+                            skill.getDisplayName(), xp, level)
+                    .withStyle(ChatFormatting.GRAY);
             message.append(Component.literal(" | ").withStyle(ChatFormatting.GRAY))
                     .append(Component.translatable("skill.praxis.max_level")
                             .withStyle(ChatFormatting.GOLD));
+        } else {
+            message = Component.translatable("message.praxis.xp",
+                            skill.getDisplayName(), xp, next, level)
+                    .withStyle(ChatFormatting.GRAY);
         }
 
         player.displayClientMessage(message, true);

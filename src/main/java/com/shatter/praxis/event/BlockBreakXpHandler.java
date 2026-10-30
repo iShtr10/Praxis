@@ -3,6 +3,7 @@ package com.shatter.praxis.event;
 import com.shatter.praxis.Praxis;
 import com.shatter.praxis.registry.PraxisSkills;
 import com.shatter.praxis.skill.MiningXp;
+import com.shatter.praxis.skill.WoodcuttingXp;
 import com.shatter.praxis.skill.SkillManager;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
@@ -19,6 +20,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.common.ItemAbilities;
+import net.neoforged.neoforge.common.ItemAbility;
 import net.neoforged.neoforge.event.level.BlockEvent;
 
 @EventBusSubscriber(modid =Praxis.MOD_ID)
@@ -30,16 +32,23 @@ public class BlockBreakXpHandler {
         if (player.isCreative()) return;
 
         ItemStack tool = player.getMainHandItem();
+        BlockState state = event.getState();
 
         //Pico en mano y bloque minable con pico
         if (tool.canPerformAction(ItemAbilities.PICKAXE_DIG)
                 && !hasSilkTouch(player, tool)
                 && event.getLevel() instanceof ServerLevel level) {
 
-            BlockState state = event.getState();
             long xp = MiningXp.xpFor(event.getState());
             if (xp > 0 && !dropsItself(level, event.getPos(), state, player, tool)) {
                 SkillManager.awardXp(player, PraxisSkills.MINING.get(), xp);
+            }
+        }
+
+        if (tool.canPerformAction(ItemAbilities.AXE_DIG)) {
+            long xp = WoodcuttingXp.xpFor(state);
+            if (xp > 0) {
+                SkillManager.awardXp(player, PraxisSkills.WOODCUTTING.get(), xp);
             }
         }
     }

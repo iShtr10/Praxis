@@ -30,6 +30,16 @@ public class SkillManager {
         return def != null && getXp(player, skill) >= def.maxXp();
     }
 
+    public static long getNextLevelXp(Player player, Skill skill) {
+        SkillDefinition def = getDefinition(player, skill);
+        if (def == null) return -1L;
+
+        int level = def.levelForXp(getXp(player, skill));
+        if (level >= def.maxLevel()) return -1L;
+
+        return def.xpForLevel(level + 1);
+    }
+
     public static void addXp(ServerPlayer player, Skill skill, long amount) {
         SkillDefinition def = getDefinition(player, skill);
         if (def == null) return;

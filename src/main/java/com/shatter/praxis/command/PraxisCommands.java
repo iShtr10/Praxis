@@ -43,9 +43,12 @@ public class PraxisCommands {
             if (player != null) {
                 SkillDefinition def = SkillManager.getDefinition(player, skill);
                 String max = def == null ? "?" : String.valueOf(def.maxLevel());
+                long next = SkillManager.getNextLevelXp(player, skill);
+                String xp = SkillManager.getXp(player, skill) + (next < 0 ? " (Max)" : " / " + next);
+
                 line.append(Component.literal(
-                        " | Level: " + SkillManager.getLevel(player, skill) + "/" + max
-                                + " | XP: " + SkillManager.getXp(player, skill))
+                        " | XP: " + xp
+                                + " | Level: " + SkillManager.getLevel(player, skill) + "/" + max)
                         .withStyle(ChatFormatting.GRAY));
             }
 
