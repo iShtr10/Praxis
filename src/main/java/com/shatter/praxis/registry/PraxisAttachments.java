@@ -2,6 +2,7 @@ package com.shatter.praxis.registry;
 
 import com.shatter.praxis.Praxis;
 import com.shatter.praxis.skill.PlayerSkills;
+import com.shatter.praxis.skill.KillCounters;
 import net.neoforged.neoforge.attachment.AttachmentType;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
@@ -19,5 +20,12 @@ public class PraxisAttachments {
                             .serialize(PlayerSkills.CODEC)      // se guarda con el jugador
                             .copyOnDeath()                      // sobreescribe a la muerte
                             .sync(PlayerSkills.STREAM_CODEC)    // se envia al cliente
+                            .build());
+
+    public static final Supplier<AttachmentType<KillCounters>> KILL_COUNTERS =
+            ATTACHMENTS.register("kill_counters", () ->
+                    AttachmentType.builder(() -> new KillCounters())
+                            .serialize(KillCounters.CODEC)      // se guarda con el jugador
+                            .copyOnDeath()                      // sobreescribe a la muerte// se envia al cliente
                             .build());
 }
