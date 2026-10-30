@@ -39,4 +39,10 @@ public class SkillManager {
         skills.setXp(skill, newXp);
         player.setData(PraxisAttachments.PLAYER_SKILLS, skills);
     }
+
+    public static void awardXp(ServerPlayer player, Skill skill, long amount) {
+        if (amount <= 0) return;
+        addXp(player, skill, amount);
+        XpNotifier.show(player, skill);
+    }
 }

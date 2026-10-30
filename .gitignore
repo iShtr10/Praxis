@@ -43,4 +43,5 @@ repo/
 *.log
 *.hprof
 hs_err_pid*
+repomix-output.xml
 

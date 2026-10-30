@@ -8,5 +8,6 @@
   "skill.praxis.protection": "Protection",
   "skill.praxis.archery": "Archery",
 
-  "skill.praxis.max_level": "Max Level"
+  "skill.praxis.max_level": "Max Level",
+  "message.praxis.xp": "%1$s | XP: %2$s | Level: %3$s"
 }
