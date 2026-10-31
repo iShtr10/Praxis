@@ -63,7 +63,7 @@ Eight skills are registered: Mining, Woodcutting, Farming, Combat, Fishing, Expl
 **Exploration**
 
 - Discovering a biome for the first time grants XP: 50% more in the Nether and double in the End. Biomes from other mods count too.
-- Every 100 m traveled grants XP, counting walking, sneaking, sprinting, horse and boat. Walking in water, swimming, minecarts and elytra do not count.
+- Every 100 m traveled grants XP, counting walking, sneaking & sprinting. Walking in water, swimming, horses, boats, minecarts & elytra do not count.
 - Counted speed is capped, so fast vehicles do not out-earn sprinting.
 - Distance traveled before the mod was installed is not counted.
 

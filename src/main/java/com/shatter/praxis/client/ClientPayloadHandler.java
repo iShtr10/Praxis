@@ -8,7 +8,6 @@ public final class ClientPayloadHandler {
     private ClientPayloadHandler() {}
 
     public static void handleKillLimit(KillLimitPayload payload, IPayloadContext context) {
-        System.out.println("[Praxis] (cliente) recibido: " + payload.entityType() + " " + payload.remainingTicks());
         KillLimitHud.start(payload.entityType(), payload.remainingTicks());
     }
 }
