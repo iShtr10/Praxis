@@ -4,7 +4,6 @@ import com.shatter.praxis.Praxis;
 import com.shatter.praxis.registry.PraxisSkills;
 import com.shatter.praxis.skill.ProtectionXp;
 import com.shatter.praxis.skill.SkillManager;
-import net.minecraft.client.multiplayer.chat.report.ReportEnvironment;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.monster.Enemy;
 import net.neoforged.bus.api.SubscribeEvent;
