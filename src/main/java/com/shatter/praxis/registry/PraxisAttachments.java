@@ -1,6 +1,7 @@
 package com.shatter.praxis.registry;
 
 import com.shatter.praxis.Praxis;
+import com.shatter.praxis.skill.ExplorationData;
 import com.shatter.praxis.skill.PlayerSkills;
 import com.shatter.praxis.skill.KillCounters;
 import com.shatter.praxis.skill.XpRemainders;
@@ -34,6 +35,13 @@ public class PraxisAttachments {
             ATTACHMENTS.register("xp_remainders", () ->
                     AttachmentType.builder(() -> new XpRemainders())
                             .serialize(XpRemainders.CODEC)
+                            .copyOnDeath()
+                            .build());
+
+    public static final Supplier<AttachmentType<ExplorationData>> EXPLORATION_DATA =
+            ATTACHMENTS.register("exploration_data", () ->
+                    AttachmentType.builder(() -> new ExplorationData())
+                            .serialize(ExplorationData.CODEC)
                             .copyOnDeath()
                             .build());
 }
