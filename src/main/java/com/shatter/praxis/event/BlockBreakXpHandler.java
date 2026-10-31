@@ -3,14 +3,12 @@ package com.shatter.praxis.event;
 import com.shatter.praxis.Praxis;
 import com.shatter.praxis.registry.PraxisSkills;
 import com.shatter.praxis.skill.MiningXp;
-import com.shatter.praxis.skill.Skill;
+import com.shatter.praxis.skill.WoodcuttingXp;
+import com.shatter.praxis.skill.FarmingXp;
 import com.shatter.praxis.skill.SkillManager;
-import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.core.Holder;
-import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.Item;
@@ -34,35 +32,30 @@ public class BlockBreakXpHandler {
         if (player.isCreative()) return;
 
         ItemStack tool = player.getMainHandItem();
+        BlockState state = event.getState();
 
         //Pico en mano y bloque minable con pico
         if (tool.canPerformAction(ItemAbilities.PICKAXE_DIG)
                 && !hasSilkTouch(player, tool)
                 && event.getLevel() instanceof ServerLevel level) {
 
-            BlockState state = event.getState();
             long xp = MiningXp.xpFor(event.getState());
             if (xp > 0 && !dropsItself(level, event.getPos(), state, player, tool)) {
-                giveXp(player, PraxisSkills.MINING.get(), xp);
+                SkillManager.awardXp(player, PraxisSkills.MINING.get(), xp);
             }
         }
-    }
 
-    private static void giveXp(ServerPlayer player, Skill skill, long amount) {
-        SkillManager.addXp(player, skill, amount);
-
-        MutableComponent message = Component.empty()
-                .append(skill.getDisplayName())
-                .append(Component.literal(
-                        " | XP: " + SkillManager.getXp(player, skill)
-                        + " | Nivel: " + SkillManager.getLevel(player, skill))
-                        .withStyle(ChatFormatting.GRAY));
-
-        if (SkillManager.isMaxLevel(player, skill)) {
-            message.append(Component.literal(" (MAX)").withStyle(ChatFormatting.GOLD));
+        if (tool.canPerformAction(ItemAbilities.AXE_DIG)) {
+            long xp = WoodcuttingXp.xpFor(state);
+            if (xp > 0) {
+                SkillManager.awardXp(player, PraxisSkills.WOODCUTTING.get(), xp);
+            }
         }
 
-        player.displayClientMessage(message, true);
+        long farmingXp = FarmingXp.cropXp(state);
+        if (farmingXp > 0) {
+            SkillManager.awardXp(player, PraxisSkills.FARMING.get(), farmingXp);
+        }
     }
 
     /*

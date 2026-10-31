@@ -4,6 +4,7 @@ import com.shatter.praxis.registry.PraxisAttachments;
 import com.shatter.praxis.registry.PraxisRegistries;
 import com.shatter.praxis.registry.PraxisSkills;
 import com.shatter.praxis.skill.SkillDefinition;
+import com.shatter.praxis.network.PraxisNetwork;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.registries.NewRegistryEvent;
@@ -17,6 +18,7 @@ public class Praxis {
     public Praxis(IEventBus modEventBus) {
         modEventBus.addListener(this::onNewRegistry);
         modEventBus.addListener(this::onNewDatapackRegistry);
+        modEventBus.addListener(PraxisNetwork::register);
         PraxisSkills.SKILLS.register(modEventBus);
         PraxisAttachments.ATTACHMENTS.register(modEventBus);
     }

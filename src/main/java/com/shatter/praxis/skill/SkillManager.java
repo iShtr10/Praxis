@@ -30,6 +30,16 @@ public class SkillManager {
         return def != null && getXp(player, skill) >= def.maxXp();
     }
 
+    public static long getNextLevelXp(Player player, Skill skill) {
+        SkillDefinition def = getDefinition(player, skill);
+        if (def == null) return -1L;
+
+        int level = def.levelForXp(getXp(player, skill));
+        if (level >= def.maxLevel()) return -1L;
+
+        return def.xpForLevel(level + 1);
+    }
+
     public static void addXp(ServerPlayer player, Skill skill, long amount) {
         SkillDefinition def = getDefinition(player, skill);
         if (def == null) return;
@@ -38,5 +48,20 @@ public class SkillManager {
         long newXp = Math.min(skills.getXp(skill) + amount, def.maxXp());
         skills.setXp(skill, newXp);
         player.setData(PraxisAttachments.PLAYER_SKILLS, skills);
+    }
+
+    public static void awardXp(ServerPlayer player, Skill skill, long amount) {
+        if (amount <= 0) return;
+        addXp(player, skill, amount);
+        XpNotifier.show(player, skill);
+    }
+
+    public static void awardMilliXp(ServerPlayer player, Skill skill, long milliXp) {
+        if (milliXp <= 0) return;
+
+        long whole = player.getData(PraxisAttachments.XP_REMAINDERS).add(skill, milliXp);
+        if (whole > 0) {
+            awardXp(player, skill, whole);
+        }
     }
 }
