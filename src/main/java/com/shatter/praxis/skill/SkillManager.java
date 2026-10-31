@@ -55,4 +55,13 @@ public class SkillManager {
         addXp(player, skill, amount);
         XpNotifier.show(player, skill);
     }
+
+    public static void awardMilliXp(ServerPlayer player, Skill skill, long milliXp) {
+        if (milliXp <= 0) return;
+
+        long whole = player.getData(PraxisAttachments.XP_REMAINDERS).add(skill, milliXp);
+        if (whole > 0) {
+            awardXp(player, skill, whole);
+        }
+    }
 }
