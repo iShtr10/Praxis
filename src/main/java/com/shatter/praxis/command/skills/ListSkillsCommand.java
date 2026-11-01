@@ -38,12 +38,18 @@ public final class ListSkillsCommand {
                 SkillDefinition def = SkillManager.getDefinition(player, skill);
                 String max = def == null ? "?" : String.valueOf(def.maxLevel());
                 long next = SkillManager.getNextLevelXp(player, skill);
-                String xp = SkillManager.getXp(player, skill) + (next < 0 ? " (Max)" : " / " + next);
+
+                line.append(Component.literal(" | ").withStyle(ChatFormatting.GRAY));
+
+                if (SkillManager.isMaxLevel(player, skill)) {
+                    line.append(Component.literal("Max").withStyle(ChatFormatting.GOLD));
+                }else {
+                    String xp = SkillManager.getXp(player, skill) + (next < 0 ? "" : " / " + next);
+                    line.append(Component.literal("XP: " + xp).withStyle(ChatFormatting.WHITE));
+                }
 
                 line.append(Component.literal(
-                                " | XP: " + xp
-                                        + " | Level: " + SkillManager.getLevel(player, skill) + "/" + max)
-                        .withStyle(ChatFormatting.GRAY));
+                        " | Level: " + SkillManager.getLevel(player, skill) + "/" + max).withStyle(ChatFormatting.GRAY));
             }
 
             source.sendSuccess(() -> line, false);

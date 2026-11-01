@@ -14,6 +14,6 @@ public class PraxisCommands {
     public static void onRegisterCommands(RegisterCommandsEvent event) {
         event.getDispatcher().register(
                 Commands.literal("praxis")
-                        .then(SkillComand.build()));
+                        .then(SkillsCommand.build()));
     }
 }

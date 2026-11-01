@@ -24,9 +24,11 @@ public final class CommandTargets {
     public static <T extends ArgumentBuilder<CommandSourceStack, T>> T withTargets(
             T node, TargetedCommand command) {
         node.executes(context ->
-                command.run(context, list.of(context.getSource().getPlayerOrException())));
-        node.then(Commands.argument("targets", EntityArgument,players())
+                command.run(context, List.of(context.getSource().getPlayerOrException())));
+        node.then(Commands.argument("targets", EntityArgument.players())
                 .executes(context ->
-                        command,run(context, EntityArgument,getPlayers(context, "targets"))));
+                        command.run(context, EntityArgument.getPlayers(context, "targets"))));
+
+        return node;
     }
 }
