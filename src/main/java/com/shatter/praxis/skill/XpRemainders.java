@@ -34,4 +34,11 @@ public class XpRemainders {
         remainders.put(id, (int) (total % UNITS_PER_XP));
         return total / UNITS_PER_XP;
     }
+
+    //Descarta los decimales acumulados por una skill.
+    //Al ejecutar el comando /praxis skills <skill> reset
+    //se ejecuta esta funcion.
+    public void clear(Skill skill) {
+        remainders.remove(skill.getId());
+    }
 }

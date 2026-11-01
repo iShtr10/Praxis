@@ -64,4 +64,44 @@ public class SkillManager {
             awardXp(player, skill, whole);
         }
     }
+
+    /*
+     Metodos usados por los comandos de /praxis
+     No pasan por awardXp: no muestran mensaje ni cuentan como XP ganada en juego.
+     */
+
+    // Fija la XP exacta, recortada entre 0 y la XP del nivel maximo
+    public static void setXp(ServerPlayer player, Skill skill, long xp) {
+        SkillDefinition def = getDefinition(player, skill);
+        if (def == null) return;
+
+        PlayerSkills skills = player.getData(PraxisAttachments.PLAYER_SKILLS);
+        skills.setXp(skill, Math.max(0L, Math.min(xp, def.maxXp())));
+        player.setData(PraxisAttachments.PLAYER_SKILLS, skills);
+    }
+
+    // Deja la skill justo en el umbral del nivel pedido (recortado entre 0 y max_level)
+    public static void setLevel(ServerPlayer player, Skill skill, int level) {
+        SkillDefinition def = getDefinition(player, skill);
+        if (def == null) return;
+
+        int clamped = Math.max(0, Math.min(level, def.maxLevel()));
+        setXp(player, skill, def.xpForLevel(clamped));
+    }
+
+    public static void setMax(ServerPlayer player, Skill skill) {
+        SkillDefinition def = getDefinition(player, skill);
+        if (def == null) return;
+
+        setXp(player, skill, def.maxXp());
+    }
+
+    // XP en 0 y tambien se descartan los decimales acumulados (milesimas) de esa skill
+    public static void resetSkill(ServerPlayer player, Skill skill) {
+        setXp(player, skill, 0L);
+
+        XpRemainders remainders = player.getData(PraxisAttachments.XP_REMAINDERS);
+        remainders.clear(skill);
+        player.setData(PraxisAttachments.XP_REMAINDERS, remainders);
+    }
 }
