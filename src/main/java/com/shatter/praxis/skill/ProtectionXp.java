@@ -1,7 +1,5 @@
 package com.shatter.praxis.skill;
 
-import java.util.Properties;
-
 public final class ProtectionXp {
 
     public static final long XP_PER_DAMAGE = 1;

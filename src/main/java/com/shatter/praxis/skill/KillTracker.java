@@ -60,14 +60,13 @@ public final class KillTracker {
     }
 
     @SubscribeEvent
-    public static void onlogin(PlayerEvent.PlayerLoggedInEvent event) {
+    public static void onLogin(PlayerEvent.PlayerLoggedInEvent event) {
         if (!(event.getEntity() instanceof ServerPlayer player)) return;
 
         long now = player.level().getGameTime();
         player.getData(PraxisAttachments.KILL_COUNTERS).asMap().forEach((id, counter) -> {
             if (counter.penaltyUntil() > now) {
                 int remaining = (int) (counter.penaltyUntil() - now);
-                System.out.println("[Praxis] (servidor] reenviando penalizacion: " + id + " " + remaining);
                 PacketDistributor.sendToPlayer(player, new KillLimitPayload(id, remaining));
             }
         });
