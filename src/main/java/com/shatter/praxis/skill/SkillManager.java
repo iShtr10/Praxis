@@ -87,8 +87,19 @@ public class SkillManager {
         if (def == null) return;
 
         PlayerSkills skills = player.getData(PraxisAttachments.PLAYER_SKILLS);
-        skills.setXp(skill, Math.max(0L, Math.min(xp, def.maxXp())));
+        long oldXp = skills.getXp(skill);
+        long newXp = Math.min(0L, Math.min(xp, def.maxXp()));
+        skills.setXp(skill, newXp);
         player.setData(PraxisAttachments.PLAYER_SKILLS, skills);
+
+        /*
+         * Recalcula los buffos al usar el comando setLevel, setMax & resetSkill.
+         * Sin esto los buffos quedan desactualizados
+         * hasta que se llame a refresh en otro momento
+         */
+        if (def.levelForXp(newXp) != def.levelForXp(oldXp)) {
+            BuffManager.refresh(player);
+        }
     }
 
     // Deja la skill justo en el umbral del nivel pedido (recortado entre 0 y max_level)

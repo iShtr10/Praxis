@@ -2,7 +2,6 @@ package com.shatter.praxis.event;
 
 import com.shatter.praxis.Praxis;
 import com.shatter.praxis.buff.BuffManager;
-import net.minecraft.client.multiplayer.chat.report.ReportEnvironment;
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
