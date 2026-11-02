@@ -9,7 +9,7 @@ You get better by doing: the player levels up skills through play, and (planned)
 ## Target version
 
 - Minecraft 1.21.1
-- NeoForge (see `gradle.properties` for the exact version)
+- NeoForge 21.1.264
 - Java 21
 
 ## Features
