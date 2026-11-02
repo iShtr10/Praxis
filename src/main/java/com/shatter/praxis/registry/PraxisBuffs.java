@@ -2,9 +2,12 @@ package com.shatter.praxis.registry;
 
 import com.shatter.praxis.Praxis;
 import com.shatter.praxis.buff.AttributeBuff;
+import com.shatter.praxis.buff.BreakSpeedBuff;
 import com.shatter.praxis.buff.Buff;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.neoforged.neoforge.common.ItemAbilities;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
