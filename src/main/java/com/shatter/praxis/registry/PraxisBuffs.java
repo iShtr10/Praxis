@@ -28,4 +28,16 @@ public class PraxisBuffs {
                     Attributes.LUCK,
                     AttributeModifier.Operation.ADD_VALUE,
                     LUCK_PER_PERCENT * 100.0));
+
+    // Mining: pico en la mano y bloque minable con pico
+    public static final DeferredHolder<Buff, BreakSpeedBuff> MINING_SPEED =
+            BUFFS.register("mining_speed", () -> new BreakSpeedBuff(
+                    ItemAbilities.PICKAXE_DIG,
+                    BlockTags.MINEABLE_WITH_PICKAXE));
+
+    // Woodcutting: hacha en la mano y bloque del tag de hacha
+    public static final DeferredHolder<Buff, BreakSpeedBuff> WOODCUTTING_SPEED =
+            BUFFS.register("woodcutting_speed", () -> new BreakSpeedBuff(
+                    ItemAbilities.AXE_DIG,
+                    BlockTags.MINEABLE_WITH_AXE));
 }
