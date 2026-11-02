@@ -1,5 +1,13 @@
 {
   "max_level": 10,
   "base": 100.0,
-  "exponent": 2.2
+  "exponent": 2.2,
+  "buffs": [
+    {
+      "buff": "praxis:movement_speed",
+      "values": [0.005, 0.01, 0.02, 0.03, 0.04, 0.05, 0.07, 0.10, 0.12, 0.15],
+      "extra_per_level": 0.01,
+      "cap": 0.40
+    }
+  ]
 }

@@ -45,4 +45,4 @@ repo/
 hs_err_pid*
 repomix-output.xml
 .repomixignore
-
+.planning/
