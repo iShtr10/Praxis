@@ -47,7 +47,7 @@ public class SkillManager {
 
         PlayerSkills skills = player.getData(PraxisAttachments.PLAYER_SKILLS);
         long oldXp = skills.getXp(skill);
-        long newXp = Math.min(skills.getXp(skill) + amount, def.maxXp());
+        long newXp = Math.max(0L, Math.min(oldXp + amount, def.maxXp()));
         skills.setXp(skill, newXp);
         player.setData(PraxisAttachments.PLAYER_SKILLS, skills);
 
@@ -88,7 +88,7 @@ public class SkillManager {
 
         PlayerSkills skills = player.getData(PraxisAttachments.PLAYER_SKILLS);
         long oldXp = skills.getXp(skill);
-        long newXp = Math.min(0L, Math.min(xp, def.maxXp()));
+        long newXp = Math.max(0L, Math.min(xp, def.maxXp()));
         skills.setXp(skill, newXp);
         player.setData(PraxisAttachments.PLAYER_SKILLS, skills);
 
