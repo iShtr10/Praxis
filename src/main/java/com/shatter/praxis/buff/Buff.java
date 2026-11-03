@@ -17,4 +17,6 @@ public abstract class Buff {
     * su modificador; los que se resuelven en eventos no necesitan hacer nada acá.
     */
     public void apply(ServerPlayer player, double value) {}
+
+    public boolean dependsOnMainHand() { return false; }
 }

@@ -4,9 +4,14 @@ import com.shatter.praxis.Praxis;
 import com.shatter.praxis.buff.AttributeBuff;
 import com.shatter.praxis.buff.BreakSpeedBuff;
 import com.shatter.praxis.buff.Buff;
-import net.minecraft.tags.BlockTags;
+import com.shatter.praxis.buff.HeldItemAttributeBuff;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.ItemTags;
+import net.minecraft.tags.TagKey;
+import net.minecraft.tags.BlockTags;
 import net.neoforged.neoforge.common.ItemAbilities;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -43,4 +48,23 @@ public class PraxisBuffs {
             BUFFS.register("woodcutting_speed", () -> new BreakSpeedBuff(
                     ItemAbilities.AXE_DIG,
                     BlockTags.MINEABLE_WITH_AXE));
+
+    public static final TagKey<Item> MELEE_WEAPONS =
+            ItemTags.create(ResourceLocation.fromNamespaceAndPath(Praxis.MOD_ID, "melee_weapons"));
+
+    // Combat: puntos de daño extra
+    public static final DeferredHolder<Buff, HeldItemAttributeBuff> COMBAT_DAMAGE =
+            BUFFS.register("combat_damage", () -> new HeldItemAttributeBuff(
+                    Attributes.ATTACK_DAMAGE,
+                    AttributeModifier.Operation.ADD_VALUE,
+                    1.0,
+                    MELEE_WEAPONS));
+
+    // Combat: +% sobre la velocidad total del arma
+    public static final DeferredHolder<Buff, HeldItemAttributeBuff> COMBAT_ATTACK_SPEED =
+            BUFFS.register("combat_attack_speed", () -> new HeldItemAttributeBuff(
+                    Attributes.ATTACK_SPEED,
+                    AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL,
+                    1.0,
+                    MELEE_WEAPONS));
 }

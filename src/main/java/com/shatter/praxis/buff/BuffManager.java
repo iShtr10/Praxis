@@ -42,4 +42,13 @@ public final class BuffManager {
             buff.apply(player, getValue(player, buff));
         }
     }
+
+    public static void refreshHeldItemBuffs(ServerPlayer player) {
+
+        for (Buff buff : PraxisRegistries.BUFF_REGISTRY) {
+            if (buff.dependsOnMainHand()) {
+                buff.apply(player, getValue(player, buff));
+            }
+        }
+    }
 }
