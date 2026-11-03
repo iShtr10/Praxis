@@ -1,10 +1,7 @@
 package com.shatter.praxis.registry;
 
 import com.shatter.praxis.Praxis;
-import com.shatter.praxis.buff.AttributeBuff;
-import com.shatter.praxis.buff.BreakSpeedBuff;
-import com.shatter.praxis.buff.Buff;
-import com.shatter.praxis.buff.HeldItemAttributeBuff;
+import com.shatter.praxis.buff.*;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -15,6 +12,7 @@ import net.minecraft.tags.BlockTags;
 import net.neoforged.neoforge.common.ItemAbilities;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
+import org.w3c.dom.ranges.Range;
 
 public class PraxisBuffs {
 
@@ -67,4 +65,15 @@ public class PraxisBuffs {
                     AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL,
                     1.0,
                     MELEE_WEAPONS));
+
+    public static final TagKey<Item> RANGED_WEAPONS =
+            ItemTags.create(ResourceLocation.fromNamespaceAndPath(Praxis.MOD_ID, "ranged_weapons"));
+
+    // Archery: puntos de daño extra por flecha
+    public static final DeferredHolder<Buff, RangedBuff> ARROW_DAMAGE =
+            BUFFS.register("arrow_damage", () -> new RangedBuff(RANGED_WEAPONS));
+
+    // Archery: fraccion de la proteccion de la armadura que se ignora.
+    public static final DeferredHolder<Buff, RangedBuff> ARMOR_PENETRATION =
+            BUFFS.register("armor_penetration", () -> new RangedBuff(RANGED_WEAPONS));
 }
