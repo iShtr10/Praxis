@@ -6,6 +6,10 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.common.ItemAbility;
 
+/*
+* Buffo que acelera la rotura de ciertos bloques con cierta herramienta.
+* No modifica ningún atributo: el valor se lee al romper (ver BreakSpeedHandler).
+*/
 public class BreakSpeedBuff extends Buff {
 
     private final ItemAbility toolAbility;
