@@ -2,6 +2,7 @@ package com.shatter.praxis.registry;
 
 import com.shatter.praxis.Praxis;
 import com.shatter.praxis.buff.*;
+import com.shatter.praxis.buff.EventBuff;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -91,4 +92,8 @@ public class PraxisBuffs {
                     Attributes.KNOCKBACK_RESISTANCE,
                     AttributeModifier.Operation.ADD_VALUE,
                     1.0));
+
+    // Farming: probabilidad de obtener un item extra al cosechar un cultivo maduro
+    public static final DeferredHolder<Buff, EventBuff> HARVEST_FORTUNE =
+            BUFFS.register("harvest_fortune", EventBuff::new);
 }

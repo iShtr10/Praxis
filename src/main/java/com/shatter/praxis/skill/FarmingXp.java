@@ -11,10 +11,11 @@ public final class FarmingXp {
 
     private FarmingXp() {}
 
+    public static boolean isMatureCrop(BlockState state) {
+        return state.getBlock() instanceof CropBlock crop && crop.isMaxAge(state);
+    }
+
     public static long cropXp(BlockState state) {
-        if (state.getBlock() instanceof CropBlock crop && crop.isMaxAge(state)) {
-            return CROP_XP;
-        }
-        return 0L;
+        return isMatureCrop(state) ? CROP_XP : 0L;
     }
 }
