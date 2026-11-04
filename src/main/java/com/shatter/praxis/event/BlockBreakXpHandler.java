@@ -6,6 +6,7 @@ import com.shatter.praxis.skill.MiningXp;
 import com.shatter.praxis.skill.WoodcuttingXp;
 import com.shatter.praxis.skill.FarmingXp;
 import com.shatter.praxis.skill.SkillManager;
+import com.shatter.praxis.skill.Harvests;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
@@ -53,6 +54,10 @@ public class BlockBreakXpHandler {
         }
 
         long farmingXp = FarmingXp.cropXp(state);
+
+        if (farmingXp == 0L && Harvests.isMelon(state) && !hasSilkTouch(player, tool)) {
+            farmingXp = FarmingXp.harvestXp();
+        }
         if (farmingXp > 0) {
             SkillManager.awardXp(player, PraxisSkills.FARMING.get(), farmingXp);
         }
