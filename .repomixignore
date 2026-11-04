@@ -57,3 +57,4 @@ settings.gradle
 gradle/
 .github/
 src/main/templates/
+.planning/

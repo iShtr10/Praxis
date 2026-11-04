@@ -1,5 +1,17 @@
 {
   "max_level": 10,
   "base": 100.0,
-  "exponent": 2.2
+  "exponent": 2.2,
+  "buffs": [
+    {
+      "buff": "praxis:combat_damage",
+      "values": [1.0, 1.0, 1.5, 1.5, 2.5, 2.5, 3.0, 3.0, 4.0, 4.0]
+    },
+    {
+      "buff": "praxis:combat_attack_speed",
+      "values": [0.02, 0.03, 0.04, 0.05, 0.07, 0.10, 0.12, 0.15, 0.20, 0.25],
+      "extra_per_level": 0.01,
+      "cap": 0.30
+    }
+  ]
 }

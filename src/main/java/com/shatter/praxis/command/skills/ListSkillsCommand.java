@@ -12,7 +12,6 @@ import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.server.level.ServerPlayer;
-import org.lwjgl.util.freetype.FreeType;
 
 public final class ListSkillsCommand {
 

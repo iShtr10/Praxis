@@ -1,5 +1,17 @@
 {
   "max_level": 10,
   "base": 100.0,
-  "exponent": 2.2
+  "exponent": 2.2,
+  "buffs": [
+    {
+      "buff": "praxis:arrow_damage",
+      "values": [0.5, 1.0, 1.5, 2.0, 2.5, 3.0, 4.0, 5.0, 6.0, 7.0]
+    },
+    {
+      "buff": "praxis:armor_penetration",
+      "values": [0.005, 0.005, 0.01, 0.01, 0.02, 0.02, 0.04, 0.04, 0.05, 0.05],
+      "extra_per_level": 0.005,
+      "cap": 0.15
+    }
+  ]
 }
