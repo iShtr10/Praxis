@@ -20,6 +20,7 @@ public class PraxisBuffs {
             DeferredRegister.create(PraxisRegistries.BUFF_KEY, Praxis.MOD_ID);
 
     private static final double LUCK_PER_PERCENT = 0.3;
+    private static final double ARMOR_POINTS_PER_UNIT = 20.0;
 
     // Exploration: +% sobre la velocidad base del jugador
     public static final DeferredHolder<Buff, AttributeBuff> MOVEMENT_SPEED =
@@ -76,4 +77,18 @@ public class PraxisBuffs {
     // Archery: fraccion de la proteccion de la armadura que se ignora.
     public static final DeferredHolder<Buff, RangedBuff> ARMOR_PENETRATION =
             BUFFS.register("armor_penetration", () -> new RangedBuff(RANGED_WEAPONS));
+
+    // Protection: +proteccion sobre el jugador
+    public static final DeferredHolder<Buff, AttributeBuff> DAMAGE_RESISTANCE =
+            BUFFS.register("damage_resistance", () -> new AttributeBuff(
+                    Attributes.ARMOR,
+                    AttributeModifier.Operation.ADD_VALUE,
+                    ARMOR_POINTS_PER_UNIT));
+
+    // Protection: resistencia al empuje de golpes y proyectiles
+    public static final DeferredHolder<Buff, AttributeBuff> KNOCKBACK_RESISTANCE =
+            BUFFS.register("knockback_resistance", () -> new AttributeBuff(
+                    Attributes.KNOCKBACK_RESISTANCE,
+                    AttributeModifier.Operation.ADD_VALUE,
+                    1.0));
 }
