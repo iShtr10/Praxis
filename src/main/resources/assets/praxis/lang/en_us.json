@@ -7,6 +7,7 @@
   "skill.praxis.exploration": "Exploration",
   "skill.praxis.protection": "Protection",
   "skill.praxis.archery": "Archery",
+  "skill.praxis.vitality": "Vitality",
 
   "skill.praxis.max_level": "Max Level",
   "message.praxis.xp": "%1$s | XP: %2$s / %3$s | Level: %4$s",
