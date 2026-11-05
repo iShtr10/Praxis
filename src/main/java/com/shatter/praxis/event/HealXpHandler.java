@@ -1,6 +1,8 @@
 package com.shatter.praxis.event;
 
 import com.shatter.praxis.Praxis;
+import com.shatter.praxis.buff.BuffManager;
+import com.shatter.praxis.registry.PraxisBuffs;
 import com.shatter.praxis.registry.PraxisSkills;
 import com.shatter.praxis.skill.FoodHealContext;
 import com.shatter.praxis.skill.FoodRegenTracker;
@@ -46,13 +48,19 @@ public class HealXpHandler {
 
         if (!(event.getEntity() instanceof ServerPlayer player)) return;
         if(player.isCreative() || player.isSpectator()) return;
-
-        float healed = Math.min(event.getAmount(), player.getMaxHealth() - player.getHealth());
-        if (healed <= 0f) return;
-
         if (!countsForVitality(player, event.getAmount())) return;
 
-        SkillManager.awardMilliXp(player, PraxisSkills.VITALITY.get(), VitalityXp.milliXpFor(healed));
+        float base = event.getAmount();
+
+        float healed = Math.min(base, player.getMaxHealth() - player.getHealth());
+        if (healed > 0f) {
+            SkillManager.awardMilliXp(player ,PraxisSkills.VITALITY.get(), VitalityXp.milliXpFor(healed));
+        }
+
+        double bonus = BuffManager.getValue(player, PraxisBuffs.HEALTH_REGEN.get());
+        if (bonus > 0.0) {
+            event.setAmount((float) (base * (1.0 + bonus)));
+        }
     }
 
     private static boolean countsForVitality(ServerPlayer player, float amount) {

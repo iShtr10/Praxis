@@ -96,4 +96,15 @@ public class PraxisBuffs {
     // Farming: probabilidad de obtener un item extra al cosechar un cultivo maduro
     public static final DeferredHolder<Buff, EventBuff> HARVEST_FORTUNE =
             BUFFS.register("harvest_fortune", EventBuff::new);
+
+    // Vitality: puntos de vida maxima extra
+    public static final DeferredHolder<Buff, AttributeBuff> EXTRA_HEALTH =
+            BUFFS.register("extra_health", () -> new AttributeBuff(
+                    Attributes.MAX_HEALTH,
+                    AttributeModifier.Operation.ADD_VALUE,
+                    1.0));
+
+    // Vitality: fraccion extra sobre las curaciones por saturacion y comida con regeneracion
+    public static final DeferredHolder<Buff, EventBuff> HEALTH_REGEN =
+            BUFFS.register("health_regen", EventBuff::new);
 }
