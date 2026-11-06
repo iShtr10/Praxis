@@ -1,6 +1,7 @@
 package com.shatter.praxis.command;
 
 import com.shatter.praxis.Praxis;
+import com.shatter.praxis.command.knowledge.KnowledgeCommand;
 import com.shatter.praxis.command.skills.SkillsCommand;
 import net.minecraft.commands.Commands;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -14,6 +15,7 @@ public class PraxisCommands {
     public static void onRegisterCommands(RegisterCommandsEvent event) {
         event.getDispatcher().register(
                 Commands.literal("praxis")
-                        .then(SkillsCommand.build()));
+                        .then(SkillsCommand.build())
+                        .then(KnowledgeCommand.build()));
     }
 }
