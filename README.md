@@ -4,7 +4,7 @@ A skills-and-gear progression mod for Minecraft, built with NeoForge.
 
 You get better by doing: the player levels up skills through play, and each skill grants permanent benefits. Armor and tools gaining Knowledge through use, and seven Tiers of upgrades, are planned.
 
-> **Status:** early development. All nine skills earn XP and grant level benefits. The skills screen and gear Knowledge are not implemented yet.
+> **Status:** early development. All nine skills earn Knowledge and grant level benefits. The skills screen and gear Knowledge are not implemented yet.
 
 ## Target version
 
@@ -17,53 +17,53 @@ You get better by doing: the player levels up skills through play, and each skil
 
 Nine skills are registered: Mining, Woodcutting, Farming, Combat, Fishing, Exploration, Protection, Archery and Vitality.
 
-- XP is stored per player, persists through death and is synced to the client.
-- Levels are computed from total XP, so changing a curve never leaves saved worlds inconsistent.
-- Each skill has a max level. When reached, XP stops accumulating.
-- Nothing earns XP in creative or spectator mode.
-- A colored action bar message shows the XP, the XP needed for the next level and the level each time XP is earned.
+- Knowledge is stored per player, persists through death and is synced to the client.
+- Levels are computed from total Knowledge, so changing a curve never leaves saved worlds inconsistent.
+- Each skill has a max level. When reached, Knowledge stops accumulating.
+- Nothing earns Knowledge in creative or spectator mode.
+- A colored action bar message shows the Knowledge, the Knowledge needed for the next level and the level each time Knowledge is earned.
   **Mining**
 
-- Breaking ores with a pickaxe grants XP. More valuable ores give more XP.
+- Breaking ores with a pickaxe grants Knowledge. More valuable ores give more Knowledge.
 - Works with ores from other mods that use the `c:ores` tag.
-- Anti-farming: no XP with Silk Touch, and none for blocks that drop themselves (such as Ancient Debris).
+- Anti-farming: no Knowledge with Silk Touch, and none for blocks that drop themselves (such as Ancient Debris).
   **Woodcutting**
 
-- Breaking logs with an axe grants XP. Nether stems (crimson and warped) give more.
+- Breaking logs with an axe grants Knowledge. Nether stems (crimson and warped) give more.
 - Stripping a log does not count.
   **Farming**
 
-- Harvesting a fully grown crop grants XP. This covers farmland crops (including crops from mods that extend the vanilla crop block), cocoa pods, nether wart, sweet berries and glow berries (picked by right-click or broken), and melon blocks. Pumpkins do not count, and neither do crops that are not fully grown.
-- Anti-farming: a melon block only gives XP without Silk Touch.
-- Breeding animals grants XP.
+- Harvesting a fully grown crop grants Knowledge. This covers farmland crops (including crops from mods that extend the vanilla crop block), cocoa pods, nether wart, sweet berries and glow berries (picked by right-click or broken), and melon blocks. Pumpkins do not count, and neither do crops that are not fully grown.
+- Anti-farming: a melon block only gives Knowledge without Silk Touch.
+- Breeding animals grants Knowledge.
   **Combat**
 
-- Killing a hostile mob grants XP equal to half of its max health. Killing with a bow or crossbow counts for Archery instead; everything else counts for Combat, including fists and thrown tridents.
-- Anti-farming: from level 4, mobs that came from a spawner give no XP.
-- Anti-farming: after many kills of the same mob type in a short time, that type gives only 1 XP for a few minutes. The state is saved with the player, and an on-screen countdown (bottom left, with the mob's spawn egg as icon) shows while it is active.
+- Killing a hostile mob grants Knowledge equal to half of its max health. Killing with a bow or crossbow counts for Archery instead; everything else counts for Combat, including fists and thrown tridents.
+- Anti-farming: from level 4, mobs that came from a spawner give no Knowledge.
+- Anti-farming: after many kills of the same mob type in a short time, that type gives only 1 Knowledge for a few minutes. The state is saved with the player, and an on-screen countdown (bottom left, with the mob's spawn egg as icon) shows while it is active.
   **Archery**
 
-- Killing a hostile mob with an arrow fired by the player (bow or crossbow) grants the same XP as Combat.
+- Killing a hostile mob with an arrow fired by the player (bow or crossbow) grants the same Knowledge as Combat.
   **Fishing**
 
-- Every catch grants XP. A catch that includes an enchanted book grants much more.
+- Every catch grants Knowledge. A catch that includes an enchanted book grants much more.
   **Protection**
 
-- Every point of health lost to damage from a hostile mob (including its arrows and explosions) grants 1 XP, after armor reduction. Better armor means slower progress.
-- Fractions of XP are kept and added up, so no damage is lost to rounding.
+- Every point of health lost to damage from a hostile mob (including its arrows and explosions) grants 1 Knowledge, after armor reduction. Better armor means slower progress.
+- Fractions of Knowledge are kept and added up, so no damage is lost to rounding.
 - Uses its own, gentler curve (see Configuration).
   **Exploration**
 
-- Discovering a biome for the first time grants XP: 50% more in the Nether and double in the End. Biomes from other mods count too.
-- Every 100 m traveled grants XP, counting walking, sneaking & sprinting. Walking in water, swimming, horses, boats, minecarts & elytra do not count.
+- Discovering a biome for the first time grants Knowledge: 50% more in the Nether and double in the End. Biomes from other mods count too.
+- Every 100 m traveled grants Knowledge, counting walking, sneaking & sprinting. Walking in water, swimming, horses, boats, minecarts & elytra do not count.
 - Counted speed is capped, so fast vehicles do not out-earn sprinting.
 - Distance traveled before the mod was installed is not counted.
   **Vitality**
 
-- Health regenerated by saturation grants 2 XP per point of health. Both the fast regeneration (full hunger bar with saturation) and the slow one (hunger bar at 18 or more) count.
+- Health regenerated by saturation grants 2 Knowledge per point of health. Both the fast regeneration (full hunger bar with saturation) and the slow one (hunger bar at 18 or more) count.
 - Regeneration from golden apples, enchanted golden apples and modded food that gives Regeneration also counts while the effect lasts. A regeneration potion active at the same time also counts for that period.
 - Does not count: Regeneration potions on their own, the beacon, instant health potions, magic from other mods and the passive regeneration of Peaceful difficulty.
-- Only health actually recovered counts, so there is no XP at full health.
+- Only health actually recovered counts, so there is no Knowledge at full health.
 - A mixin on `FoodData` is used to tell saturation healing apart from other sources.
 
 
@@ -110,9 +110,20 @@ The exact value for each level is set in the skill's data file (see Configuratio
 
 - Extra hearts: +1 heart (2 health points) on every odd level, up to 10 extra hearts at level 19. The default max level of 10 reaches 5 extra hearts; the cap protects the balance if a modpack raises `max_level`.
 - Regeneration bonus: a percentage on top of each heal that comes from saturation or from food that gives Regeneration. Potions, the beacon and other sources are not affected.
-- The extra health from the bonus does not grant extra XP.
+- The extra health from the bonus does not grant extra Knowledge.
 - If the level goes down (for example with a command), the hearts are recalculated and current health is trimmed to the new maximum.
 - The regeneration bonus does not apply in creative or spectator mode.
+
+### Player Knowledge
+
+Besides the Knowledge each skill earns, the player has its own Knowledge, a balance that will later be spent on skills and tools.
+
+- Every time a skill earns Knowledge, 20% of that amount can also be added to the player's Knowledge. The skill still gets the full amount.
+- Below the max level this has a 10% chance each time. At the max level it always happens: the skill earns nothing more, but the player receives 20%. If a single award crosses the max level, the part that no longer fits always counts.
+- Fractions are kept and added up. The balance is shown as a whole number and has a maximum of 9,999,999.
+- It is stored per player, persists through death and is synced to the client.
+- Commands that set a skill directly (`set`, `max`, `addKnowledge`) do not grant player Knowledge, and nothing grants it in creative or spectator mode.
+- It is shown in an extension below the bottom-left corner of the survival inventory (`textures/gui/knowledge.background.png`). Other screens do not show it. A client mixin on `InventoryScreen` draws it behind the inventory panel.
 
 ### Weapon tags
 
@@ -139,12 +150,12 @@ All commands start with `/praxis skills`. Listing is open to everyone; the rest 
 
 | Command | Effect |
 |---|---|
-| `/praxis skills list` | Shows every skill with its level, XP and the XP needed for the next level |
+| `/praxis skills list` | Shows every skill with its level, Knowledge and the Knowledge needed for the next level |
 | `/praxis skills <skill\|all> max [targets]` | Sets the skill to its max level |
-| `/praxis skills <skill\|all> min [targets]` | Sets the skill to level 0, keeping accumulated fractions of XP |
+| `/praxis skills <skill\|all> min [targets]` | Sets the skill to level 0, keeping accumulated fractions of knowledge |
 | `/praxis skills <skill\|all> reset [targets]` | Clears the skill completely |
 | `/praxis skills <skill\|all> set <level> [targets]` | Sets the skill to a level |
-| `/praxis skills <skill\|all> addxp <amount> [targets]` | Adds XP (a negative amount removes it) |
+| `/praxis skills <skill\|all> addKnowledge <amount> [targets]` | Adds Knowledge (a negative amount removes it) |
 
 `<skill>` is the skill name (for example `mining`) or `all`. `[targets]` is an optional player selector; without it, the command applies to the player running it.
 
@@ -172,9 +183,9 @@ data/praxis/praxis/skill_definition/<skill>.json
 }
 ```
 
-The XP needed to reach a level is `base * level ^ exponent`.
+The Knowledge needed to reach a level is `base * level ^ exponent`.
 
-All skills ship with base 100 and exponent 2.2 (about 15,850 XP for the max level), except Protection, which uses exponent 1.9 (about 7,950 XP) because its XP is measured in health points.
+All skills ship with base 100 and exponent 2.2 (about 15,850 Knowledge for the max level), except Protection, which uses exponent 1.9 (about 7,950 Knowledge) because its Knowledge is measured in health points.
 
 Each entry in `buffs` is one level benefit:
 
@@ -184,13 +195,15 @@ Each entry in `buffs` is one level benefit:
 - `cap` (optional): the maximum value the benefit can reach.
   These files are loaded when a world or server starts. `/reload` does not reload them, so rejoin the world after editing.
 
-The amounts of XP given by each action are currently set in code and are not configurable.
+The amounts of Knowledge given by each action are currently set in code and are not configurable.
 
 ## Planned
 
 - Skills screen
 - Knowledge on armor and tools, with Tiers 1 to 7, an upgrade table and tier gems
 - Translations
+- Spending player Knowledge on skills and tools
+
 ## Building
 
 ```
