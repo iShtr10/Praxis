@@ -17,11 +17,15 @@ public final class KnowledgeManager {
     }
 
     public static void addMilli(ServerPlayer player, long milli) {
-        if (milli <= 0) return;
+        if (milli == 0) return;
 
         PlayerKnowledge knowledge = player.getData(PraxisAttachments.PLAYER_KNOWLEDGE);
         knowledge.addMilli(milli);
         player.setData(PraxisAttachments.PLAYER_KNOWLEDGE, knowledge);
+    }
+
+    public static void setMilli(ServerPlayer player, long milli) {
+        player.setData(PraxisAttachments.PLAYER_KNOWLEDGE, new PlayerKnowledge(milli));
     }
 
     public static void awardFromSkillXp(ServerPlayer player, long appliedXp, long overflowXp) {
