@@ -9,6 +9,9 @@ public class PlayerKnowledge {
 
     public static final int UNITS_PER_KNOWLEDGE = 1000;
 
+    public static final long MAX_WHOLE = 9_999_999L;
+    private static final long MAX_MILLI = MAX_WHOLE * UNITS_PER_KNOWLEDGE;
+
     public static final Codec<PlayerKnowledge> CODEC =
             Codec.LONG.xmap(PlayerKnowledge::new, PlayerKnowledge::getMilli);
 
@@ -22,7 +25,7 @@ public class PlayerKnowledge {
     }
 
     public PlayerKnowledge(long milli) {
-        this.milli = Math.max(0L, milli);
+        this.milli = clamp(milli);
     }
 
     public long getMilli() {
@@ -34,6 +37,10 @@ public class PlayerKnowledge {
     }
 
     public void addMilli(long amount) {
-        milli = Math.max(0L, milli + amount);
+        milli = clamp(milli + amount);
+    }
+
+    private static long clamp(long value) {
+        return Math.max(0L, Math.min(MAX_MILLI, value));
     }
 }

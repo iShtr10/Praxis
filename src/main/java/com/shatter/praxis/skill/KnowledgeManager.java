@@ -1,10 +1,8 @@
 package com.shatter.praxis.skill;
 
 import com.shatter.praxis.registry.PraxisAttachments;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
-import net.neoforged.neoforge.event.level.NoteBlockEvent;
 
 public final class KnowledgeManager {
 
@@ -38,11 +36,5 @@ public final class KnowledgeManager {
         if (milli <= 0) return;
 
         addMilli(player, milli);
-
-        // TEMPORAL: borrar en la subetapa 3 (interfaz)
-        long total = getMilli(player);
-        player.displayClientMessage(Component.literal(
-                "[Knowledge] +" + milli + " milesimas | total: " + (total / 1000)
-                        + " (+" + (total % 1000) + " acumulado)"), false);
     }
 }
