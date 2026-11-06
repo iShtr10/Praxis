@@ -146,7 +146,7 @@ Weapons from other mods that use the vanilla or common tags are picked up automa
 
 ### Commands
 
-All commands start with `/praxis skills`. Listing is open to everyone; the rest require operator permissions (level 2).
+All commands start with `/praxis`. Listing is open to everyone; the rest require operator permissions (level 2).
 
 | Command | Effect |
 |---|---|
@@ -156,6 +156,9 @@ All commands start with `/praxis skills`. Listing is open to everyone; the rest 
 | `/praxis skills <skill\|all> reset [targets]` | Clears the skill completely |
 | `/praxis skills <skill\|all> set <level> [targets]` | Sets the skill to a level |
 | `/praxis skills <skill\|all> addKnowledge <amount> [targets]` | Adds Knowledge (a negative amount removes it) |
+| `/praxis knowledge set <value> [targets]` | Sets the player´s Knowledge. Decimals are allowed (for example `0.5`) |
+| `/praxis knowledge add <value> [targets]` | Adds Knowledge to the player (a negative value removes it) |
+| `/praxis knowledge reset [targets]` | Sets the player´s Knowledge to 0 |
 
 `<skill>` is the skill name (for example `mining`) or `all`. `[targets]` is an optional player selector; without it, the command applies to the player running it.
 
