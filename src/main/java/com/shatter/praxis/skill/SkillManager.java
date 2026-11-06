@@ -63,7 +63,16 @@ public class SkillManager {
 
     public static void awardXp(ServerPlayer player, Skill skill, long amount) {
         if (amount <= 0) return;
+
+        SkillDefinition def = getDefinition(player, skill);
+        if (def == null) return;
+
+        long room = Math.max(0L, def.maxXp() - getXp(player, skill));
+        long applied = Math.min(amount, room);
+        long overflow = amount - applied;
+
         addXp(player, skill, amount);
+        KnowledgeManager.awardFromSkillXp(player, applied, overflow);
         XpNotifier.show(player, skill);
     }
 

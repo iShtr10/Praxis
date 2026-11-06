@@ -22,7 +22,7 @@ public final class AddXpSkillCommand {
     private AddXpSkillCommand() {}
 
     public static ArgumentBuilder<CommandSourceStack, ?> build() {
-        return Commands.literal("addxp")
+        return Commands.literal("addKnowledge")
                 .then(CommandTargets.withTargets(
                         Commands.argument(AMOUNT_ARG, LongArgumentType.longArg(-MAX_XP_ARG, MAX_XP_ARG)),
                         AddXpSkillCommand::run));
@@ -33,7 +33,7 @@ public final class AddXpSkillCommand {
         SkillCommandSupport.Selection selection = SkillCommandSupport.select(context);
         long amount = LongArgumentType.getLong(context, AMOUNT_ARG);
 
-        String description = (amount >= 0 ? "Added " : "Removed ") + Math.abs(amount) + " XP";
+        String description = (amount >= 0 ? "Added " : "Removed ") + Math.abs(amount) + " Knowledge";
         return SkillCommandSupport.apply(context, targets, selection, description, (player, skill) -> {
             SkillManager.addXp(player, skill, amount);
 

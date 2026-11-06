@@ -1,10 +1,7 @@
 package com.shatter.praxis.registry;
 
 import com.shatter.praxis.Praxis;
-import com.shatter.praxis.skill.ExplorationData;
-import com.shatter.praxis.skill.PlayerSkills;
-import com.shatter.praxis.skill.KillCounters;
-import com.shatter.praxis.skill.XpRemainders;
+import com.shatter.praxis.skill.*;
 import net.neoforged.neoforge.attachment.AttachmentType;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
@@ -43,5 +40,13 @@ public class PraxisAttachments {
                     AttachmentType.builder(() -> new ExplorationData())
                             .serialize(ExplorationData.CODEC)
                             .copyOnDeath()
+                            .build());
+
+    public static final Supplier<AttachmentType<PlayerKnowledge>> PLAYER_KNOWLEDGE =
+            ATTACHMENTS.register("player_knowledge", () ->
+                    AttachmentType.builder(() -> new PlayerKnowledge())
+                            .serialize(PlayerKnowledge.CODEC)
+                            .copyOnDeath()
+                            .sync(PlayerKnowledge.STREAM_CODEC)
                             .build());
 }

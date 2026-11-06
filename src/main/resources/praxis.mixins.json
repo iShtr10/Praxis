@@ -6,6 +6,9 @@
   "mixins": [
     "FoodDataMixin"
   ],
+  "client": [
+    "InventoryScreenMixin"
+  ],
   "injectors": {
     "defaultRequire": 1
   }

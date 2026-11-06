@@ -44,7 +44,7 @@ public final class ListSkillsCommand {
                     line.append(Component.literal("Max").withStyle(ChatFormatting.GOLD));
                 }else {
                     String xp = SkillManager.getXp(player, skill) + (next < 0 ? "" : " / " + next);
-                    line.append(Component.literal("XP: " + xp).withStyle(ChatFormatting.WHITE));
+                    line.append(Component.literal("Knowledge: " + xp).withStyle(ChatFormatting.WHITE));
                 }
 
                 line.append(Component.literal(

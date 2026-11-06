@@ -10,8 +10,10 @@
   "skill.praxis.vitality": "Vitality",
 
   "skill.praxis.max_level": "Max Level",
-  "message.praxis.xp": "%1$s | XP: %2$s / %3$s | Level: %4$s",
-  "message.praxis.xp_max": "%1$s | XP: %2$s | Level: %3$s",
+  "message.praxis.xp": "%1$s | Knowledge: %2$s / %3$s | Level: %4$s",
+  "message.praxis.xp_max": "%1$s | Knowledge: %2$s | Level: %3$s",
 
-  "hud.praxis.kill_limit": "XP reduced: %1$s (%2$s)"
+  "hud.praxis.kill_limit": "Knowledge reduced: %1$s (%2$s)",
+
+  "gui.praxis.knowledge": "Knowledge: %s"
 }
