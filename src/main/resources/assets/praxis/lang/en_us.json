@@ -15,5 +15,10 @@
 
   "hud.praxis.kill_limit": "Knowledge reduced: %1$s (%2$s)",
 
-  "gui.praxis.knowledge": "Knowledge: %s"
+  "gui.praxis.knowledge": "Knowledge: %s",
+  "gui.praxis.skills.title": "Skills",
+  "gui.praxis.skills.close": "Close",
+
+  "key.categories.praxis": "Praxis",
+  "key.praxis.open_skills": "Open Skills"
 }
