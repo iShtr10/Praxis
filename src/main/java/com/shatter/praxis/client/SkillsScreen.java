@@ -2,14 +2,23 @@ package com.shatter.praxis.client;
 
 import com.shatter.praxis.Praxis;
 import com.shatter.praxis.registry.PraxisRegistries;
+import com.shatter.praxis.skill.Skill;
+import com.shatter.praxis.skill.SkillManager;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.Minecraft;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import com.mojang.blaze3d.systems.RenderSystem;
 import org.lwjgl.glfw.GLFW;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 public class SkillsScreen extends Screen {
 
@@ -17,6 +26,13 @@ public class SkillsScreen extends Screen {
             ResourceLocation.fromNamespaceAndPath(Praxis.MOD_ID, "textures/gui/window.png");
     private static final ResourceLocation CALCITE =
             ResourceLocation.fromNamespaceAndPath(Praxis.MOD_ID, "textures/gui/calcite.png");
+    private static final ResourceLocation LOCKED_BANNER =
+            ResourceLocation.fromNamespaceAndPath(Praxis.MOD_ID, "textures/gui/banner/locked_skill.banner.png");
+    private ResourceLocation bannerTexture(Skill skill) {
+        // retorna -> textures/gui/banner/<id>.banner.png
+        return bannerTextures.computeIfAbsent(skill, s -> ResourceLocation.fromNamespaceAndPath(
+                Praxis.MOD_ID, "textures/gui/banner/" + s.getId().getPath() + ".banner.png"));
+    }
 
     // Marco de la ventana (el PNG es de 256x256, el marco ocupa 252x140 arriba a la izquierda)
     private static final int WINDOW_WIDTH = 252;
@@ -41,6 +57,7 @@ public class SkillsScreen extends Screen {
     private static final int BANNER_HEIGHT = 92;
     private static final int BANNER_GAP = 3;
     private static final int CONTENT_MARGIN_X = 10;
+    private static final int CONTENT_MARGIN_Y = 10;
 
     // Scroll, en pixeles de GUI
     private static final int WHEEL_STEP = 16;
@@ -58,6 +75,7 @@ public class SkillsScreen extends Screen {
 
     private double scroll = 0.0;
     private boolean dragging = false;
+    private final Map<Skill, ResourceLocation> bannerTextures = new HashMap<>();
 
     public SkillsScreen() {
         super(Component.translatable("gui.praxis.skills.title"));
@@ -106,17 +124,27 @@ public class SkillsScreen extends Screen {
     public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
         super.render(graphics, mouseX, mouseY, partialTick);
 
+        Player player = Minecraft.getInstance().player;
+        if (player == null) return;
+
         int x = windowX();
         int y = windowY();
+        int innerLeft = x + INNER_X;
+        int innerTop = y + INNER_Y;
+        List<Skill> skills = orderedSkills(player);
 
         renderWall(graphics, x, y);
+
+        graphics.enableScissor(innerLeft, innerTop, innerLeft + INNER_WIDTH, innerTop + INNER_HEIGHT);
+        renderBanners(graphics, player, skills, innerLeft, innerTop);
+        graphics.disableScissor();
 
         RenderSystem.enableBlend();
         graphics.blit(WINDOW, x, y, 0, 0, WINDOW_WIDTH, WINDOW_HEIGHT, TEXTURE_SIZE, TEXTURE_SIZE);
 
         graphics.drawString(font, title, x + TITLE_X, y + TITLE_Y, TITLE_COLOR, false);
 
-        graphics.drawString(font, title, x + TITLE_X, y + TITLE_Y, TITLE_COLOR, false);
+        renderBannerTooltip(graphics, player, skills, innerLeft, innerTop, mouseX, mouseY);
     }
 
     private void renderWall(GuiGraphics graphics, int left, int top) {
@@ -142,6 +170,66 @@ public class SkillsScreen extends Screen {
 
     private static int cutAt(int[] cuts, int row) {
         return row < cuts.length ? cuts[row] : 0;
+    }
+
+    private int scrollPx() {
+        return (int) Math.round(scroll);
+    }
+
+    private boolean isDiscovered(Player player, Skill skill) {
+        return SkillManager.getXp(player, skill) > 0L;
+    }
+
+    private List<Skill> orderedSkills(Player player) {
+        List<Skill> discovered = new ArrayList<>();
+        List<Skill> locked = new ArrayList<>();
+
+        for (Skill skill : PraxisRegistries.SKILL_REGISTRY) {
+            (isDiscovered(player, skill) ? discovered : locked).add(skill);
+        }
+
+        discovered.addAll(locked);
+        return discovered;
+    }
+
+    private int bannerX(int innerLeft, int index) {
+        return innerLeft + CONTENT_MARGIN_X + index * (BANNER_WIDTH + BANNER_GAP) - scrollPx();
+    }
+
+    private void renderBanners(GuiGraphics graphics, Player player, List<Skill> skills,
+                               int innerLeft, int innerTop) {
+        RenderSystem.enableBlend();
+
+        for (int i = 0; i < skills.size(); i++) {
+            int bx = bannerX(innerLeft, i);
+            if (bx + BANNER_WIDTH <= innerLeft || bx >= innerLeft + INNER_WIDTH) continue; // fuera de la vista
+
+            Skill skill = skills.get(i);
+            ResourceLocation texture = isDiscovered(player, skill) ? bannerTexture(skill) : LOCKED_BANNER;
+
+            graphics.blit(texture, bx, innerTop + CONTENT_MARGIN_Y,
+                    0, 0, BANNER_WIDTH, BANNER_HEIGHT, BANNER_WIDTH, BANNER_HEIGHT);
+        }
+    }
+
+    private void renderBannerTooltip(GuiGraphics graphics, Player player, List<Skill> skills,
+                                     int innerLeft, int innerTop, int mouseX, int mouseY) {
+        if (dragging || !isInsideInner(mouseX, mouseY)) return;
+
+        int bannerTop = innerTop + CONTENT_MARGIN_Y;
+        if (mouseY < bannerTop || mouseY >= bannerTop + BANNER_HEIGHT) return;
+
+        for (int i = 0; i < skills.size(); i++) {
+            int bx = bannerX(innerLeft, i);
+            if (mouseX < bx || mouseX >= bx + BANNER_WIDTH) continue;
+
+            Skill skill = skills.get(i);
+            if (!isDiscovered(player, skill)) {
+                Component text = Component.translatable("gui.praxis.skills.locked");
+                graphics.renderTooltip(font, text, mouseX, mouseY);
+            }
+            return;
+        }
     }
 
     private void drawWallClipped(GuiGraphics graphics, int left, int top, int x0, int y0, int x1, int y1) {

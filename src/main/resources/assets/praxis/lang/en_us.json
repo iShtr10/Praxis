@@ -18,6 +18,7 @@
   "gui.praxis.knowledge": "Knowledge: %s",
   "gui.praxis.skills.title": "Skills",
   "gui.praxis.skills.close": "Close",
+  "gui.praxis.skills.locked": "???",
 
   "key.categories.praxis": "Praxis",
   "key.praxis.open_skills": "Open Skills"
