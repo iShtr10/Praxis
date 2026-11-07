@@ -1,16 +1,22 @@
 package com.shatter.praxis.client;
 
 import com.shatter.praxis.Praxis;
+import com.shatter.praxis.registry.PraxisRegistries;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.Mth;
+import com.mojang.blaze3d.systems.RenderSystem;
+import org.lwjgl.glfw.GLFW;
 
 public class SkillsScreen extends Screen {
 
     private static final ResourceLocation WINDOW =
             ResourceLocation.fromNamespaceAndPath(Praxis.MOD_ID, "textures/gui/window.png");
+    private static final ResourceLocation CALCITE =
+            ResourceLocation.fromNamespaceAndPath(Praxis.MOD_ID, "textures/gui/calcite.png");
 
     // Marco de la ventana (el PNG es de 256x256, el marco ocupa 252x140 arriba a la izquierda)
     private static final int WINDOW_WIDTH = 252;
@@ -23,6 +29,23 @@ public class SkillsScreen extends Screen {
     private static final int INNER_WIDTH = 234;
     private static final int INNER_HEIGHT = 113;
 
+    // Fondo de calcite
+    private static final int TILE = 16;
+    private static final int[] CUT_TOP_LEFT = {2, 1};
+    private static final int[] CUT_TOP_RIGHT = {3, 2, 1};
+    private static final int[] CUT_BOTTOM_LEFT = {3, 2, 1};
+    private static final int[] CUT_BOTTOM_RIGHT = {2, 1};
+
+    // Estandartes (se usan para calcular el ancho total del contenido)
+    private static final int BANNER_WIDTH = 44;
+    private static final int BANNER_HEIGHT = 92;
+    private static final int BANNER_GAP = 3;
+    private static final int CONTENT_MARGIN_X = 10;
+
+    // Scroll, en pixeles de GUI
+    private static final int WHEEL_STEP = 16;
+    private static final int ARROW_STEP = 16;
+
     // Titulo
     private static final int TITLE_X = 8;
     private static final int TITLE_Y = 6;
@@ -32,6 +55,9 @@ public class SkillsScreen extends Screen {
     private static final int BUTTON_WIDTH = 200;
     private static final int BUTTON_HEIGHT = 20;
     private static final int BUTTON_GAP = 23;
+
+    private double scroll = 0.0;
+    private boolean dragging = false;
 
     public SkillsScreen() {
         super(Component.translatable("gui.praxis.skills.title"));
@@ -43,6 +69,26 @@ public class SkillsScreen extends Screen {
 
     private int windowY() {
         return (height - WINDOW_HEIGHT) / 2;
+    }
+
+    private int contentWidth() {
+        int count = PraxisRegistries.SKILL_REGISTRY.size();
+        return CONTENT_MARGIN_X * 2 + count * BANNER_WIDTH + Math.max(0, count - 1) * BANNER_GAP;
+    }
+
+    private int maxScroll() {
+        return Math.max(0, contentWidth() - INNER_WIDTH);
+    }
+
+    private void scrollBy(double delta) {
+        scroll = Mth.clamp(scroll + delta, 0.0, maxScroll());
+    }
+
+    private boolean isInsideInner(double mouseX, double mouseY) {
+        int left = windowX() + INNER_X;
+        int top = windowY() + INNER_Y;
+        return mouseX >= left && mouseX < left + INNER_WIDTH
+                && mouseY >= top && mouseY < top + INNER_HEIGHT;
     }
 
     @Override
@@ -58,25 +104,105 @@ public class SkillsScreen extends Screen {
 
     @Override
     public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
-        super.render(graphics, mouseX, mouseY, partialTick); // fondo y widgets
+        super.render(graphics, mouseX, mouseY, partialTick);
 
         int x = windowX();
         int y = windowY();
 
-        // Interior (provisorio hasta tener el fondo de calcite)
-        graphics.fill(x + INNER_X, y + INNER_Y, x + INNER_X + INNER_WIDTH, y + INNER_Y + INNER_HEIGHT, 0xFF000000);
+        renderWall(graphics, x, y);
 
-        // Marco por encima del interior
+        RenderSystem.enableBlend();
         graphics.blit(WINDOW, x, y, 0, 0, WINDOW_WIDTH, WINDOW_HEIGHT, TEXTURE_SIZE, TEXTURE_SIZE);
+
+        graphics.drawString(font, title, x + TITLE_X, y + TITLE_Y, TITLE_COLOR, false);
 
         graphics.drawString(font, title, x + TITLE_X, y + TITLE_Y, TITLE_COLOR, false);
     }
 
+    private void renderWall(GuiGraphics graphics, int left, int top) {
+        int topRows = Math.max(CUT_TOP_LEFT.length, CUT_TOP_RIGHT.length);
+        int bottomRows = Math.max(CUT_BOTTOM_LEFT.length, CUT_BOTTOM_RIGHT.length);
+
+        drawWallClipped(graphics, left, top, left, top + topRows,
+                left + WINDOW_WIDTH, top + WINDOW_HEIGHT - bottomRows);
+
+        for (int r = 0; r < topRows; r++) {
+            drawWallClipped(graphics, left, top,
+                    left + cutAt(CUT_TOP_LEFT, r), top + r,
+                    left + WINDOW_WIDTH - cutAt(CUT_TOP_RIGHT, r), top + r + 1);
+        }
+
+        for (int r = 0; r < bottomRows; r++) {
+            int y = top + WINDOW_HEIGHT - 1 - r;
+            drawWallClipped(graphics, left, top,
+                    left + cutAt(CUT_BOTTOM_LEFT, r), y,
+                    left + WINDOW_WIDTH - cutAt(CUT_BOTTOM_RIGHT, r), y + 1);
+        }
+    }
+
+    private static int cutAt(int[] cuts, int row) {
+        return row < cuts.length ? cuts[row] : 0;
+    }
+
+    private void drawWallClipped(GuiGraphics graphics, int left, int top, int x0, int y0, int x1, int y1) {
+        int offset = Math.floorMod((int) Math.round(scroll), TILE);
+        int startY = top + ((y0 - top) / TILE) * TILE;
+
+        graphics.enableScissor(x0, y0, x1, y1);
+        for (int tx = left - offset; tx < x1; tx += TILE) {
+            for (int ty = startY; ty < y1; ty += TILE) {
+                graphics.blit(CALCITE, tx, ty, 0, 0, TILE, TILE, TILE, TILE);
+            }
+        }
+        graphics.disableScissor();
+    }
+
+    @Override
+    public boolean mouseScrolled(double mouseX, double mouseY, double scrollX, double scrollY) {
+
+        scrollBy((scrollX - scrollY) * WHEEL_STEP);
+        return true;
+    }
+
+    @Override
+    public boolean mouseClicked(double mouseX, double mouseY, int button) {
+        if (super.mouseClicked(mouseX, mouseY, button)) return true;
+
+        if (button == 0 && isInsideInner(mouseX, mouseY)) {
+            dragging = true;
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public boolean mouseDragged(double mouseX, double mouseY, int button, double dragX, double dragY) {
+        if (dragging && button == 0) {
+            scrollBy(-dragX);
+            return true;
+        }
+        return super.mouseDragged(mouseX, mouseY, button, dragX, dragY);
+    }
+
+    @Override
+    public boolean mouseReleased(double mouseX, double mouseY, int button) {
+        if (button == 0) dragging = false;
+        return super.mouseReleased(mouseX, mouseY, button);
+    }
+
     @Override
     public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
-        // Volver a apretar la tecla de la pantalla la cierra
+
         if (PraxisKeys.OPEN_SKILLS.matches(keyCode, scanCode)) {
             onClose();
+            return true;
+        }
+        if (keyCode == GLFW.GLFW_KEY_LEFT) {
+            scrollBy(-ARROW_STEP);
+            return true;
+        }
+        if (keyCode == GLFW.GLFW_KEY_RIGHT) {
+            scrollBy(ARROW_STEP);
             return true;
         }
         return super.keyPressed(keyCode, scanCode, modifiers);
