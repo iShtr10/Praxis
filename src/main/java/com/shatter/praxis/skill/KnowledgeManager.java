@@ -8,6 +8,8 @@ public final class KnowledgeManager {
 
     private KnowledgeManager() {}
 
+    public static final int[] TRANSFER_AMOUNTS = {10, 100};
+
     public static long get(Player player) {
         return player.getData(PraxisAttachments.PLAYER_KNOWLEDGE).getWhole();
     }
@@ -40,5 +42,30 @@ public final class KnowledgeManager {
         if (milli <= 0) return;
 
         addMilli(player, milli);
+    }
+
+    public static boolean isTransferAmount(int amount) {
+        for (int allowed : TRANSFER_AMOUNTS) {
+            if (allowed == amount) return true;
+        }
+        return false;
+    }
+
+    public static void transferToSkill(ServerPlayer player, Skill skill, int amount) {
+        if(!isTransferAmount(amount)) return;
+
+        SkillDefinition def = SkillManager.getDefinition(player, skill);
+        if (def == null) return;
+        if (SkillManager.getXp(player, skill) <= 0L) return;
+
+        long room = def.maxXp() - SkillManager.getXp(player, skill);
+        if (room <= 0L) return;
+
+        long cost = (long) amount * PlayerKnowledge.UNITS_PER_KNOWLEDGE;
+        if (getMilli(player) < cost) return;
+
+        long applied = Math.min(amount, room);
+        addMilli(player, -applied * PlayerKnowledge.UNITS_PER_KNOWLEDGE);
+        SkillManager.addXp(player, skill, applied);
     }
 }
