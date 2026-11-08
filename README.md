@@ -4,7 +4,7 @@ A skills-and-gear progression mod for Minecraft, built with NeoForge.
 
 You get better by doing: the player levels up skills through play, and each skill grants permanent benefits. Armor and tools gaining Knowledge through use, and seven Tiers of upgrades, are planned.
 
-> **Status:** early development. All nine skills earn Knowledge and grant level benefits. The skills screen and gear Knowledge are not implemented yet.
+> **Status:** early development. All nine skills earn Knowledge and grant level benefits, and the skills screen is available. Gear Knowledge is not implemented yet.
 
 ## Target version
 
@@ -81,7 +81,7 @@ Every level of a skill grants a permanent benefit. Benefits are applied when the
 | Farming | Chance of one extra item when harvesting | 25% | +2% per level, capped at 50% |
 | Exploration | Movement speed | +15% | +1% per level, capped at +40% |
 | Fishing | Luck, as in Luck of the Sea but applied to the player | +4.5 Luck | +0.3 Luck per level, capped at +9 |
-| Vitality | Extra max health and extra health from stauration and food regeneration | +5 hearts, +20% | regeneration +1% per level, capped at +40%; +1 hearth on each odd level, capped at +10 hearths |
+| Vitality | Extra max health and extra health from saturation and food regeneration | +5 hearts, +20% | regeneration +1% per level, capped at +40%; +1 heart on each odd level, capped at +10 hearts |
 
 The exact value for each level is set in the skill's data file (see Configuration). The "past level 10" column only applies if a datapack raises `max_level` above the number of values listed.
 
@@ -116,7 +116,7 @@ The exact value for each level is set in the skill's data file (see Configuratio
 
 ### Player Knowledge
 
-Besides the Knowledge each skill earns, the player has its own Knowledge, a balance that will later be spent on skills and tools.
+Besides the Knowledge each skill earns, the player has its own Knowledge, a balance that is spent on skills from the skills screen and, in the future, on tools.
 
 - Every time a skill earns Knowledge, 20% of that amount can also be added to the player's Knowledge. The skill still gets the full amount.
 - Below the max level this has a 10% chance each time. At the max level it always happens: the skill earns nothing more, but the player receives 20%. If a single award crosses the max level, the part that no longer fits always counts.
@@ -124,6 +124,19 @@ Besides the Knowledge each skill earns, the player has its own Knowledge, a bala
 - It is stored per player, persists through death and is synced to the client.
 - Commands that set a skill directly (`set`, `max`, `addKnowledge`) do not grant player Knowledge, and nothing grants it in creative or spectator mode.
 - It is shown in an extension below the bottom-left corner of the survival inventory (`textures/gui/knowledge.background.png`). Other screens do not show it. A client mixin on `InventoryScreen` draws it behind the inventory panel.
+
+### Skills screen
+
+Press `H` (configurable in Controls, under Praxis) to open the skills screen. It does not pause the game and also opens in creative and spectator mode. Pressing `H` again, `Esc` or the Close button closes it.
+
+- Each skill is a vertical banner hung on a calcite wall, in a window styled after the advancements screen. Scroll horizontally with the mouse wheel, by holding the left button and dragging, or with the arrow keys. The wall moves with the banners.
+- Discovered skills (those with any Knowledge) come first, in the order they are registered. The rest follow as black banners with a question mark, and hovering one shows `???`.
+- A discovered banner shows the skill's logo, its name, the Knowledge it has and the Knowledge needed for the next level (or a gold `MAX` at the max level), the benefits it gives at its current level (the value in gold and bold) and its level.
+- Hovering the info icon in the top right corner of a banner explains how to gain Knowledge with that skill.
+- The `+10` and `+100` buttons spend that much of the player's Knowledge on the skill. A button is disabled when the player has less Knowledge than its value or the skill is at max level. If the skill needs less than the button gives, only what is missing is spent. Locked skills cannot receive Knowledge this way.
+- The server validates every transfer, and transferring does not grant player Knowledge back.
+
+Textures live in `assets/praxis/textures/gui/`: `window.png`, `calcite.png`, `info.button.png`, `banner/<skill>.banner.png` (50x97), `banner/locked_skill.banner.png` and `logo/<skill>.logo.png` (32x32). The names of the benefits and the texts of the "how to gain Knowledge" tooltip are the `buff.praxis.<buff>` and `skill.praxis.<skill>.info.N` entries of the language file.
 
 ### Weapon tags
 
@@ -202,10 +215,9 @@ The amounts of Knowledge given by each action are currently set in code and are 
 
 ## Planned
 
-- Skills screen
-- Knowledge on armor and tools, with Tiers 1 to 7, an upgrade table and tier gems
+- Knowledge on armor and tools, with Tiers 1 to 7, and tier gems
+- Spending player Knowledge on tools
 - Translations
-- Spending player Knowledge on skills and tools
 
 ## Building
 

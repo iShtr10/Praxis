@@ -56,16 +56,10 @@ public class BerryHarvestHandler {
         double chance = BuffManager.getValue(player, PraxisBuffs.HARVEST_FORTUNE.get());
         if (chance <= 0.0) return;
 
-        double roll = player.getRandom().nextDouble();// TEMPORAL
+        double roll = player.getRandom().nextDouble();
         boolean proc = roll < chance;
         if (proc) {
-            // +1 baya, aparte de lo que suelta la planta
             drop.setItem(stack.copyWithCount(stack.getCount() + 1));
         }
-
-        // TEMPORAL: diagnostico
-        System.out.println("[Praxis] COSECHA CLIC | " + stack.getItem()
-                + " | probabilidad=" + chance + " | tirada=" + roll
-                + " | extra=" + proc);
     }
 }

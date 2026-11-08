@@ -31,9 +31,8 @@ public class CropDropsHandler {
         double chance = BuffManager.getValue(player, PraxisBuffs.HARVEST_FORTUNE.get());
         if (chance <= 0.0) return;
 
-        double roll = player.getRandom().nextDouble();// TEMPORAL
-        boolean proc = roll < chance;// TEMPORAL
-        String given = "-";// TEMPORAL
+        double roll = player.getRandom().nextDouble();
+        boolean proc = roll < chance;
 
         if (proc) {
             for (ItemEntity drop : event.getDrops()) {
@@ -41,15 +40,9 @@ public class CropDropsHandler {
                 if (isSeed(stack)) continue;
 
                 drop.setItem(stack.copyWithCount(stack.getCount() + 1));
-                given = stack.getItem().toString();// TEMPORAL
                 break;
             }
         }
-
-        // TEMPORAL: diagnostico
-        System.out.println("[Praxis] COSECHA | " + event.getState().getBlock()
-                + " | probabilidad=" + chance + " | tirada=" + roll
-                + " | extra=" + given);
     }
 
     private static boolean isHarvest(BlockDropsEvent event) {
