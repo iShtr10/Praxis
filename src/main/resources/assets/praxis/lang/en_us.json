@@ -40,5 +40,46 @@
   "buff.praxis.arrow_damage": "%s Damage",
   "buff.praxis.armor_penetration": "%s Penetration",
   "buff.praxis.extra_health": "%s Extra Hearts",
-  "buff.praxis.health_regen": "%s Regen"
+  "buff.praxis.health_regen": "%s Regen",
+
+  "gui.praxis.skills.info_title": "How to gain Knowledge",
+
+  "skill.praxis.mining.info.1": "Break ores with a pickaxe.",
+  "skill.praxis.mining.info.2": "Rarer ores give more.",
+  "skill.praxis.mining.info.3": "No Knowledge with Silk Touch.",
+
+  "skill.praxis.woodcutting.info.1": "Break logs with an axe.",
+  "skill.praxis.woodcutting.info.2": "Nether stems give more.",
+  "skill.praxis.woodcutting.info.3": "Stripping logs does not count.",
+
+  "skill.praxis.farming.info.1": "Harvest fully grown crops.",
+  "skill.praxis.farming.info.2": "Cocoa, nether wart, berries",
+  "skill.praxis.farming.info.3": "and melons count too.",
+  "skill.praxis.farming.info.4": "Breed animals.",
+
+  "skill.praxis.combat.info.1": "Kill hostile mobs in melee.",
+  "skill.praxis.combat.info.2": "Half of the mob's health.",
+  "skill.praxis.combat.info.3": "Spawner mobs give none from level 4.",
+  "skill.praxis.combat.info.4": "Repeated kills of one mob give less.",
+
+  "skill.praxis.archery.info.1": "Kill hostile mobs with a bow",
+  "skill.praxis.archery.info.2": "or a crossbow.",
+  "skill.praxis.archery.info.3": "Same Knowledge as Combat.",
+
+  "skill.praxis.fishing.info.1": "Catch anything while fishing.",
+  "skill.praxis.fishing.info.2": "Enchanted books give much more.",
+
+  "skill.praxis.protection.info.1": "Take damage from hostile mobs.",
+  "skill.praxis.protection.info.2": "1 Knowledge per health lost,",
+  "skill.praxis.protection.info.3": "after armor reduction.",
+
+  "skill.praxis.exploration.info.1": "Discover new biomes.",
+  "skill.praxis.exploration.info.2": "The Nether gives 50% more,",
+  "skill.praxis.exploration.info.3": "the End gives double.",
+  "skill.praxis.exploration.info.4": "Travel on foot: every 100 m.",
+
+  "skill.praxis.vitality.info.1": "Regenerate health by saturation.",
+  "skill.praxis.vitality.info.2": "Golden apples and modded food",
+  "skill.praxis.vitality.info.3": "with Regeneration also count.",
+  "skill.praxis.vitality.info.4": "2 Knowledge per health point."
 }

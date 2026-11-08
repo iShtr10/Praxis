@@ -25,6 +25,7 @@ import com.shatter.praxis.skill.SkillDefinition;
 import net.minecraft.ChatFormatting;
 import net.minecraft.Util;
 import net.minecraft.network.chat.Style;
+import net.minecraft.client.resources.language.I18n;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -44,6 +45,11 @@ public class SkillsScreen extends Screen {
         return bannerTextures.computeIfAbsent(skill, s -> ResourceLocation.fromNamespaceAndPath(
                 Praxis.MOD_ID, "textures/gui/banner/" + s.getId().getPath() + ".banner.png"));
     };
+    private static final ResourceLocation BUTTON_SPRITE = ResourceLocation.withDefaultNamespace("widget/button");
+    private static final ResourceLocation BUTTON_HIGHLIGHTED_SPRITE = ResourceLocation.withDefaultNamespace("widget/button_highlighted");
+    private static final ResourceLocation BUTTON_DISABLED_SPRITE = ResourceLocation.withDefaultNamespace("widget/button_disabled");
+    private static final ResourceLocation INFO_ICON =
+            ResourceLocation.fromNamespaceAndPath(Praxis.MOD_ID, "textures/gui/info.button.png");
     private final Map<Skill, ResourceLocation> logoTextures = new HashMap<>();
 
     // Marco de la ventana (el PNG es de 256x256, el marco ocupa 252x140 arriba a la izquierda)
@@ -121,9 +127,9 @@ public class SkillsScreen extends Screen {
     private static final int TRANSFER_TEXT_COLOR = 0xFFFFFF;
     private static final int TRANSFER_TEXT_DISABLED_COLOR = 0xA0A0A0;
 
-    private static final ResourceLocation BUTTON_SPRITE = ResourceLocation.withDefaultNamespace("widget/button");
-    private static final ResourceLocation BUTTON_HIGHLIGHTED_SPRITE = ResourceLocation.withDefaultNamespace("widget/button_highlighted");
-    private static final ResourceLocation BUTTON_DISABLED_SPRITE = ResourceLocation.withDefaultNamespace("widget/button_disabled");
+    private static final int INFO_ICON_SIZE = 8;      // tamano del icono
+    private static final int INFO_ICON_MARGIN_X = 3;  // distancia al borde derecho del estandarte
+    private static final int INFO_ICON_MARGIN_Y = 1;  // distancia al borde superior del estandarte
 
     private double scroll = 0.0;
     private boolean dragging = false;
@@ -280,6 +286,8 @@ public class SkillsScreen extends Screen {
     private void renderBannerInfo(GuiGraphics graphics, Player player, Skill skill, int bx, int by) {
         graphics.blit(logoTexture(skill), bx + LOGO_X, by + LOGO_Y,
                 0, 0, LOGO_SIZE, LOGO_SIZE, LOGO_SIZE, LOGO_SIZE);
+        graphics.blit(INFO_ICON, infoIconX(bx), by + INFO_ICON_MARGIN_Y,
+                0, 0, INFO_ICON_SIZE, INFO_ICON_SIZE, INFO_ICON_SIZE, INFO_ICON_SIZE);
 
         int centerX = bx + BANNER_WIDTH / 2;
         int textY = by + LOGO_Y + LOGO_SIZE + TEXT_GAP;
@@ -417,12 +425,42 @@ public class SkillsScreen extends Screen {
             if (mouseX < bx || mouseX >= bx + BANNER_WIDTH) continue;
 
             Skill skill = skills.get(i);
-            if (!isDiscovered(player, skill)) {
-                Component text = Component.translatable("gui.praxis.skills.locked");
-                graphics.renderTooltip(font, text, mouseX, mouseY);
+            boolean discovered = isDiscovered(player, skill);
+
+            if (discovered && isOverInfoIcon(mouseX, mouseY, bx, bannerTop)) {
+                graphics.renderComponentTooltip(font, infoLines(skill), mouseX, mouseY);
+                return;
             }
+
+            Component text = discovered
+                    ? skill.getDisplayName()
+                    : Component.translatable("gui.praxis.skills.locked");
+
+            graphics.renderTooltip(font, text, mouseX, mouseY);
             return;
         }
+    }
+
+    private int infoIconX(int bx) {
+        return bx + BANNER_WIDTH - INFO_ICON_SIZE - INFO_ICON_MARGIN_X;
+    }
+
+    private boolean isOverInfoIcon(double mouseX, double mouseY, int bx, int by) {
+        int x = infoIconX(bx);
+        int y = by + INFO_ICON_MARGIN_Y;
+        return mouseX >= x && mouseX < x + INFO_ICON_SIZE
+                && mouseY >= y && mouseY < y + INFO_ICON_SIZE;
+    }
+
+    private List<Component> infoLines(Skill skill) {
+        List<Component> lines = new ArrayList<>();
+        lines.add(Component.translatable("gui.praxis.skills.info_title").withStyle(ChatFormatting.GOLD));
+
+        for (int i = 1; I18n.exists(skill.getDescriptionId() + ".info." + i); i++) {
+            lines.add(Component.translatable(skill.getDescriptionId() + ".info." + i)
+                    .withStyle(ChatFormatting.GRAY));
+        }
+        return lines;
     }
 
     private void drawWallClipped(GuiGraphics graphics, int left, int top, int x0, int y0, int x1, int y1) {
