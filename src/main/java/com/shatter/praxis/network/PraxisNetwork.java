@@ -16,5 +16,10 @@ public final class PraxisNetwork {
                 KillLimitPayload.TYPE,
                 KillLimitPayload.STREAM_CODEC,
                 ClientPayloadHandler::handleKillLimit);
+
+        registrar.playToServer(
+                TransferKnowledgePayload.TYPE,
+                TransferKnowledgePayload.STREAM_CODEC,
+                ServerPayloadHandler::handlerTransferKnowledge);
     }
 }

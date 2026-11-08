@@ -19,7 +19,26 @@
   "gui.praxis.skills.title": "Skills",
   "gui.praxis.skills.close": "Close",
   "gui.praxis.skills.locked": "???",
+  "gui.praxis.skills.knowledge": "Current: %s",
+  "gui.praxis.skills.next_level": "Next: %s",
+  "gui.praxis.skills.max": "Max",
+  "gui.praxis.skills.level": "%s",
+  "gui.praxis.skills.transfer": "+%s",
 
   "key.categories.praxis": "Praxis",
-  "key.praxis.open_skills": "Open Skills"
+  "key.praxis.open_skills": "Open Skills",
+
+  "buff.praxis.mining_speed": "%s Efficiency",
+  "buff.praxis.woodcutting_speed": "%s Efficiency",
+  "buff.praxis.harvest_fortune": "%s Luck",
+  "buff.praxis.combat_damage": "%s Damage",
+  "buff.praxis.combat_attack_speed": "%s Attack Speed",
+  "buff.praxis.fishing_luck": "%s Luck",
+  "buff.praxis.movement_speed": "%s Speed",
+  "buff.praxis.damage_resistance": "%s Armor",
+  "buff.praxis.knockback_resistance": "%s Knockback Res.",
+  "buff.praxis.arrow_damage": "%s Damage",
+  "buff.praxis.armor_penetration": "%s Penetration",
+  "buff.praxis.extra_health": "%s Extra Hearts",
+  "buff.praxis.health_regen": "%s Regen"
 }
