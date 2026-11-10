@@ -3,6 +3,7 @@ package com.shatter.praxis.tier;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
 import io.netty.buffer.ByteBuf;
+import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.Style;
 import net.minecraft.network.codec.ByteBufCodecs;
@@ -65,8 +66,7 @@ public enum Tier {
     }
 
     public Component displayName() {
-        return Component.literal("Tier " +
-                numeral).withStyle(Style.EMPTY.withColor(color));
+        return Component.translatable("tooltip.praxis.tier", numeral).withStyle(Style.EMPTY.withColor(color)).withStyle(ChatFormatting.BOLD);
     }
 
     public static Tier byLevel(int level) {

@@ -81,5 +81,9 @@
   "skill.praxis.vitality.info.1": "Regenerate health by saturation.",
   "skill.praxis.vitality.info.2": "Golden apples and modded food",
   "skill.praxis.vitality.info.3": "with Regeneration also count.",
-  "skill.praxis.vitality.info.4": "2 Knowledge per health point."
+  "skill.praxis.vitality.info.4": "2 Knowledge per health point.",
+
+  "tooltip.praxis.tier": "Tier %s",
+  "tooltip.praxis.tier_knowledge": "%1$s / %2$s",
+  "tooltip.praxis.tier_max": "Max"
 }
