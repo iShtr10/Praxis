@@ -6,5 +6,7 @@ public class ItemKnowledgeXp {
 
     public static final long HOE_TILL_XP = 2;
 
+    public static final long ELYTRA_SECOND_MILLI = 100;
+
     private ItemKnowledgeXp() {}
 }
