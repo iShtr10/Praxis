@@ -1,12 +1,8 @@
 package com.shatter.praxis;
 
-import com.shatter.praxis.registry.PraxisAttachments;
-import com.shatter.praxis.registry.PraxisRegistries;
-import com.shatter.praxis.registry.PraxisSkills;
-import com.shatter.praxis.registry.PraxisDataComponents;
+import com.shatter.praxis.registry.*;
 import com.shatter.praxis.skill.SkillDefinition;
 import com.shatter.praxis.network.PraxisNetwork;
-import com.shatter.praxis.registry.PraxisBuffs;
 import com.shatter.praxis.tier.TierDefinition;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
@@ -26,6 +22,8 @@ public class Praxis {
         PraxisAttachments.ATTACHMENTS.register(modEventBus);
         PraxisBuffs.BUFFS.register(modEventBus);
         PraxisDataComponents.DATA_COMPONENTS.register(modEventBus);
+        PraxisItems.ITEMS.register(modEventBus);
+        PraxisCreativeTabs.TABS.register(modEventBus);
     }
 
     private void onNewRegistry(NewRegistryEvent event) {

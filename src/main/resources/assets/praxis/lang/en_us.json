@@ -85,5 +85,8 @@
 
   "tooltip.praxis.tier": "Tier %s",
   "tooltip.praxis.tier_knowledge": "%1$s / %2$s",
-  "tooltip.praxis.tier_max": "Max"
+  "tooltip.praxis.tier_max": "Max",
+
+  "item.praxis.tier_gem": "%s Gem",
+  "itemGroup.praxis": "Praxis"
 }
