@@ -1,0 +1,39 @@
+{
+  "replace": false,
+  "values": [
+    "#praxis:melee_weapons",
+    "#praxis:ranged_weapons",
+    "#minecraft:pickaxes",
+    "#minecraft:shovels",
+    "#minecraft:hoes",
+    "#minecraft:trimmable_armor",
+    "minecraft:turtle_helmet",
+    "minecraft:elytra",
+    "minecraft:shield",
+    "minecraft:fishing_rod",
+    {
+      "id": "#c:armors",
+      "required": false
+    },
+    {
+      "id": "#c:tools",
+      "required": false
+    },
+    {
+      "id": "#c:tools/shield",
+      "required": false
+    },
+    {
+      "id": "#c:tools/fishing_rod",
+      "required": false
+    },
+    {
+      "id": "#c:tools/trident",
+      "required": false
+    },
+    {
+      "id": "#c:tools/mace",
+      "required": false
+    }
+  ]
+}

@@ -3,6 +3,7 @@ package com.shatter.praxis;
 import com.shatter.praxis.registry.PraxisAttachments;
 import com.shatter.praxis.registry.PraxisRegistries;
 import com.shatter.praxis.registry.PraxisSkills;
+import com.shatter.praxis.registry.PraxisDataComponents;
 import com.shatter.praxis.skill.SkillDefinition;
 import com.shatter.praxis.network.PraxisNetwork;
 import com.shatter.praxis.registry.PraxisBuffs;
@@ -23,6 +24,7 @@ public class Praxis {
         PraxisSkills.SKILLS.register(modEventBus);
         PraxisAttachments.ATTACHMENTS.register(modEventBus);
         PraxisBuffs.BUFFS.register(modEventBus);
+        PraxisDataComponents.DATA_COMPONENTS.register(modEventBus);
     }
 
     private void onNewRegistry(NewRegistryEvent event) {
