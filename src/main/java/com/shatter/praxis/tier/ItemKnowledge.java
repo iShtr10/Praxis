@@ -62,4 +62,18 @@ public final class ItemKnowledge {
     public static void awardXp(ServerPlayer player, ItemStack stack, long xp) {
         awardMilli(player ,stack, xp * UNITS_PER_KNOWLEDGE);
     }
+
+    public static boolean setMilli(RegistryAccess access, ItemStack stack, long milli) {
+        long required = requiredWhole(access, stack);
+        if (required <= 0) {
+            return false;
+        }
+        long clamped = Math.max(0L, Math.min(milli, required * UNITS_PER_KNOWLEDGE));
+        if (clamped == 0L) {
+            stack.remove(PraxisDataComponents.KNOWLEDGE.get());
+        } else {
+            stack.set(PraxisDataComponents.KNOWLEDGE.get(), clamped);
+        }
+        return true;
+    }
 }
