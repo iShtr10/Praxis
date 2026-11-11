@@ -2,8 +2,8 @@ package com.shatter.praxis.tier;
 
 import com.shatter.praxis.registry.PraxisDataComponents;
 import net.minecraft.core.RegistryAccess;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.server.level.ServerPlayer;
 
 public final class ItemKnowledge {
 
@@ -50,5 +50,16 @@ public final class ItemKnowledge {
         long updated = Math.min(cap, current + milli);
         stack.set(PraxisDataComponents.KNOWLEDGE.get(), updated);
         return updated - current;
+    }
+
+    public static void awardMilli(ServerPlayer player, ItemStack stack, long milli) {
+        if (player.isCreative() || stack.isEmpty()) {
+            return;
+        }
+        addMilli(player.level().registryAccess(), stack, milli);
+    }
+
+    public static void awardXp(ServerPlayer player, ItemStack stack, long xp) {
+        awardMilli(player ,stack, xp * UNITS_PER_KNOWLEDGE);
     }
 }
