@@ -1,0 +1,54 @@
+package com.shatter.praxis.tier;
+
+import com.shatter.praxis.registry.PraxisDataComponents;
+import net.minecraft.core.RegistryAccess;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+
+public final class ItemKnowledge {
+
+    public static final int UNITS_PER_KNOWLEDGE = 1000;
+
+    private ItemKnowledge() {}
+
+    public static long getMilli(ItemStack stack) {
+        return stack.getOrDefault(PraxisDataComponents.KNOWLEDGE.get(), 0L);
+    }
+
+    public static long getWhole(ItemStack stack) {
+        return getMilli(stack) / UNITS_PER_KNOWLEDGE;
+    }
+
+    public static long requiredWhole(RegistryAccess access, ItemStack stack) {
+        Tier tier = ItemTiers.get(stack);
+        if (tier == null  || tier.isMax()) {
+            return -1L;
+        }
+        TierDefinition definition = TierDefinition.get(access, tier);
+        if (definition == null) {
+            return -1L;
+        }
+        return definition.knowledgeRequired().map(Integer::longValue).orElse(-1L);
+    }
+
+    public static boolean isReady(RegistryAccess access, ItemStack stack) {
+        long required = requiredWhole(access, stack);
+        return required > 0 && getMilli(stack) >= required * UNITS_PER_KNOWLEDGE;
+    }
+
+    public static boolean canGain(RegistryAccess access, ItemStack stack) {
+        long required = requiredWhole(access, stack);
+        return required > 0 && getMilli(stack) < required * UNITS_PER_KNOWLEDGE;
+    }
+
+    public static long addMilli(RegistryAccess access, ItemStack stack, long milli) {
+        if (milli <= 0 || !canGain(access, stack)) {
+            return 0L;
+        }
+        long cap = requiredWhole(access, stack) * UNITS_PER_KNOWLEDGE;
+        long current = getMilli(stack);
+        long updated = Math.min(cap, current + milli);
+        stack.set(PraxisDataComponents.KNOWLEDGE.get(), updated);
+        return updated - current;
+    }
+}
