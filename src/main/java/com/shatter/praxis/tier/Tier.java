@@ -67,7 +67,13 @@ public enum Tier {
         return isMax() ? null : byLevel(level + 1);
     }
 
+    public Tier previous() { return level == MIN_LEVEL ? null : byLevel(level -1); }
+
     public Component displayName() {
+        return Component.translatable("tooltip.praxis.tier", numeral).withStyle(Style.EMPTY.withColor(color));
+    }
+
+    public Component displayNameBold() {
         return Component.translatable("tooltip.praxis.tier", numeral).withStyle(Style.EMPTY.withColor(color)).withStyle(ChatFormatting.BOLD);
     }
 

@@ -25,7 +25,7 @@ public class PraxisItems {
                     () -> new TierGemItem(tier, new Item.Properties()
                             .stacksTo(16)
                             .component(DataComponents.ITEM_NAME,
-                                    Component.translatable("item.praxis.tier_gem", tier.displayName())))));
+                                    Component.translatable("item.praxis.tier_gem", tier.displayNameBold())))));
         }
     }
 

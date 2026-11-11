@@ -87,6 +87,11 @@
   "tooltip.praxis.tier_knowledge": "%1$s / %2$s",
   "tooltip.praxis.tier_max": "Max",
 
+  "tooltip.praxis.tier_gem.use": "Use in an anvil on a %s piece",
+  "tooltip.praxis.tier_gem.use_untiered": "Use in an anvil on a piece without tier",
+  "tooltip.praxis.tier_gem.knowledge": "The piece needs maximum Knowledge",
+  "tooltip.praxis.tier_gem.result": "Upgrades it to %s",
+
   "item.praxis.tier_gem": "%s Gem",
   "itemGroup.praxis": "Praxis"
 }
