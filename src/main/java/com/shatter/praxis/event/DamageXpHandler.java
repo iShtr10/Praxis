@@ -4,6 +4,7 @@ import com.shatter.praxis.Praxis;
 import com.shatter.praxis.registry.PraxisSkills;
 import com.shatter.praxis.skill.ProtectionXp;
 import com.shatter.praxis.skill.SkillManager;
+import com.shatter.praxis.tier.ArmorKnowledge;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.monster.Enemy;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -23,6 +24,8 @@ public class DamageXpHandler {
         float damage = event.getNewDamage();
         if (damage <= 0f) return;
 
-        SkillManager.awardMilliXp(player, PraxisSkills.PROTECTION.get(), ProtectionXp.milliXpFor(damage));
+        long milli = ProtectionXp.milliXpFor(damage);
+        SkillManager.awardMilliXp(player, PraxisSkills.PROTECTION.get(), milli);
+        ArmorKnowledge.award(player, milli);
     }
 }

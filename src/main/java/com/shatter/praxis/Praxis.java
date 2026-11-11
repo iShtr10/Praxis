@@ -7,6 +7,7 @@ import com.shatter.praxis.registry.PraxisDataComponents;
 import com.shatter.praxis.skill.SkillDefinition;
 import com.shatter.praxis.network.PraxisNetwork;
 import com.shatter.praxis.registry.PraxisBuffs;
+import com.shatter.praxis.tier.TierDefinition;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.registries.NewRegistryEvent;
@@ -37,5 +38,10 @@ public class Praxis {
                 PraxisRegistries.SKILL_DEFINITION_KEY,
                 SkillDefinition.CODEC,
                 SkillDefinition.CODEC);
+
+        event.dataPackRegistry(
+                PraxisRegistries.TIER_DEFINITION_KEY,
+                TierDefinition.CODEC,
+                TierDefinition.CODEC);
     }
 }

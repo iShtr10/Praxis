@@ -22,6 +22,7 @@ public final class ItemTiers {
         if (!canHaveTier(stack)) {
             return false;
         }
+        stack.remove(PraxisDataComponents.KNOWLEDGE.get());
         if (tier == null) {
             stack.remove(PraxisDataComponents.TIER.get());
         } else {

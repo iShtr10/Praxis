@@ -6,6 +6,8 @@ import com.shatter.praxis.skill.CombatXp;
 import com.shatter.praxis.skill.KillTracker;
 import com.shatter.praxis.skill.Skill;
 import com.shatter.praxis.skill.SkillManager;
+import com.shatter.praxis.tier.ItemKnowledge;
+import com.shatter.praxis.tier.KillWeapons;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Mob;
@@ -41,6 +43,7 @@ public class KillXpHandler {
 
         long xp = KillTracker.adjustXp(player, mob.getType(), CombatXp.xpFor(mob));
         SkillManager.awardXp(player, skill, xp);
+        ItemKnowledge.awardXp(player, KillWeapons.find(player, source), xp);
     }
 
     private static boolean isFromSpawner(Mob mob) {

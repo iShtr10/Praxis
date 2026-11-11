@@ -7,6 +7,9 @@ import com.shatter.praxis.skill.WoodcuttingXp;
 import com.shatter.praxis.skill.FarmingXp;
 import com.shatter.praxis.skill.SkillManager;
 import com.shatter.praxis.skill.Harvests;
+import com.shatter.praxis.tier.ItemKnowledge;
+import com.shatter.praxis.tier.ItemKnowledgeXp;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
@@ -43,14 +46,23 @@ public class BlockBreakXpHandler {
             long xp = MiningXp.xpFor(event.getState());
             if (xp > 0 && !dropsItself(level, event.getPos(), state, player, tool)) {
                 SkillManager.awardXp(player, PraxisSkills.MINING.get(), xp);
+                ItemKnowledge.awardXp(player, tool, xp);
             }
         }
 
+        // Hacha en mano y bloque que se pueda talar
         if (tool.canPerformAction(ItemAbilities.AXE_DIG)) {
             long xp = WoodcuttingXp.xpFor(state);
             if (xp > 0) {
                 SkillManager.awardXp(player, PraxisSkills.WOODCUTTING.get(), xp);
+                ItemKnowledge.awardXp(player, tool, xp);
             }
+        }
+
+        // Pala en mano y bloque que se rompe con pala
+        if (tool.canPerformAction(ItemAbilities.SHOVEL_DIG)
+        && state.is(BlockTags.MINEABLE_WITH_SHOVEL)) {
+            ItemKnowledge.awardMilli(player, tool, ItemKnowledgeXp.SHOVEL_BLOCK_MILLI);
         }
 
         long farmingXp = FarmingXp.cropXp(state);
