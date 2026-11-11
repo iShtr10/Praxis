@@ -24,6 +24,7 @@ public class Praxis {
         PraxisDataComponents.DATA_COMPONENTS.register(modEventBus);
         PraxisItems.ITEMS.register(modEventBus);
         PraxisCreativeTabs.TABS.register(modEventBus);
+        PraxisLootConditions.LOOT_CONDITIONS.register(modEventBus);
     }
 
     private void onNewRegistry(NewRegistryEvent event) {
