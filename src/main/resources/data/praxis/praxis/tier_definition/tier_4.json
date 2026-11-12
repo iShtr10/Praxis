@@ -1,1 +1,4 @@
-{ "knowledge_required": 2915 }
+{
+  "knowledge_required": 2915,
+  "upgrade_cost": 6
+}
