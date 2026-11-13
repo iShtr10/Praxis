@@ -92,6 +92,9 @@
   "tooltip.praxis.tier_gem.knowledge": "The piece needs maximum Knowledge",
   "tooltip.praxis.tier_gem.result": "Upgrades it to %s",
 
+  "tooltip.praxis.tier_scroll": "Use in an anvil on any piece of a lower tier, even one without a tier and whatever its Knowledge, to raise it straight to %s.",
+
   "item.praxis.tier_gem": "%s Gem",
+  "item.praxis.tier_scroll": "%s Scroll",
   "itemGroup.praxis": "Praxis"
 }
