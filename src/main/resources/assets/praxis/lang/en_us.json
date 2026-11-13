@@ -93,5 +93,6 @@
   "tooltip.praxis.tier_gem.result": "Upgrades it to %s",
 
   "item.praxis.tier_gem": "%s Gem",
+  "item.praxis.tier_scroll": "%s Scroll",
   "itemGroup.praxis": "Praxis"
 }

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "praxis:item/scroll.item",
+    "layer1": "praxis:item/scroll.strip"
+  }
+}

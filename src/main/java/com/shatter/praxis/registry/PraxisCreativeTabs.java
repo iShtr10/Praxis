@@ -24,6 +24,9 @@ public class PraxisCreativeTabs {
                         for (Tier tier : Tier.values()) {
                             output.accept(PraxisItems.tierGem(tier).get());
                         }
+                        for (Tier tier : Tier.values()) {
+                            output.accept(PraxisItems.tierScroll(tier).get());
+                        }
                     })
                     .build());
 }
