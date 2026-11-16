@@ -1,3 +1,4 @@
 {
-  "upgrade_cost": 11
+  "upgrade_cost": 11,
+  "initial_chance": 0.001
 }

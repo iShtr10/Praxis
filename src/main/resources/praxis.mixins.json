@@ -4,7 +4,9 @@
   "package": "com.shatter.praxis.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
-    "FoodDataMixin"
+    "FoodDataMixin",
+    "AnvilMenuMixin",
+    "ItemCraftMixin"
   ],
   "client": [
     "InventoryScreenMixin"

@@ -8,14 +8,18 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.Optional;
 
-public record TierDefinition(Optional<Integer> knowledgeRequired, Optional<Integer> upgradeCost) {
+public record TierDefinition(Optional<Integer> knowledgeRequired,
+                             Optional<Integer> upgradeCost,
+                             Optional<Double> initialChance) {
 
     public static final Codec<TierDefinition> CODEC = RecordCodecBuilder.create(instance -> instance.group(
             Codec.intRange(1, 100_000_000).optionalFieldOf("knowledge_required")
                     .forGetter(TierDefinition::knowledgeRequired),
             Codec.intRange(1, 100).optionalFieldOf("upgrade_cost")
-                    .forGetter(TierDefinition::upgradeCost))
-            .apply(instance, TierDefinition::new));
+                    .forGetter(TierDefinition::upgradeCost),
+            Codec.doubleRange(0.0, 1.0).optionalFieldOf("initial_chance")
+                    .forGetter(TierDefinition::initialChance)
+            ).apply(instance, TierDefinition::new));
 
     @Nullable
     public static TierDefinition get(RegistryAccess access, Tier tier) {

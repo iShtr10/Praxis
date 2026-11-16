@@ -1,4 +1,5 @@
 {
   "knowledge_required": 4775,
-  "upgrade_cost": 9
+  "upgrade_cost": 9,
+  "initial_chance": 0.0025
 }
