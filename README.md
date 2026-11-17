@@ -2,9 +2,9 @@
 
 A skills-and-gear progression mod for Minecraft, built with NeoForge.
 
-You get better by doing: the player levels up skills through play, and each skill grants permanent benefits. Armor and tools gaining Knowledge through use, and seven Tiers of upgrades, are planned.
+You get better by doing: the player levels up skills through play, and each skill grants permanent benefits. Armor and tools also gain Knowledge through use and can be upgraded through seven Tiers.
 
-> **Status:** early development. All nine skills earn Knowledge and grant level benefits, and the skills screen is available. Gear Knowledge is not implemented yet.
+> **Status:** early development. All nine skills earn Knowledge and grant level benefits, and the skills screen is available. Gear has Tiers, Knowledge, gems and scrolls. The benefits each Tier gives to a piece are not implemented yet.
 
 ## Target version
 
@@ -157,6 +157,113 @@ Weapons from other mods that use the vanilla or common tags are picked up automa
 }
 ```
 
+---
+
+### Tiers
+
+Armor and tools can have a Tier, from I to VII. A piece without a Tier (Tier 0) is a normal Minecraft item and shows nothing extra.
+
+| Tier | Color |
+|---|---|
+| I | Gray |
+| II | Green |
+| III | Blue |
+| IV | Violet |
+| V | Gold |
+| VI | Red |
+| VII | Aqua |
+
+- Which items can have a Tier is defined by the `praxis:tierable` item tag: swords, axes, pickaxes, shovels, hoes, armor, bow, crossbow, trident, mace, shield, fishing rod, elytra and turtle helmet. Items from other mods that use the vanilla or common tags are picked up automatically. Add more with a datapack file (`"replace": false`), as with the weapon tags.
+- A piece with a Tier shows it right below its name in the tooltip, followed by its Knowledge (`current / needed`, with a green check when it is ready to go up). Tier VII shows a gold `Max` instead.
+- A frame of the Tier's color is drawn around the item in inventories, chests and the hotbar (`textures/gui/tier.frame.png`).
+- The Tier and the Knowledge are stored on the item itself, so they stay with it wherever it goes.
+
+### Gear Knowledge
+
+Pieces with Tier I to VI earn Knowledge by being used, the same way skills do. When an action also earns Knowledge for a skill (mining ores, felling logs, kills, fishing, damage taken), the piece earns the same amount and follows the same anti-farming rules (no Knowledge in creative, spawner mobs from level 4, the kill limit, and so on). The shovel, hoe, shield and elytra have their own fixed values, listed below. Tier 0 pieces earn nothing until they get a Tier.
+
+| Piece | Earns Knowledge when |
+|---|---|
+| Pickaxe | Breaking ores (same amount as Mining) |
+| Axe | Breaking logs (same amount as Woodcutting) and killing hostile mobs (same amount as Combat) |
+| Shovel | Breaking blocks that need a shovel: 0.1 per block (1 every 10 blocks) |
+| Hoe | Tilling a block into farmland: 2 |
+| Sword, mace, trident | Killing a hostile mob (same amount as Combat). A thrown trident adds it to the trident itself, so it comes back with the Knowledge when picked up |
+| Bow, crossbow | Killing a hostile mob with an arrow it fired (same amount as Archery). The weapon must still be in a hand |
+| Fishing rod | Every catch (same amount as Fishing) |
+| Armor, turtle helmet | Taking damage from a hostile mob, 1 per health point lost after armor reduction, split equally between the worn pieces that can still gain Knowledge |
+| Shield | Blocking an attack from a hostile mob: 1 per point of damage blocked |
+| Elytra | Gliding: 1 every 10 seconds |
+
+- Mining tools and melee weapons always use the main hand. The hoe is the one used to till. Fishing rods, bows and crossbows are looked for in the main hand first and then in the off hand. The shield is the one used to block.
+- Knowledge is kept in thousandths internally, so fractions are never lost, but it is always shown as a whole number.
+- A piece stops earning Knowledge when it reaches the amount needed for its Tier. At that moment the green check appears.
+- Knowledge needed to go up from each Tier:
+
+| Tier | I | II | III | IV | V | VI |
+|---|---|---|---|---|---|---|
+| To the next Tier | 756 | 1,392 | 2,082 | 2,915 | 3,780 | 4,775 |
+
+Going from Tier I to VII adds up to 15,700 Knowledge, close to the Knowledge of a skill at max level.
+
+### Upgrading a Tier
+
+Pieces are upgraded in the anvil, with the piece in the left slot.
+
+**Tier gems** (`praxis:tier_gem_1` to `praxis:tier_gem_7`, stack of 16)
+
+- A Tier N gem takes a Tier N-1 piece to Tier N. A piece without a Tier is taken to Tier I by a Tier I gem.
+- From Tier I on, the piece must have all the Knowledge its Tier needs. The anvil shows no result until it does.
+- The piece keeps its enchantments, durability and name, goes to the new Tier and starts again with 0 Knowledge. One gem is consumed.
+- The cost is set per Tier (`upgrade_cost`): 2, 3, 5, 6, 8, 9 and 11 levels for Tiers I to VII.
+
+**Tier scrolls** (`praxis:tier_scroll_1` to `praxis:tier_scroll_7`, one per stack)
+
+- A scroll upgrades any piece of a lower Tier, including a piece without one, whatever its Knowledge. It can skip Tiers. A scroll of the same or a lower Tier than the piece is refused.
+- The piece goes to the scroll's Tier with 0 Knowledge. One scroll is consumed.
+- The cost is the sum of the costs of every Tier climbed, minus 15% (rounded), never more than 39 levels, so going from Tier 0 to VII is always possible. For example, Tier I to IV costs 3 + 5 + 6 = 14, so 12 levels.
+
+Renaming in the same step adds 1 level, as in vanilla.
+
+**Combining two pieces.** Two pieces of the same type can be combined in the anvil as usual (durability and enchantments follow vanilla). If at least one has a Tier, the result keeps the higher Tier and 70% of the highest Knowledge of the two. A Tier VII result keeps no Knowledge. When neither piece is damaged and both have the same enchantments, vanilla gives no result, so Praxis offers one for 2 levels as long as something changes.
+
+### Gems and scrolls in the world
+
+Gems and scrolls are found in the loot of structure chests, and they get rarer and live in harder structures at higher Tiers. The chance is per chest.
+
+- **Gems stack up:** a chest of Tier N can give gems of Tier I up to Tier N.
+- **Scrolls do not stack up:** a chest only gives the scroll of its own Tier. Scrolls are much rarer than gems.
+
+| Tier | Gem | Scroll | Chests |
+|---|---|---|---|
+| I | 35% | 5% | Dungeons, mineshafts, villages, ruined portals, small shipwrecks and ocean ruins, trial chamber rooms |
+| II | 25% | 4% | Desert and jungle temples, pillager outposts, igloos, shipwreck treasure, big ocean ruins, buried treasure |
+| III | 16% | 3% | Strongholds, Nether fortresses, bastions, trial chamber vaults |
+| IV | 10% | 1.5% | Woodland mansions, bastion treasure rooms |
+| V | 6% | 0.75% | End cities, ominous vaults |
+| VI | 3% | 0.25% | Ancient cities |
+| VII | 1.5% | 0.1% | Ancient city ice boxes |
+
+- Every chest from another mod (any loot table with a `chests/` path) can give Tier I gems and scrolls.
+- The bonus chest and the jungle temple dispenser give nothing.
+- Gems are not craftable yet. Scrolls are not craftable.
+
+### Initial Tier
+
+A piece that is crafted or found can come with a Tier already. The chance is rolled for each piece, from Tier VII down to Tier I, and the first Tier that comes up is used.
+
+| Tier | I | II | III | IV | V | VI | VII |
+|---|---|---|---|---|---|---|---|
+| Chance | 6% | 4% | 2% | 1% | 0.5% | 0.25% | 0.1% |
+
+About 13 of every 100 pieces get a Tier. It applies to:
+
+- Crafting, when the piece is taken from the result slot: crafting table, inventory grid and Crafter block. The result preview shows no Tier, so it cannot be rerolled by moving ingredients.
+- Pieces in the normal loot of structure chests: no extra items are added to the chests.
+- Pieces caught by fishing.
+
+Pieces that already have a Tier are never rolled again, and upgrading in the smithing table keeps the Tier.
+
 ### Commands
 
 All commands start with `/praxis`. Listing is open to everyone; the rest require operator permissions (level 2).
@@ -172,8 +279,13 @@ All commands start with `/praxis`. Listing is open to everyone; the rest require
 | `/praxis knowledge set <value> [targets]` | Sets the player´s Knowledge. Decimals are allowed (for example `0.5`) |
 | `/praxis knowledge add <value> [targets]` | Adds Knowledge to the player (a negative value removes it) |
 | `/praxis knowledge reset [targets]` | Sets the player´s Knowledge to 0 |
+| `/praxis tier set <0-7>` | Sets the Tier of the item in your main hand (0 removes it and its Knowledge) |
+| `/praxis tier knowledge set <amount>` | Sets the Knowledge of the item in your main hand, up to what its Tier needs |
+| `/praxis tier knowledge add <amount>` | Adds Knowledge to the item in your main hand, up to what its Tier needs |
 
 `<skill>` is the skill name (for example `mining`) or `all`. `[targets]` is an optional player selector; without it, the command applies to the player running it.
+
+The `/praxis tier` commands only affect the player running them and the item in their main hand, and only work on items in the `praxis:tierable` tag. Knowledge commands need a piece with Tier I to VI.
 
 ## Configuration
 
@@ -211,11 +323,68 @@ Each entry in `buffs` is one level benefit:
 - `cap` (optional): the maximum value the benefit can reach.
   These files are loaded when a world or server starts. `/reload` does not reload them, so rejoin the world after editing.
 
-The amounts of Knowledge given by each action are currently set in code and are not configurable.
+The amounts of Knowledge given by each action are currently set in code and are not configurable. Gear Knowledge uses the same amounts as the skills, plus the fixed values listed in Gear Knowledge.
+
+### Tier definitions
+
+Each Tier is defined by datapack, one file per Tier:
+
+```
+data/praxis/praxis/tier_definition/tier_<1-7>.json
+```
+
+```json
+{
+  "knowledge_required": 756,
+  "upgrade_cost": 2,
+  "initial_chance": 0.06
+}
+```
+
+- `knowledge_required`: Knowledge needed to go up from this Tier to the next. Tier VII has none.
+- `upgrade_cost`: levels an upgrade to this Tier costs in the anvil with a gem. Scrolls use the sum of the costs of the Tiers they climb.
+- `initial_chance`: chance (0 to 1) that a crafted or found piece comes with this Tier.
+
+These files are loaded when a world or server starts. `/reload` does not reload them, so rejoin the world after editing.
+
+### Loot tables and modifiers
+
+Gems and scrolls are added to chests with global loot modifiers, so everything is editable with a datapack:
+
+```
+data/praxis/loot_table/gems/tier_<1-7>.json           chance of each gem
+data/praxis/loot_table/scrolls/tier_<1-7>.json        chance of each scroll
+data/praxis/loot_modifiers/tier_gem_<1-7>.json        chests that give each gem
+data/praxis/loot_modifiers/tier_scroll_<1-7>.json     chests that give each scroll
+data/praxis/loot_modifiers/roll_item_tiers.json       initial Tier of pieces in chests
+data/praxis/loot_modifiers/roll_item_tiers_fishing.json  initial Tier of pieces caught by fishing
+data/neoforge/loot_modifiers/global_loot_modifiers.json  list that activates them
+```
+
+To make a chest of another mod give higher Tiers, add a file like this to your datapack and list it in your own `global_loot_modifiers.json` (with `"replace": false`):
+
+```json
+// data/yourpack/loot_modifiers/praxis_tier_2_extra.json
+{
+  "type": "neoforge:add_table",
+  "conditions": [
+    {
+      "condition": "minecraft:any_of",
+      "terms": [
+        { "condition": "neoforge:loot_table_id", "loot_table_id": "yourmod:chests/your_chest" }
+      ]
+    }
+  ],
+  "table": "praxis:gems/tier_2"
+}
+```
+
+Two loot conditions are added: `praxis:chest_table` (any chest loot table) and `praxis:modded_chest` (chest loot tables of other mods).
 
 ## Planned
 
-- Knowledge on armor and tools, with Tiers 1 to 7, and tier gems
+- The benefits each Tier gives to a piece
+- Crafting recipes for tier gems
 - Spending player Knowledge on tools
 - Translations
 
