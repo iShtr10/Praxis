@@ -21,6 +21,11 @@ public final class KillWeapons {
             return main.is(PraxisBuffs.MELEE_WEAPONS) ? main : ItemStack.EMPTY;
         }
 
+        if (direct instanceof ThrownTrident trident) {
+            ItemStack thrown = trident.getPickupItemStackOrigin();
+            return thrown.is(PraxisBuffs.MELEE_WEAPONS) ? thrown : ItemStack.EMPTY;
+        }
+
         if (direct instanceof AbstractArrow arrow && !(arrow instanceof ThrownTrident)) {
             ItemStack fired = arrow.getWeaponItem();
             if (fired == null || !fired.is(PraxisBuffs.RANGED_WEAPONS)) {
