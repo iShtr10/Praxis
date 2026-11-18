@@ -246,7 +246,29 @@ Gems and scrolls are found in the loot of structure chests, and they get rarer a
 
 - Every chest from another mod (any loot table with a `chests/` path) can give Tier I gems and scrolls.
 - The bonus chest and the jungle temple dispenser give nothing.
-- Gems are not craftable yet. Scrolls are not craftable.
+- Gems can also be crafted (see below). Scrolls are not craftable.
+
+### Crafting gems
+
+Each gem is crafted in the crafting table with the same shape: the gem of the previous Tier in the center, a ring of two materials around it. The Tier I gem has no previous gem, and takes an ender pearl in the center.
+
+```
+C T C
+S X S      C = corners, T = top and bottom, S = sides, X = center
+C T C
+```
+
+| Gem | C (corners) | T (top and bottom) | S (sides) | X (center) |
+|---|---|---|---|---|
+| Tier I | Iron ingot | Amethyst shard | Amethyst shard | Ender pearl |
+| Tier II | Emerald | Amethyst shard | Amethyst shard | Tier I gem |
+| Tier III | Prismarine shard | Nautilus shell | Lapis lazuli | Tier II gem |
+| Tier IV | Redstone block | Blaze rod | Blaze rod | Tier III gem |
+| Tier V | Echo shard | Ghast tear | Phantom membrane | Tier IV gem |
+| Tier VI | Diamond | Gold block | Ender eye | Tier V gem |
+| Tier VII | Netherite scrap | Breeze rod | Shulker shell | Tier VI gem |
+
+Each recipe is unlocked in the recipe book the first time you hold any of the items it needs. Crafting a Tier VII gem from scratch takes one of each recipe: 4 iron ingots, 4 emeralds, 8 amethyst shards, 1 ender pearl, 2 nautilus shells, 2 lapis lazuli, 4 prismarine shards, 4 redstone blocks, 4 blaze rods, 4 echo shards, 2 ghast tears, 2 phantom membranes, 2 ender eyes, 2 gold blocks, 4 diamonds, 4 netherite scrap, 2 breeze rods and 2 shulker shells. Recipes are datapack files in `data/praxis/recipe/`.
 
 ### Initial Tier
 
@@ -384,7 +406,6 @@ Two loot conditions are added: `praxis:chest_table` (any chest loot table) and `
 ## Planned
 
 - The benefits each Tier gives to a piece
-- Crafting recipes for tier gems
 - Spending player Knowledge on tools
 - Translations
 

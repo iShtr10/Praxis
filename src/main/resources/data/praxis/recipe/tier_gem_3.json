@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": ["CTC", "SXS", "CTC"],
+  "key": {
+    "C": { "item": "minecraft:prismarine_crystals" },
+    "T": { "item": "minecraft:nautilus_shell" },
+    "S": { "item": "minecraft:lapis_lazuli" },
+    "X": { "item": "praxis:tier_gem_2" }
+  },
+  "result": { "id": "praxis:tier_gem_3", "count": 1 }
+}

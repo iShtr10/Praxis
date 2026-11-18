@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": { "trigger": "minecraft:recipe_unlocked", "conditions": { "recipe": "praxis:tier_gem_5" } },
+    "has_echo_shard": { "trigger": "minecraft:inventory_changed", "conditions": { "items": [ { "items": "minecraft:echo_shard" } ] } },
+    "has_ghast_tear": { "trigger": "minecraft:inventory_changed", "conditions": { "items": [ { "items": "minecraft:ghast_tear" } ] } },
+    "has_phantom_membrane": { "trigger": "minecraft:inventory_changed", "conditions": { "items": [ { "items": "minecraft:phantom_membrane" } ] } },
+    "has_tier_gem_4": { "trigger": "minecraft:inventory_changed", "conditions": { "items": [ { "items": "praxis:tier_gem_4" } ] } }
+  },
+  "requirements": [ [ "has_the_recipe", "has_echo_shard", "has_ghast_tear", "has_phantom_membrane", "has_tier_gem_4" ] ],
+  "rewards": { "recipes": [ "praxis:tier_gem_5" ] }
+}

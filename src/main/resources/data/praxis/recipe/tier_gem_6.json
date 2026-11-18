@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": ["CTC", "SXS", "CTC"],
+  "key": {
+    "C": { "item": "minecraft:diamond" },
+    "T": { "item": "minecraft:gold_block" },
+    "S": { "item": "minecraft:ender_eye" },
+    "X": { "item": "praxis:tier_gem_5" }
+  },
+  "result": { "id": "praxis:tier_gem_6", "count": 1 }
+}
