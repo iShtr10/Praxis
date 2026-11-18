@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": ["CTC", "SXS", "CTC"],
+  "key": {
+    "C": { "item": "minecraft:redstone_block" },
+    "T": { "item": "minecraft:blaze_rod" },
+    "S": { "item": "minecraft:blaze_rod" },
+    "X": { "item": "praxis:tier_gem_3" }
+  },
+  "result": { "id": "praxis:tier_gem_4", "count": 1 }
+}

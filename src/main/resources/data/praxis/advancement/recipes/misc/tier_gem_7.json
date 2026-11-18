@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": { "trigger": "minecraft:recipe_unlocked", "conditions": { "recipe": "praxis:tier_gem_7" } },
+    "has_netherite_scrap": { "trigger": "minecraft:inventory_changed", "conditions": { "items": [ { "items": "minecraft:netherite_scrap" } ] } },
+    "has_breeze_rod": { "trigger": "minecraft:inventory_changed", "conditions": { "items": [ { "items": "minecraft:breeze_rod" } ] } },
+    "has_shulker_shell": { "trigger": "minecraft:inventory_changed", "conditions": { "items": [ { "items": "minecraft:shulker_shell" } ] } },
+    "has_tier_gem_6": { "trigger": "minecraft:inventory_changed", "conditions": { "items": [ { "items": "praxis:tier_gem_6" } ] } }
+  },
+  "requirements": [ [ "has_the_recipe", "has_netherite_scrap", "has_breeze_rod", "has_shulker_shell", "has_tier_gem_6" ] ],
+  "rewards": { "recipes": [ "praxis:tier_gem_7" ] }
+}

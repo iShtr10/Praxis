@@ -1,0 +1,11 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": { "trigger": "minecraft:recipe_unlocked", "conditions": { "recipe": "praxis:tier_gem_4" } },
+    "has_redstone_block": { "trigger": "minecraft:inventory_changed", "conditions": { "items": [ { "items": "minecraft:redstone_block" } ] } },
+    "has_blaze_rod": { "trigger": "minecraft:inventory_changed", "conditions": { "items": [ { "items": "minecraft:blaze_rod" } ] } },
+    "has_tier_gem_3": { "trigger": "minecraft:inventory_changed", "conditions": { "items": [ { "items": "praxis:tier_gem_3" } ] } }
+  },
+  "requirements": [ [ "has_the_recipe", "has_redstone_block", "has_blaze_rod", "has_tier_gem_3" ] ],
+  "rewards": { "recipes": [ "praxis:tier_gem_4" ] }
+}
