@@ -39,6 +39,9 @@ public class TierDecorationComponent implements ClientTooltipComponent {
     public static void setTooltipWidth(int width) {
         tooltipWidth = Math.max(MIN_WIDTH, width);
     }
+    public static int getTooltipWidth() {
+        return tooltipWidth;
+    }
 
     private final TierTooltipDecoration data;
     public TierDecorationComponent(TierTooltipDecoration data) {

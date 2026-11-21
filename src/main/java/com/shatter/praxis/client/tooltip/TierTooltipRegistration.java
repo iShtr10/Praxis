@@ -12,5 +12,6 @@ public class TierTooltipRegistration {
     @SubscribeEvent
     public static void onRegisterTooltipcomponents(RegisterClientTooltipComponentFactoriesEvent event) {
         event.register(TierTooltipDecoration.class, TierDecorationComponent::new);
+        event.register(TierTooltipTitle.class, TierTitleComponent::new);
     }
 }

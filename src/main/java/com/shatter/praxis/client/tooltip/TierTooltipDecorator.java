@@ -14,6 +14,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.RenderTooltipEvent;
 
 import java.util.List;
+import java.util.Optional;
 
 @EventBusSubscriber(modid = Praxis.MOD_ID, value = Dist.CLIENT)
 public class TierTooltipDecorator {
@@ -28,6 +29,11 @@ public class TierTooltipDecorator {
         List<Either<FormattedText, TooltipComponent>> elements = event.getTooltipElements();
         if (elements.isEmpty()) {
             return;
+        }
+
+        Optional<FormattedText> name = elements.get(0).left();
+        if (name.isPresent()) {
+            elements.set(0, Either.right(new TierTooltipTitle((name.get()))));
         }
 
         elements.add(1, Either.right(new TierTooltipDecoration(tier, TierTooltipDecoration.Part.SEPARATOR)));
