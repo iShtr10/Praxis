@@ -47,10 +47,10 @@ public final class TierBenefits {
 
         put(BOW, DURABILITY, 0.50);
         put(BOW, ARROW_SPEED, 0.25);
-        put(BOW, CHARGE_TIME_REDUCTION, 0.25);
+        put(BOW, CHARGE_TIME_REDUCTION, 0.45);
 
         put(CROSSBOW, DURABILITY, 0.50);
-        put(CROSSBOW, RELOAD_TIME_REDUCTION, 0.25);
+        put(CROSSBOW, RELOAD_TIME_REDUCTION, 0.35);
 
         put(FISHING_ROD, DURABILITY, 0.50);
         put(FISHING_ROD, CATCH_TIME_REDUCTION, 0.30);
