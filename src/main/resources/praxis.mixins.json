@@ -6,7 +6,8 @@
   "mixins": [
     "FoodDataMixin",
     "AnvilMenuMixin",
-    "ItemCraftMixin"
+    "ItemCraftMixin",
+    "ItemStackMixin"
   ],
   "client": [
     "InventoryScreenMixin"
