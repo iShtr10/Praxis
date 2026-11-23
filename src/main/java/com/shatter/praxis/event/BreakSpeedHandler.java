@@ -5,6 +5,8 @@ import com.shatter.praxis.buff.BreakSpeedBuff;
 import com.shatter.praxis.buff.Buff;
 import com.shatter.praxis.buff.BuffManager;
 import com.shatter.praxis.registry.PraxisRegistries;
+import com.shatter.praxis.tier.TierBenefit;
+import com.shatter.praxis.tier.TierBenefits;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
@@ -27,6 +29,11 @@ public class BreakSpeedHandler {
             if (buff instanceof BreakSpeedBuff breakSpeed && breakSpeed.appliesTo(tool, state)) {
                 speed *= (float) (1.0 + BuffManager.getValue(player, buff));
             }
+        }
+
+        double tierEfficiency = TierBenefits.value(tool, TierBenefit.EFFICIENCY);
+        if (tierEfficiency > 0.0 && tool.getDestroySpeed(state) > 1.0F) {
+            speed *= (float) (1.0 + tierEfficiency);
         }
 
         event.setNewSpeed(speed);
