@@ -4,7 +4,7 @@ A skills-and-gear progression mod for Minecraft, built with NeoForge.
 
 You get better by doing: the player levels up skills through play, and each skill grants permanent benefits. Armor and tools also gain Knowledge through use and can be upgraded through seven Tiers.
 
-> **Status:** early development. All nine skills earn Knowledge and grant level benefits, and the skills screen is available. Gear has Tiers, Knowledge, gems and scrolls. The benefits each Tier gives to a piece are not implemented yet.
+> **Status:** early development. All nine skills earn Knowledge and grant level benefits, and the skills screen is available. Gear has Tiers, Knowledge, gems and scrolls, and each Tier gives benefits to the piece. Spending the player's Knowledge on tools is not implemented yet.
 
 ## Target version
 
@@ -174,7 +174,7 @@ Armor and tools can have a Tier, from I to VII. A piece without a Tier (Tier 0) 
 | VII | Aqua |
 
 - Which items can have a Tier is defined by the `praxis:tierable` item tag: swords, axes, pickaxes, shovels, hoes, armor, bow, crossbow, trident, mace, shield, fishing rod, elytra and turtle helmet. Items from other mods that use the vanilla or common tags are picked up automatically. Add more with a datapack file (`"replace": false`), as with the weapon tags.
-- A piece with a Tier shows it right below its name in the tooltip, followed by its Knowledge (`current / needed`, with a green check when it is ready to go up). Tier VII shows a gold `Max` instead.
+- A piece with a Tier shows it right below its name in the tooltip, followed by its Knowledge (`current / needed`, with a green check when it is ready to go up) and the benefits the Tier gives it, in the Tier's color. Tier VII shows a gold `Max` instead of the Knowledge. With advanced tooltips (`F3+H`) the benefit scale of the Tier is shown too.
 - A frame of the Tier's color is drawn around the item in inventories, chests and the hotbar (`textures/gui/tier.frame.png`).
 - The Tier and the Knowledge are stored on the item itself, so they stay with it wherever it goes.
 
@@ -205,6 +205,50 @@ Pieces with Tier I to VI earn Knowledge by being used, the same way skills do. W
 | To the next Tier | 756 | 1,392 | 2,082 | 2,915 | 3,780 | 4,775 |
 
 Going from Tier I to VII adds up to 15,700 Knowledge, close to the Knowledge of a skill at max level.
+
+### Tier benefits
+
+Every Tier gives permanent benefits to the piece. Each benefit has a maximum, reached at Tier VII. The value at lower Tiers is that maximum multiplied by the scale of the Tier:
+
+| Tier | I | II | III | IV | V | VI | VII |
+|---|---|---|---|---|---|---|---|
+| Scale | 10% | 20% | 30% | 40% | 60% | 80% | 100% |
+
+For example, a sword at Tier IV (40%) gives +20% durability, +1.2 damage, +7.2% attack speed and +0.6 blocks of reach.
+
+| Piece | Benefits at Tier VII |
+|---|---|
+| Pickaxe | Durability +50%, mining efficiency +35% |
+| Axe | Durability +50%, mining efficiency +35%, attack speed +25%, damage +3 |
+| Shovel | Durability +50%, mining efficiency +35% |
+| Hoe | Durability +50% |
+| Sword | Durability +50%, attack speed +18%, reach +1.5 blocks, damage +3 |
+| Mace | Attack speed +30%, damage +3 |
+| Trident | Durability +50%, damage +3, riptide boost +50% |
+| Bow | Durability +50%, arrow speed +25%, draw time -45% |
+| Crossbow | Durability +50%, reload time -35% |
+| Fishing rod | Durability +50%, time waiting for a bite -30% |
+| Armor and turtle helmet | Durability +50%, +1.5 armor points per piece |
+| Shield | Durability +50%, shield cooldown -50% |
+| Elytra | Durability +100% |
+
+How each benefit works:
+
+- **Durability:** a percentage of the item's base durability. It is calculated on the fly, so it follows the Tier of the piece at any time.
+- **Mining efficiency:** multiplies the mining speed on the blocks the tool is effective on. It stacks by multiplication with the Mining and Woodcutting benefits and with the Efficiency enchantment.
+- **Damage:** flat points, added to the Combat benefit. A thrown trident gets the damage too.
+- **Attack speed:** a percentage of the weapon's own speed. It stacks by multiplication with the Combat benefit.
+- **Reach:** extra blocks of interaction range with entities while the sword is in the main hand.
+- **Riptide boost:** a percentage of extra launch speed. It only applies with Riptide.
+- **Arrow speed:** a percentage of extra speed for arrows fired from the bow. Arrow damage depends on speed, so it also raises damage a little. The Archery benefit is still calculated from how far the bow was drawn, not from this boost.
+- **Draw time and reload time:** the bow reaches full draw sooner and the crossbow loads sooner, with the animation following. Reload time stacks with Quick Charge.
+- **Time waiting for a bite:** shortens the wait before a fish shows up, on top of Lure. The rod can be in either hand.
+- **Armor points:** flat points added to each worn piece. Vanilla caps the armor attribute at 30.
+- **Shield cooldown:** shortens the cooldown a shield gets when an axe disables it. The vanilla cooldown is 5 seconds.
+
+The vanilla attribute lines of the tooltip show the combined value (for example `+9.5 Armor` on a Tier VII netherite chestplate, or `11 Attack Damage` on a Tier VII netherite sword), and the benefit lines show only what the Tier adds (`+1.5 Armor`, `+3 Damage`). The reach line of vanilla is hidden, because the benefit line already shows it.
+
+Pieces are matched to a category by their tool abilities and by the common tags `c:tools/mace`, `c:tools/trident`, `c:tools/bow`, `c:tools/crossbow`, `c:tools/fishing_rod` and `c:tools/shield`, so items from other mods that use them are picked up automatically. Armor from other mods is recognized when it is a regular armor item.
 
 ### Upgrading a Tier
 
@@ -369,6 +413,12 @@ data/praxis/praxis/tier_definition/tier_<1-7>.json
 
 These files are loaded when a world or server starts. `/reload` does not reload them, so rejoin the world after editing.
 
+### Tier benefits
+
+Unlike skills and Tiers, the benefits are not defined by datapack. The scale of every Tier and the maximum of each benefit per kind of piece are set in code, in a single table (`TierBenefits`). Changing a value means editing that table and rebuilding.
+
+Two benefits need a mixin: durability (`ItemStack`) and the time waiting for a bite (`FishingHook`).
+
 ### Loot tables and modifiers
 
 Gems and scrolls are added to chests with global loot modifiers, so everything is editable with a datapack:
@@ -405,7 +455,6 @@ Two loot conditions are added: `praxis:chest_table` (any chest loot table) and `
 
 ## Planned
 
-- The benefits each Tier gives to a piece
 - Spending player Knowledge on tools
 - Translations
 
