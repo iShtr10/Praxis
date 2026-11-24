@@ -94,6 +94,20 @@
 
   "tooltip.praxis.tier_scroll": "Use in an anvil on any piece of a lower tier, even one without a tier and whatever its Knowledge, to raise it straight to %s.",
 
+  "tooltip.praxis.benefit.durability": "%s Durability",
+  "tooltip.praxis.benefit.efficiency": "%s Efficiency",
+  "tooltip.praxis.benefit.damage": "%s Damage",
+  "tooltip.praxis.benefit.attack_speed": "%s Attack Speed",
+  "tooltip.praxis.benefit.reach": "%s Reach",
+  "tooltip.praxis.benefit.riptide_boost": "%s Riptide Boost",
+  "tooltip.praxis.benefit.arrow_speed": "%s Arrow Speed",
+  "tooltip.praxis.benefit.charge_time_reduction": "%s Charge Time",
+  "tooltip.praxis.benefit.reload_time_reduction": "%s Reload Time",
+  "tooltip.praxis.benefit.catch_time_reduction": "%s Catch Time",
+  "tooltip.praxis.benefit.protection": "%s Armor",
+  "tooltip.praxis.benefit.shield_cooldown_reduction": "%s Shield Cooldown",
+  "tooltip.praxis.benefit_scale": "Benefit scale: %s%%",
+
   "item.praxis.tier_gem": "%s Gem",
   "item.praxis.tier_scroll": "%s Scroll",
   "itemGroup.praxis": "Praxis"
