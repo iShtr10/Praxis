@@ -8,8 +8,10 @@ import net.minecraft.core.RegistryAccess;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.chat.Style;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
@@ -44,6 +46,19 @@ public class TierTooltip {
         for (Component benefit : benefitLines(stack, tier, event.getFlags().isAdvanced())) {
             lines.add(next++, benefit);
         }
+    }
+
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public static void onItemTooltipCleanup(ItemTooltipEvent event) {
+        ItemStack stack = event.getItemStack();
+        if (ItemTiers.get(stack) == null) { return; }
+
+        ItemCategory category = ItemCategory.of(stack);
+        if (category == null || !TierBenefits.has(category, TierBenefit.REACH)) { return; }
+
+        String reachName = Component.translatable(
+                Attributes.ENTITY_INTERACTION_RANGE.value().getDescriptionId()).getString();
+        event.getToolTip().removeIf(line -> line.getString().contains(reachName));
     }
 
     private static List<Component> benefitLines(ItemStack stack, Tier tier, boolean advanced) {
@@ -89,7 +104,7 @@ public class TierTooltip {
         long current = Math.min(ItemKnowledge.getWhole(stack), required);
 
         MutableComponent line = Component.translatable(
-                KNOWLEDGE_KEY, current, required)
+                        KNOWLEDGE_KEY, current, required)
                 .withStyle(ChatFormatting.GRAY);
 
         if (ItemKnowledge.isReady(access, stack)) {
