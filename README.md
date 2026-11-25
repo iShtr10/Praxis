@@ -499,4 +499,6 @@ A key missing from a translation is shown in English. The `%1$s` style placehold
 
 ## License
 
-To be defined.
+Copyright © 2026 Shatter. All rights reserved.
+
+Praxis may be downloaded and played freely. its code, textures adn other assets may not be copied or used as the basics of another mod without written permission from the author.
