@@ -27,6 +27,7 @@
 
   "key.categories.praxis": "Praxis",
   "key.praxis.open_skills": "Open Skills",
+  "key.praxis.transfer_knowledge": "Transfer Knowledge to Item",
 
   "buff.praxis.mining_speed": "%s Efficiency",
   "buff.praxis.woodcutting_speed": "%s Efficiency",
