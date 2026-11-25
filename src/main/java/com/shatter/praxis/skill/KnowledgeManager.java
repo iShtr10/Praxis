@@ -1,8 +1,11 @@
 package com.shatter.praxis.skill;
 
 import com.shatter.praxis.registry.PraxisAttachments;
+import com.shatter.praxis.tier.ItemKnowledge;
+import net.minecraft.core.RegistryAccess;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
 
 public final class KnowledgeManager {
 
@@ -67,5 +70,35 @@ public final class KnowledgeManager {
         long applied = Math.min(amount, room);
         addMilli(player, -applied * PlayerKnowledge.UNITS_PER_KNOWLEDGE);
         SkillManager.addXp(player, skill, applied);
+    }
+
+
+    public static final int ITEM_TRANSFER_MAX = -1;
+
+    public enum ItemTransferResult { APPLIED, NOT_ENOUGH, INVALID }
+
+    public static ItemTransferResult transferToItem(ServerPlayer player, ItemStack stack, int amount) {
+        boolean max = amount == ITEM_TRANSFER_MAX;
+        if (!max && !isTransferAmount(amount)) return ItemTransferResult.INVALID;
+        if (player.isCreative() || player.isSpectator()) return ItemTransferResult.INVALID;
+        if (stack.isEmpty() || stack.getCount() != 1) return ItemTransferResult.INVALID;
+
+        RegistryAccess access = player.level().registryAccess();
+        if (!ItemKnowledge.canGain(access, stack)) return ItemTransferResult.INVALID;
+
+        long capMilli = ItemKnowledge.requiredWhole(access, stack) * ItemKnowledge.UNITS_PER_KNOWLEDGE;
+        long missingMilli = capMilli - ItemKnowledge.getMilli(stack);
+        long missingWhole = (missingMilli + ItemKnowledge.UNITS_PER_KNOWLEDGE - 1) / ItemKnowledge.UNITS_PER_KNOWLEDGE;
+
+        long available = get(player);
+        if (available <= 0L) return ItemTransferResult.NOT_ENOUGH;
+        if (!max && available < amount) return ItemTransferResult.NOT_ENOUGH;
+
+        long whole = Math.min(max ? available : amount, missingWhole);
+
+        addMilli(player, -whole * PlayerKnowledge.UNITS_PER_KNOWLEDGE);
+        ItemKnowledge.addMilli(access, stack, whole * ItemKnowledge.UNITS_PER_KNOWLEDGE);
+
+        return ItemTransferResult.APPLIED;
     }
 }
