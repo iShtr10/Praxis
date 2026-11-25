@@ -21,6 +21,13 @@ public final class PraxisKeys {
             GLFW.GLFW_KEY_H,
             "key.categories.praxis");
 
+    public static final KeyMapping TRANSFER_KNOWLEDGE = new KeyMapping(
+            "key.praxis.transfer_knowledge",
+            KeyConflictContext.GUI,
+            InputConstants.Type.KEYSYM,
+            GLFW.GLFW_KEY_K,
+            "key.categories.praxis");
+
     private PraxisKeys() {}
 
     @EventBusSubscriber(modid = Praxis.MOD_ID, value = Dist.CLIENT)
@@ -28,7 +35,9 @@ public final class PraxisKeys {
 
         @SubscribeEvent
         public static void onRegisterKeys(RegisterKeyMappingsEvent event) {
+
             event.register(OPEN_SKILLS);
+            event.register(TRANSFER_KNOWLEDGE);
         }
     }
 

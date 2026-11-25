@@ -27,6 +27,7 @@
 
   "key.categories.praxis": "Praxis",
   "key.praxis.open_skills": "Open Skills",
+  "key.praxis.transfer_knowledge": "Transfer Knowledge to Item",
 
   "buff.praxis.mining_speed": "%s Efficiency",
   "buff.praxis.woodcutting_speed": "%s Efficiency",
@@ -94,6 +95,10 @@
 
   "tooltip.praxis.tier_scroll": "Use in an anvil on any piece of a lower tier, even one without a tier and whatever its Knowledge, to raise it straight to %s.",
 
+  "tooltip.praxis.transfer_normal": "[%1$s] Transfer %2$s Knowledge",
+  "tooltip.praxis.transfer_small": "[Ctrl + %1$s] Transfer %2$s Knowledge",
+  "tooltip.praxis.transfer_max": "[Shift + %1$s] Transfer %2$s Knowledge",
+
   "tooltip.praxis.benefit.durability": "%s Durability",
   "tooltip.praxis.benefit.efficiency": "%s Efficiency",
   "tooltip.praxis.benefit.damage": "%s Damage",
@@ -106,7 +111,6 @@
   "tooltip.praxis.benefit.catch_time_reduction": "%s Catch Time",
   "tooltip.praxis.benefit.protection": "%s Armor",
   "tooltip.praxis.benefit.shield_cooldown_reduction": "%s Shield Cooldown",
-  "tooltip.praxis.benefit_scale": "Benefit scale: %s%%",
 
   "item.praxis.tier_gem": "%s Gem",
   "item.praxis.tier_scroll": "%s Scroll",
