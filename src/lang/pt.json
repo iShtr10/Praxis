@@ -1,0 +1,118 @@
+{
+  "skill.praxis.mining": "Mineração",
+  "skill.praxis.woodcutting": "Lenhador",
+  "skill.praxis.farming": "Agricultura",
+  "skill.praxis.combat": "Combate",
+  "skill.praxis.fishing": "Pesca",
+  "skill.praxis.exploration": "Exploração",
+  "skill.praxis.protection": "Proteção",
+  "skill.praxis.archery": "Tiro com arco",
+  "skill.praxis.vitality": "Vitalidade",
+
+  "skill.praxis.max_level": "Nível máximo",
+  "message.praxis.xp": "%1$s | Conhecimento: %2$s / %3$s | Nível: %4$s",
+  "message.praxis.xp_max": "%1$s | Conhecimento: %2$s | Nível: %3$s",
+
+  "hud.praxis.kill_limit": "Conhecimento reduzido: %1$s (%2$s)",
+
+  "gui.praxis.knowledge": "Conhecimento: %s",
+  "gui.praxis.skills.title": "Habilidades",
+  "gui.praxis.skills.close": "Fechar",
+  "gui.praxis.skills.locked": "???",
+  "gui.praxis.skills.knowledge": "Atual: %s",
+  "gui.praxis.skills.next_level": "Próximo: %s",
+  "gui.praxis.skills.max": "Máx.",
+  "gui.praxis.skills.level": "%s",
+  "gui.praxis.skills.transfer": "+%s",
+
+  "key.categories.praxis": "Praxis",
+  "key.praxis.open_skills": "Abrir habilidades",
+  "key.praxis.transfer_knowledge": "Transferir conhecimento para a peça",
+
+  "buff.praxis.mining_speed": "%s Eficiência",
+  "buff.praxis.woodcutting_speed": "%s Eficiência",
+  "buff.praxis.harvest_fortune": "%s Sorte",
+  "buff.praxis.combat_damage": "%s Dano",
+  "buff.praxis.combat_attack_speed": "%s Vel. de ataque",
+  "buff.praxis.fishing_luck": "%s Sorte",
+  "buff.praxis.movement_speed": "%s Velocidade",
+  "buff.praxis.damage_resistance": "%s Armadura",
+  "buff.praxis.knockback_resistance": "%s Res. a repulsão",
+  "buff.praxis.arrow_damage": "%s Dano",
+  "buff.praxis.armor_penetration": "%s Penetração",
+  "buff.praxis.extra_health": "%s Corações extras",
+  "buff.praxis.health_regen": "%s Regen.",
+
+  "gui.praxis.skills.info_title": "Como ganhar conhecimento",
+
+  "skill.praxis.mining.info.1": "Quebrar minérios com uma picareta.",
+  "skill.praxis.mining.info.2": "Minérios mais raros dão mais.",
+  "skill.praxis.mining.info.3": "Sem conhecimento com Toque suave.",
+
+  "skill.praxis.woodcutting.info.1": "Quebrar troncos com um machado.",
+  "skill.praxis.woodcutting.info.2": "Caules do Nether dão mais.",
+  "skill.praxis.woodcutting.info.3": "Descascar troncos não conta.",
+
+  "skill.praxis.farming.info.1": "Colher plantações totalmente crescidas.",
+  "skill.praxis.farming.info.2": "Cacau, verruga do Nether, bagas",
+  "skill.praxis.farming.info.3": "e melancias também contam.",
+  "skill.praxis.farming.info.4": "Reproduzir animais.",
+
+  "skill.praxis.combat.info.1": "Matar mobs hostis corpo a corpo.",
+  "skill.praxis.combat.info.2": "Metade da vida do mob.",
+  "skill.praxis.combat.info.3": "Mobs de geradores não dão nada a partir do nível 4.",
+  "skill.praxis.combat.info.4": "Matar o mesmo mob repetidamente dá menos.",
+
+  "skill.praxis.archery.info.1": "Matar mobs hostis com um arco",
+  "skill.praxis.archery.info.2": "ou uma besta.",
+  "skill.praxis.archery.info.3": "O mesmo conhecimento de Combate.",
+
+  "skill.praxis.fishing.info.1": "Pescar qualquer coisa.",
+  "skill.praxis.fishing.info.2": "Livros encantados dão muito mais.",
+
+  "skill.praxis.protection.info.1": "Receber dano de mobs hostis.",
+  "skill.praxis.protection.info.2": "1 de conhecimento por ponto de vida perdido,",
+  "skill.praxis.protection.info.3": "após a redução da armadura.",
+
+  "skill.praxis.exploration.info.1": "Descobrir novos biomas.",
+  "skill.praxis.exploration.info.2": "O Nether dá 50% a mais,",
+  "skill.praxis.exploration.info.3": "o End dá o dobro.",
+  "skill.praxis.exploration.info.4": "Viajar a pé: a cada 100 m.",
+
+  "skill.praxis.vitality.info.1": "Regenerar vida por saturação.",
+  "skill.praxis.vitality.info.2": "Maçãs douradas e comida de mods",
+  "skill.praxis.vitality.info.3": "com Regeneração também contam.",
+  "skill.praxis.vitality.info.4": "2 de conhecimento por ponto de vida.",
+
+  "tooltip.praxis.tier": "Tier %s",
+  "tooltip.praxis.tier_knowledge": "%1$s / %2$s",
+  "tooltip.praxis.tier_max": "Máx.",
+
+  "tooltip.praxis.tier_gem.use": "Usar na bigorna em uma peça %s",
+  "tooltip.praxis.tier_gem.use_untiered": "Usar na bigorna em uma peça sem Tier",
+  "tooltip.praxis.tier_gem.knowledge": "A peça precisa do máximo de conhecimento",
+  "tooltip.praxis.tier_gem.result": "Melhora a peça para %s",
+
+  "tooltip.praxis.tier_scroll": "Usar na bigorna em qualquer peça de um Tier inferior, mesmo sem Tier e independentemente do conhecimento, para elevá-la diretamente a %s.",
+
+  "tooltip.praxis.transfer_normal": "[%1$s] Transferir %2$s de conhecimento",
+  "tooltip.praxis.transfer_small": "[Ctrl + %1$s] Transferir %2$s de conhecimento",
+  "tooltip.praxis.transfer_max": "[Shift + %1$s] Transferir %2$s de conhecimento",
+
+  "tooltip.praxis.benefit.durability": "%s Durabilidade",
+  "tooltip.praxis.benefit.efficiency": "%s Eficiência",
+  "tooltip.praxis.benefit.damage": "%s Dano",
+  "tooltip.praxis.benefit.attack_speed": "%s Velocidade de ataque",
+  "tooltip.praxis.benefit.reach": "%s Alcance",
+  "tooltip.praxis.benefit.riptide_boost": "%s Impulso de Correnteza",
+  "tooltip.praxis.benefit.arrow_speed": "%s Velocidade da flecha",
+  "tooltip.praxis.benefit.charge_time_reduction": "%s Tempo de carga",
+  "tooltip.praxis.benefit.reload_time_reduction": "%s Tempo de recarga",
+  "tooltip.praxis.benefit.catch_time_reduction": "%s Tempo de captura",
+  "tooltip.praxis.benefit.protection": "%s Armadura",
+  "tooltip.praxis.benefit.shield_cooldown_reduction": "%s Recarga do escudo",
+
+  "item.praxis.tier_gem": "Gema de %s",
+  "item.praxis.tier_scroll": "Pergaminho de %s",
+  "itemGroup.praxis": "Praxis"
+}

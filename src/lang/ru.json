@@ -1,0 +1,118 @@
+{
+  "skill.praxis.mining": "Добыча",
+  "skill.praxis.woodcutting": "Лесорубство",
+  "skill.praxis.farming": "Земледелие",
+  "skill.praxis.combat": "Бой",
+  "skill.praxis.fishing": "Рыбалка",
+  "skill.praxis.exploration": "Исследование",
+  "skill.praxis.protection": "Защита",
+  "skill.praxis.archery": "Стрельба",
+  "skill.praxis.vitality": "Живучесть",
+
+  "skill.praxis.max_level": "Макс. уровень",
+  "message.praxis.xp": "%1$s | Знания: %2$s / %3$s | Уровень: %4$s",
+  "message.praxis.xp_max": "%1$s | Знания: %2$s | Уровень: %3$s",
+
+  "hud.praxis.kill_limit": "Знания снижены: %1$s (%2$s)",
+
+  "gui.praxis.knowledge": "Знания: %s",
+  "gui.praxis.skills.title": "Навыки",
+  "gui.praxis.skills.close": "Закрыть",
+  "gui.praxis.skills.locked": "???",
+  "gui.praxis.skills.knowledge": "Текущие: %s",
+  "gui.praxis.skills.next_level": "Далее: %s",
+  "gui.praxis.skills.max": "Макс.",
+  "gui.praxis.skills.level": "%s",
+  "gui.praxis.skills.transfer": "+%s",
+
+  "key.categories.praxis": "Praxis",
+  "key.praxis.open_skills": "Открыть навыки",
+  "key.praxis.transfer_knowledge": "Передать знания предмету",
+
+  "buff.praxis.mining_speed": "%s Эффективность",
+  "buff.praxis.woodcutting_speed": "%s Эффективность",
+  "buff.praxis.harvest_fortune": "%s Удача",
+  "buff.praxis.combat_damage": "%s Урон",
+  "buff.praxis.combat_attack_speed": "%s Скор. атаки",
+  "buff.praxis.fishing_luck": "%s Удача",
+  "buff.praxis.movement_speed": "%s Скорость",
+  "buff.praxis.damage_resistance": "%s Броня",
+  "buff.praxis.knockback_resistance": "%s Сопр. отбрас.",
+  "buff.praxis.arrow_damage": "%s Урон",
+  "buff.praxis.armor_penetration": "%s Пробитие",
+  "buff.praxis.extra_health": "%s Доп. сердца",
+  "buff.praxis.health_regen": "%s Регенер.",
+
+  "gui.praxis.skills.info_title": "Как получить знания",
+
+  "skill.praxis.mining.info.1": "Добывайте руду киркой.",
+  "skill.praxis.mining.info.2": "Редкая руда даёт больше.",
+  "skill.praxis.mining.info.3": "Нет знаний с Шёлковым касанием.",
+
+  "skill.praxis.woodcutting.info.1": "Рубите брёвна топором.",
+  "skill.praxis.woodcutting.info.2": "Стебли Незера дают больше.",
+  "skill.praxis.woodcutting.info.3": "Снятие коры не засчитывается.",
+
+  "skill.praxis.farming.info.1": "Собирайте полностью выросший урожай.",
+  "skill.praxis.farming.info.2": "Какао, адский нарост, ягоды",
+  "skill.praxis.farming.info.3": "и арбузы тоже считаются.",
+  "skill.praxis.farming.info.4": "Разводите животных.",
+
+  "skill.praxis.combat.info.1": "Убивайте враждебных мобов в ближнем бою.",
+  "skill.praxis.combat.info.2": "Половина здоровья моба.",
+  "skill.praxis.combat.info.3": "Мобы из спавнеров ничего не дают с 4-го уровня.",
+  "skill.praxis.combat.info.4": "Частые убийства одного моба дают меньше.",
+
+  "skill.praxis.archery.info.1": "Убивайте враждебных мобов из лука",
+  "skill.praxis.archery.info.2": "или арбалета.",
+  "skill.praxis.archery.info.3": "Столько же знаний, как у навыка Бой.",
+
+  "skill.praxis.fishing.info.1": "Ловите что угодно при рыбалке.",
+  "skill.praxis.fishing.info.2": "Зачарованные книги дают намного больше.",
+
+  "skill.praxis.protection.info.1": "Получайте урон от враждебных мобов.",
+  "skill.praxis.protection.info.2": "1 знание за каждую потерянную единицу здоровья",
+  "skill.praxis.protection.info.3": "после снижения урона бронёй.",
+
+  "skill.praxis.exploration.info.1": "Открывайте новые биомы.",
+  "skill.praxis.exploration.info.2": "Незер даёт на 50% больше,",
+  "skill.praxis.exploration.info.3": "Энд — вдвое больше.",
+  "skill.praxis.exploration.info.4": "Путешествуйте пешком: за каждые 100 м.",
+
+  "skill.praxis.vitality.info.1": "Восстанавливайте здоровье за счёт насыщения.",
+  "skill.praxis.vitality.info.2": "Золотые яблоки и еда из модов",
+  "skill.praxis.vitality.info.3": "с Регенерацией тоже считаются.",
+  "skill.praxis.vitality.info.4": "2 знания за единицу здоровья.",
+
+  "tooltip.praxis.tier": "Tier %s",
+  "tooltip.praxis.tier_knowledge": "%1$s / %2$s",
+  "tooltip.praxis.tier_max": "Макс.",
+
+  "tooltip.praxis.tier_gem.use": "Использовать на наковальне для предмета %s",
+  "tooltip.praxis.tier_gem.use_untiered": "Использовать на наковальне для предмета без Tier",
+  "tooltip.praxis.tier_gem.knowledge": "Предмету нужны максимальные знания",
+  "tooltip.praxis.tier_gem.result": "Повышает предмет до %s",
+
+  "tooltip.praxis.tier_scroll": "Использовать на наковальне для любого предмета более низкого Tier, даже без Tier и независимо от его знаний, чтобы сразу повысить его до %s.",
+
+  "tooltip.praxis.transfer_normal": "[%1$s] Передать знания: %2$s",
+  "tooltip.praxis.transfer_small": "[Ctrl + %1$s] Передать знания: %2$s",
+  "tooltip.praxis.transfer_max": "[Shift + %1$s] Передать знания: %2$s",
+
+  "tooltip.praxis.benefit.durability": "%s Прочность",
+  "tooltip.praxis.benefit.efficiency": "%s Эффективность",
+  "tooltip.praxis.benefit.damage": "%s Урон",
+  "tooltip.praxis.benefit.attack_speed": "%s Скорость атаки",
+  "tooltip.praxis.benefit.reach": "%s Дальность",
+  "tooltip.praxis.benefit.riptide_boost": "%s Ускорение «Тягуна»",
+  "tooltip.praxis.benefit.arrow_speed": "%s Скорость стрелы",
+  "tooltip.praxis.benefit.charge_time_reduction": "%s Время натяжения",
+  "tooltip.praxis.benefit.reload_time_reduction": "%s Время перезарядки",
+  "tooltip.praxis.benefit.catch_time_reduction": "%s Время поклёвки",
+  "tooltip.praxis.benefit.protection": "%s Броня",
+  "tooltip.praxis.benefit.shield_cooldown_reduction": "%s Перезарядка щита",
+
+  "item.praxis.tier_gem": "Самоцвет %s",
+  "item.praxis.tier_scroll": "Свиток %s",
+  "itemGroup.praxis": "Praxis"
+}

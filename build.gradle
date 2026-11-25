@@ -188,3 +188,21 @@ idea {
         downloadJavadoc = true
     }
 }
+
+def langVariants = [
+        es: ['es_es', 'es_ar', 'es_cl', 'es_ec', 'es_mx', 'es_uy', 'es_ve'],
+        fr: ['fr_fr', 'fr_ca'],
+        pt: ['pt_br', 'pt_pt'],
+        ru: ['ru_ru'],
+]
+
+processResources {
+    langVariants.each { source, variants ->
+        variants.each { variant ->
+            from("src/lang/${source}.json") {
+                into "assets/praxis/lang"
+                rename { "${variant}.json" }
+            }
+        }
+    }
+}
