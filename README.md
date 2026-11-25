@@ -4,7 +4,7 @@ A skills-and-gear progression mod for Minecraft, built with NeoForge.
 
 You get better by doing: the player levels up skills through play, and each skill grants permanent benefits. Armor and tools also gain Knowledge through use and can be upgraded through seven Tiers.
 
-> **Status:** early development. All nine skills earn Knowledge and grant level benefits, and the skills screen is available. Gear has Tiers, Knowledge, gems and scrolls, and each Tier gives benefits to the piece. Spending the player's Knowledge on tools is not implemented yet.
+> **Status:** early development. All nine skills earn Knowledge and grant level benefits, and the skills screen is available. Gear has Tiers, Knowledge, gems and scrolls, and each Tier gives benefits to the piece. The player´s Knowledge can be spent on skills and on gear.
 
 ## Target version
 
@@ -116,7 +116,7 @@ The exact value for each level is set in the skill's data file (see Configuratio
 
 ### Player Knowledge
 
-Besides the Knowledge each skill earns, the player has its own Knowledge, a balance that is spent on skills from the skills screen and, in the future, on tools.
+Besides the Knowledge each skill earns, the player has its own Knowledge, a balance that is spent on skills from the skills screen and on gear from any screen that shows the inventory(see Transfer Knowledge to gear).
 
 - Every time a skill earns Knowledge, 20% of that amount can also be added to the player's Knowledge. The skill still gets the full amount.
 - Below the max level this has a 10% chance each time. At the max level it always happens: the skill earns nothing more, but the player receives 20%. If a single award crosses the max level, the part that no longer fits always counts.
@@ -174,13 +174,13 @@ Armor and tools can have a Tier, from I to VII. A piece without a Tier (Tier 0) 
 | VII | Aqua |
 
 - Which items can have a Tier is defined by the `praxis:tierable` item tag: swords, axes, pickaxes, shovels, hoes, armor, bow, crossbow, trident, mace, shield, fishing rod, elytra and turtle helmet. Items from other mods that use the vanilla or common tags are picked up automatically. Add more with a datapack file (`"replace": false`), as with the weapon tags.
-- A piece with a Tier shows it right below its name in the tooltip, followed by its Knowledge (`current / needed`, with a green check when it is ready to go up) and the benefits the Tier gives it, in the Tier's color. Tier VII shows a gold `Max` instead of the Knowledge. With advanced tooltips (`F3+H`) the benefit scale of the Tier is shown too.
+- A piece with a Tier shows it right below its name in the tooltip, followed by its Knowledge (`current / needed`, with a green check when it is ready to go up) and the benefits the Tier gives it, in the Tier's color. Tier VII shows a gold `Max` instead of the Knowledge. With advanced tooltips (`F3+H`) the benefit scale of the Tier is shown too. When the piece is in your own inventory and can still receive Knowledge, up to three gray hint lines follow the benefits and list the transfer shortcuts you can use (see Transferring Knowledge to gear).
 - A frame of the Tier's color is drawn around the item in inventories, chests and the hotbar (`textures/gui/tier.frame.png`).
 - The Tier and the Knowledge are stored on the item itself, so they stay with it wherever it goes.
 
 ### Gear Knowledge
 
-Pieces with Tier I to VI earn Knowledge by being used, the same way skills do. When an action also earns Knowledge for a skill (mining ores, felling logs, kills, fishing, damage taken), the piece earns the same amount and follows the same anti-farming rules (no Knowledge in creative, spawner mobs from level 4, the kill limit, and so on). The shovel, hoe, shield and elytra have their own fixed values, listed below. Tier 0 pieces earn nothing until they get a Tier.
+Pieces with Tier I to VI earn Knowledge by being used, the same way skills do. When an action also earns Knowledge for a skill (mining ores, felling logs, kills, fishing, damage taken), the piece earns the same amount and follows the same anti-farming rules (no Knowledge in creative, spawner mobs from level 4, the kill limit, and so on). The shovel, hoe, shield and elytra have their own fixed values, listed below. Tier 0 pieces earn nothing until they get a Tier. Pieces can also receive the player´s Knowledge directly (see transferring Knowledge to gear).
 
 | Piece | Earns Knowledge when |
 |---|---|
@@ -205,6 +205,25 @@ Pieces with Tier I to VI earn Knowledge by being used, the same way skills do. W
 | To the next Tier | 756 | 1,392 | 2,082 | 2,915 | 3,780 | 4,775 |
 
 Going from Tier I to VII adds up to 15,700 Knowledge, close to the Knowledge of a skill at max level.
+
+### Transferring Knowledge to gear
+
+The player's Knowledge can be moved into a piece with Tier I to VI, at a rate of 1 to 1. Hover the piece and press `K` (configurable in Controls, under Praxis):
+
+| Keys | Transfers |
+|---|---|
+| `K` | 100 Knowledge |
+| `Ctrl` + `K` | 10 Knowledge |
+| `Shift` + `K` | Max: the Knowledge the piece still needs, or everything the player has if that is less |
+
+- It works in any screen that shows the inventory, such as the inventory itself, chests, barrels, crafting tables and enchanting tables. It only acts on pieces in the player's own inventory, never on the contents of a chest. Worn armor and the off hand can only be reached from the inventory screen.
+- The piece must have Tier I to VI and must not have reached the Knowledge its Tier needs.
+- `K` and `Ctrl` + `K` need the player to have at least that much Knowledge; otherwise nothing is transferred. `Shift` + `K` transfers whatever the player has, down to 1.
+- If the piece needs less than the amount, only what is missing is spent. The player is charged whole Knowledge, and when the piece reaches the amount its Tier needs, its saved fraction is discarded.
+- Nothing is transferred in creative or spectator mode.
+- An experience orb sound plays when Knowledge is transferred, and an error sound plays when the player does not have enough. Nothing plays for pieces that cannot receive Knowledge.
+- The tooltip of the hovered piece shows one hint line for each shortcut that is available right now, and the `Shift` + `K` line shows the exact amount that will be transferred.
+- The server validates every transfer.
 
 ### Tier benefits
 
@@ -389,7 +408,7 @@ Each entry in `buffs` is one level benefit:
 - `cap` (optional): the maximum value the benefit can reach.
   These files are loaded when a world or server starts. `/reload` does not reload them, so rejoin the world after editing.
 
-The amounts of Knowledge given by each action are currently set in code and are not configurable. Gear Knowledge uses the same amounts as the skills, plus the fixed values listed in Gear Knowledge.
+The amounts of Knowledge given by each action are currently set in code and are not configurable. Gear Knowledge uses the same amounts as the skills, plus the fixed values listed in Gear Knowledge. The transfer amount (100, 10 and Max) and the 1 to 1 rate to gear are set in code too.
 
 ### Tier definitions
 
@@ -455,8 +474,8 @@ Two loot conditions are added: `praxis:chest_table` (any chest loot table) and `
 
 ## Planned
 
-- Spending player Knowledge on tools
 - Translations
+- Redesing of the skill screen.
 
 ## Building
 
