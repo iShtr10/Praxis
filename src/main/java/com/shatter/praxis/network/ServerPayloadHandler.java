@@ -18,7 +18,7 @@ public final class ServerPayloadHandler {
     private static final float SUCCESS_VOLUME = 0.5f;
     private static final float SUCCESS_PITCH = 1.0f;
 
-    private static final SoundEvent ERROR_SOUND = SoundEvents.VILLAGER_NO;
+    private static final SoundEvent ERROR_SOUND = SoundEvents.CRAFTER_FAIL;
     private static final float ERROR_VOLUME = 0.6f;
     private static final float ERROR_PITCH = 1.0f;
 

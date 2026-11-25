@@ -5,6 +5,7 @@ import com.shatter.praxis.tier.ItemKnowledge;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
 public final class KnowledgeManager {
@@ -84,11 +85,8 @@ public final class KnowledgeManager {
         if (stack.isEmpty() || stack.getCount() != 1) return ItemTransferResult.INVALID;
 
         RegistryAccess access = player.level().registryAccess();
-        if (!ItemKnowledge.canGain(access, stack)) return ItemTransferResult.INVALID;
-
-        long capMilli = ItemKnowledge.requiredWhole(access, stack) * ItemKnowledge.UNITS_PER_KNOWLEDGE;
-        long missingMilli = capMilli - ItemKnowledge.getMilli(stack);
-        long missingWhole = (missingMilli + ItemKnowledge.UNITS_PER_KNOWLEDGE - 1) / ItemKnowledge.UNITS_PER_KNOWLEDGE;
+        long missingWhole = itemMissingWhole(access, stack);
+        if (missingWhole <= 0L) return ItemTransferResult.INVALID;
 
         long available = get(player);
         if (available <= 0L) return ItemTransferResult.NOT_ENOUGH;
@@ -100,5 +98,12 @@ public final class KnowledgeManager {
         ItemKnowledge.addMilli(access, stack, whole * ItemKnowledge.UNITS_PER_KNOWLEDGE);
 
         return ItemTransferResult.APPLIED;
+    }
+
+    public static long itemMissingWhole(RegistryAccess access, ItemStack stack) {
+        if (!ItemKnowledge.canGain(access, stack)) return 0L;
+        long capMilli = ItemKnowledge.requiredWhole(access, stack) * ItemKnowledge.UNITS_PER_KNOWLEDGE;
+        long missingMilli = capMilli - ItemKnowledge.getMilli(stack);
+        return (missingMilli + ItemKnowledge.UNITS_PER_KNOWLEDGE - 1) / ItemKnowledge.UNITS_PER_KNOWLEDGE;
     }
 }
