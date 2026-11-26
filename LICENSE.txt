@@ -1,5 +1,5 @@
 ## License
 
-Copyright (c) 2026 <your name or alias>. All rights reserved.
+Copyright (c) 2026 Shatter. All rights reserved.
 
 Praxis may be downloaded and played freely. Its code, textures and other assets may not be copied, modified, redistributed or used as the basis of another mod without written permission from the author.
