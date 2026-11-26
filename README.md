@@ -346,6 +346,9 @@ About 13 of every 100 pieces get a Tier. It applies to:
 - Crafting, when the piece is taken from the result slot: crafting table, inventory grid and Crafter block. The result preview shows no Tier, so it cannot be rerolled by moving ingredients.
 - Pieces in the normal loot of structure chests: no extra items are added to the chests.
 - Pieces caught by fishing.
+- Pieces dropped by mobs, including the equipment they were wearing when they died. The drops of players are never rolled.
+- Pieces that piglins give in bartering.
+- Pieces sold by villagers. The Tier is rolled when the trade is created and stays with it.
 
 Pieces that already have a Tier are never rolled again, and upgrading in the smithing table keeps the Tier.
 
@@ -450,7 +453,10 @@ data/praxis/loot_modifiers/tier_scroll_<1-7>.json     chests that give each scro
 data/praxis/loot_modifiers/roll_item_tiers.json       initial Tier of pieces in chests
 data/praxis/loot_modifiers/roll_item_tiers_fishing.json  initial Tier of pieces caught by fishing
 data/neoforge/loot_modifiers/global_loot_modifiers.json  list that activates them
+data/praxis/loot_modifiers/roll_item_tiers_bartering.json  initial Tier of pieces from piglin bartering
 ```
+
+> Mob drops and villager trades are not loot rables, so their initial Tier is set in code (`MobDropTierHandler` and `VillagerTradeTierHandler`) and uses the same chances as the rest.
 
 To make a chest of another mod give higher Tiers, add a file like this to your datapack and list it in your own `global_loot_modifiers.json` (with `"replace": false`):
 
