@@ -10,8 +10,7 @@
   "skill.praxis.vitality": "Vitalidad",
 
   "skill.praxis.max_level": "Nivel máximo",
-  "message.praxis.xp": "%1$s | Conocimiento: %2$s / %3$s | Nivel: %4$s",
-  "message.praxis.xp_max": "%1$s | Conocimiento: %2$s | Nivel: %3$s",
+  "message.praxis.level_up": "%1$s | ¡Subida de nivel! | Nivel: %2$s",
 
   "hud.praxis.kill_limit": "Conocimiento reducido: %1$s (%2$s)",
 

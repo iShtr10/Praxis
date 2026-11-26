@@ -51,13 +51,14 @@ public class SkillManager {
         skills.setXp(skill, newXp);
         player.setData(PraxisAttachments.PLAYER_SKILLS, skills);
 
-        /*
-        * Recalcula los buffos al subir de nivel.
-        * Sin esto los buffos quedan desactualizados
-        * hasta que se llame a refresh en otro momento
-        */
-        if (def.levelForXp(newXp) != def.levelForXp(oldXp)) {
+        int oldLevel = def.levelForXp(oldXp);
+        int newLevel = def.levelForXp(newXp);
+        if (newLevel != oldLevel) {
             BuffManager.refresh(player);
+
+            if (newLevel > oldLevel) {
+                XpNotifier.showLevelUp(player, skill);
+            }
         }
     }
 
@@ -73,7 +74,6 @@ public class SkillManager {
 
         addXp(player, skill, amount);
         KnowledgeManager.awardFromSkillXp(player, applied, overflow);
-        XpNotifier.show(player, skill);
     }
 
     public static void awardMilliXp(ServerPlayer player, Skill skill, long milliXp) {

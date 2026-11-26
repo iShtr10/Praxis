@@ -21,7 +21,7 @@ Nine skills are registered: Mining, Woodcutting, Farming, Combat, Fishing, Explo
 - Levels are computed from total Knowledge, so changing a curve never leaves saved worlds inconsistent.
 - Each skill has a max level. When reached, Knowledge stops accumulating.
 - Nothing earns Knowledge in creative or spectator mode.
-- A colored action bar message shows the Knowledge, the Knowledge needed for the next level and the level each time Knowledge is earned.
+- A colored action bar message shows the skill and its new level each time a skill levels up, followed by a gold `Max Level` when it reaches its last level. Earning Knowledge without leveling up shows nothing.
   **Mining**
 
 - Breaking ores with a pickaxe grants Knowledge. More valuable ores give more Knowledge.

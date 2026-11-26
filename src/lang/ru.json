@@ -10,8 +10,7 @@
   "skill.praxis.vitality": "Живучесть",
 
   "skill.praxis.max_level": "Макс. уровень",
-  "message.praxis.xp": "%1$s | Знания: %2$s / %3$s | Уровень: %4$s",
-  "message.praxis.xp_max": "%1$s | Знания: %2$s | Уровень: %3$s",
+  "message.praxis.level_up": "%1$s | Новый уровень! | Уровень: %2$s",
 
   "hud.praxis.kill_limit": "Знания снижены: %1$s (%2$s)",
 
