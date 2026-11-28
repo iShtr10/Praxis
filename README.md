@@ -505,6 +505,14 @@ A key missing from a translation is shown in English. The `%1$s` style placehold
 
 ## License
 
-Copyright © 2026 Shatter. All rights reserved.
+Praxis is released under the Praxis License, a custom license. See the [LICENSE](LICENSE) file for the full text.
 
-Praxis may be downloaded and played freely. its code, textures adn other assets may not be copied or used as the basics of another mod without written permission from the author.
+In short:
+
+- You can play it, use it on servers and include it in modpacks without asking for permission.
+- You can redistribute the unmodified mod elsewhere, as long as you credit Shatter as the author and keep the license with it.
+- You can create addons and extensions as separate mods, under any license you want, as long as they do not copy code or assets from Praxis.
+- Changing its behavior with datapacks, resource packs or configuration files is allowed.
+- You cannot modify the mod, copy its code or assets into another project, or distribute a modified version without written permission.
+
+This summary is not the license. If there is any difference, the text in `LICENSE` applies.
