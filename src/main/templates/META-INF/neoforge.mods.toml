@@ -8,6 +8,8 @@ authors="Shatter"
 
 issueTrackerURL="https://github.com/CarlucciGeronimo/Praxis/issues"
 
+logoFile="praxis.png"
+
 [[mods]]
 
 modId="${mod_id}"
