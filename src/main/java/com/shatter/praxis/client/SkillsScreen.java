@@ -39,12 +39,13 @@ public class SkillsScreen extends Screen {
     private static final ResourceLocation CALCITE =
             ResourceLocation.fromNamespaceAndPath(Praxis.MOD_ID, "textures/gui/calcite.png");
     private static final ResourceLocation LOCKED_BANNER =
-            ResourceLocation.fromNamespaceAndPath(Praxis.MOD_ID, "textures/gui/banner/locked_skill.banner.png");
-    private ResourceLocation bannerTexture(Skill skill) {
-        // retorna -> textures/gui/banner/<id>.banner.png
-        return bannerTextures.computeIfAbsent(skill, s -> ResourceLocation.fromNamespaceAndPath(
-                Praxis.MOD_ID, "textures/gui/banner/" + s.getId().getPath() + ".banner.png"));
-    };
+            ResourceLocation.fromNamespaceAndPath(Praxis.MOD_ID, "textures/gui/banner/banner.locked_skill.png");
+    private static final ResourceLocation BANNER_CLOTH =
+            ResourceLocation.fromNamespaceAndPath(Praxis.MOD_ID, "textures/gui/banner/banner.fondo.png");
+    private static final ResourceLocation BANNER_WOOD =
+            ResourceLocation.fromNamespaceAndPath(Praxis.MOD_ID, "textures/gui/banner/banner.madera.png");
+    private static final ResourceLocation BANNER_TRIM =
+            ResourceLocation.fromNamespaceAndPath(Praxis.MOD_ID, "textures/gui/banner/banner.decoradores.png");
     private static final ResourceLocation BUTTON_SPRITE = ResourceLocation.withDefaultNamespace("widget/button");
     private static final ResourceLocation BUTTON_HIGHLIGHTED_SPRITE = ResourceLocation.withDefaultNamespace("widget/button_highlighted");
     private static final ResourceLocation BUTTON_DISABLED_SPRITE = ResourceLocation.withDefaultNamespace("widget/button_disabled");
@@ -71,7 +72,7 @@ public class SkillsScreen extends Screen {
     private static final int[] CUT_BOTTOM_RIGHT = {2, 1};
 
     // Estandartes (se usan para calcular el ancho total del contenido)
-    private static final int BANNER_WIDTH = 50;
+    private static final int BANNER_WIDTH = 60;
     private static final int BANNER_HEIGHT = 97;
     private static final int BANNER_GAP = 3;
     private static final int CONTENT_MARGIN_X = 10;
@@ -266,8 +267,7 @@ public class SkillsScreen extends Screen {
             Skill skill = skills.get(i);
 
             if (isDiscovered(player, skill)) {
-                graphics.blit(bannerTexture(skill), bx, by,
-                        0, 0, BANNER_WIDTH, BANNER_HEIGHT, BANNER_WIDTH, BANNER_HEIGHT);
+                renderBannerLayers(graphics, skill, bx, by);
                 renderBannerInfo(graphics, player, skill, bx, by);
                 renderTransferButtons(graphics, player, skill, bx, by, mouseX, mouseY);
             } else {
@@ -546,6 +546,31 @@ public class SkillsScreen extends Screen {
         Component amount = Component.literal(BuffDisplay.format(entry.buff(), value))
                 .withStyle(Style.EMPTY.withBold(true).withColor(BUFF_VALUE_COLOR));
         return Component.translatable(Util.makeDescriptionId("buff", entry.buff()), amount);
+    }
+
+    private void renderBannerLayers(GuiGraphics graphics, Skill skill, int bx, int by) {
+        setTint(skill.getColor());
+        blitBannerLayer(graphics, BANNER_CLOTH, bx, by);
+
+        RenderSystem.setShaderColor(1f, 1f, 1f, 1f);
+        blitBannerLayer(graphics, BANNER_WOOD, bx, by);
+
+        setTint(skill.getSecondaryColor());
+        blitBannerLayer(graphics, BANNER_TRIM, bx, by);
+
+        RenderSystem.setShaderColor(1f, 1f, 1f, 1f);
+    }
+
+    private void blitBannerLayer(GuiGraphics graphics, ResourceLocation texture, int bx, int by) {
+        graphics.blit(texture, bx, by, 0, 0, BANNER_WIDTH, BANNER_HEIGHT, BANNER_WIDTH, BANNER_HEIGHT);
+    }
+
+    private static void setTint(int rgb) {
+        RenderSystem.setShaderColor(
+                ((rgb >> 16) & 0xFF) / 255f,
+                ((rgb >> 8) & 0xFF) / 255f,
+                (rgb & 0xFF) / 255f,
+                1f);
     }
 
     @Override

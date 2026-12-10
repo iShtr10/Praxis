@@ -9,14 +9,23 @@ import com.shatter.praxis.registry.PraxisRegistries;
 public class Skill {
 
     private final int color;
+    private final int secondaryColor;
 
-    /** @param color color RGB de la skill, por ejemplo 0xE0483E*/
-    public Skill(int color) {
+    /**
+     *  @param color            color RGB principal
+     *  @param secondaryColor   color RGB secundario
+     */
+    public Skill(int color, int secondaryColor) {
         this.color = color;
+        this.secondaryColor = secondaryColor;
     }
 
     public int getColor() {
         return color;
+    }
+
+    public int getSecondaryColor() {
+        return secondaryColor;
     }
 
     // ID registrado de esta skill, por ejemplo praxis:mining
