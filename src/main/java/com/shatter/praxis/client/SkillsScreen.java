@@ -36,8 +36,8 @@ public class SkillsScreen extends Screen {
 
     private static final ResourceLocation WINDOW =
             ResourceLocation.fromNamespaceAndPath(Praxis.MOD_ID, "textures/gui/window.png");
-    private static final ResourceLocation CALCITE =
-            ResourceLocation.fromNamespaceAndPath(Praxis.MOD_ID, "textures/gui/calcite.png");
+    private static final ResourceLocation SPRUCE_PLANK =
+            ResourceLocation.fromNamespaceAndPath(Praxis.MOD_ID, "textures/gui/spruce_planks.png");
     private static final ResourceLocation LOCKED_BANNER =
             ResourceLocation.fromNamespaceAndPath(Praxis.MOD_ID, "textures/gui/banner/banner.locked_skill.png");
     private static final ResourceLocation BANNER_CLOTH =
@@ -97,6 +97,12 @@ public class SkillsScreen extends Screen {
     private static final int LOGO_SIZE = 32;
     private static final int LOGO_X = (BANNER_WIDTH - LOGO_SIZE) / 2;
     private static final int LOGO_Y = 4;  // desde la parte superior del estandarte
+
+    private static final String LOCKED_MARK = "?";
+    private static final int LOCKED_MARK_SIZE = LOGO_SIZE;
+    private static final float LOCKED_MARK_GLYPH_HEIGHT = 7f;
+    private static final int LOCKED_MARK_COLOR = 0xAAAAAA;
+    private static final boolean LOCKED_MARK_SHADOW = false;
 
     // Textos del estandarte: debajo del logo, centrados en el estandarte
     private static final int TEXT_GAP = 4;             // separacion entre el logo y el nombre
@@ -273,6 +279,7 @@ public class SkillsScreen extends Screen {
             } else {
                 graphics.blit(LOCKED_BANNER, bx, by,
                         0, 0, BANNER_WIDTH, BANNER_HEIGHT, BANNER_WIDTH, BANNER_HEIGHT);
+                renderLockedMark(graphics, bx, by);
             }
         }
     }
@@ -316,6 +323,21 @@ public class SkillsScreen extends Screen {
         drawFitted(graphics,
                 Component.translatable("gui.praxis.skills.level", SkillManager.getLevel(player, skill)),
                 centerX, levelY(by), LEVEL_COLOR, LEVEL_SCALE);
+    }
+
+    private void renderLockedMark(GuiGraphics graphics, int bx, int by) {
+        Component mark = Component.literal(LOCKED_MARK);
+        float scale = LOCKED_MARK_SIZE / LOCKED_MARK_GLYPH_HEIGHT;
+        float width = font.width(mark) - 1;
+
+        graphics.pose().pushPose();
+        graphics.pose().translate(
+                bx + BANNER_WIDTH / 2f - width * scale / 2f,
+                by + 10 + LOGO_Y,
+                0f);
+        graphics.pose().scale(scale, scale, 1f);
+        graphics.drawString(font, mark, 0, 0, LOCKED_MARK_COLOR, LOCKED_MARK_SHADOW);
+        graphics.pose().popPose();
     }
 
     private void drawFitted(GuiGraphics graphics, Component text, int centerX, int y, int color, float baseScale) {
@@ -425,18 +447,15 @@ public class SkillsScreen extends Screen {
             if (mouseX < bx || mouseX >= bx + BANNER_WIDTH) continue;
 
             Skill skill = skills.get(i);
-            boolean discovered = isDiscovered(player, skill);
 
-            if (discovered && isOverInfoIcon(mouseX, mouseY, bx, bannerTop)) {
-                graphics.renderComponentTooltip(font, infoLines(skill), mouseX, mouseY);
+            if (!isDiscovered(player, skill)) {
+                graphics.renderTooltip(font, Component.translatable("gui.praxis.skills.locked"), mouseX, mouseY);
                 return;
             }
 
-            Component text = discovered
-                    ? skill.getDisplayName()
-                    : Component.translatable("gui.praxis.skills.locked");
-
-            graphics.renderTooltip(font, text, mouseX, mouseY);
+            if (isOverInfoIcon(mouseX, mouseY, bx, bannerTop)) {
+                graphics.renderComponentTooltip(font, infoLines(skill), mouseX, mouseY);
+            }
             return;
         }
     }
@@ -470,7 +489,7 @@ public class SkillsScreen extends Screen {
         graphics.enableScissor(x0, y0, x1, y1);
         for (int tx = left - offset; tx < x1; tx += TILE) {
             for (int ty = startY; ty < y1; ty += TILE) {
-                graphics.blit(CALCITE, tx, ty, 0, 0, TILE, TILE, TILE, TILE);
+                graphics.blit(SPRUCE_PLANK, tx, ty, 0, 0, TILE, TILE, TILE, TILE);
             }
         }
         graphics.disableScissor();
