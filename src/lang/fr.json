@@ -84,7 +84,7 @@
   "skill.praxis.vitality.info.4": "2 connaissances par point de vie.",
 
   "tooltip.praxis.tier": "Tier %s",
-  "tooltip.praxis.tier_knowledge": "%1$s / %2$s",
+  "tooltip.praxis.tier_knowledge": "Connaissances: %1$s / %2$s",
   "tooltip.praxis.tier_max": "Max",
 
   "tooltip.praxis.tier_gem.use": "Utiliser dans une enclume sur une pièce %s",

@@ -84,7 +84,7 @@
   "skill.praxis.vitality.info.4": "2 Knowledge per health point.",
 
   "tooltip.praxis.tier": "Tier %s",
-  "tooltip.praxis.tier_knowledge": "%1$s / %2$s",
+  "tooltip.praxis.tier_knowledge": "Knowledge: %1$s / %2$s",
   "tooltip.praxis.tier_max": "Max",
 
   "tooltip.praxis.tier_gem.use": "Use in an anvil on a %s piece",

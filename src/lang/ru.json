@@ -84,7 +84,7 @@
   "skill.praxis.vitality.info.4": "2 знания за единицу здоровья.",
 
   "tooltip.praxis.tier": "Tier %s",
-  "tooltip.praxis.tier_knowledge": "%1$s / %2$s",
+  "tooltip.praxis.tier_knowledge": "Знания: %1$s / %2$s",
   "tooltip.praxis.tier_max": "Макс.",
 
   "tooltip.praxis.tier_gem.use": "Использовать на наковальне для предмета %s",

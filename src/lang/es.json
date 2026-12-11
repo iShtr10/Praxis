@@ -84,7 +84,7 @@
   "skill.praxis.vitality.info.4": "2 de conocimiento por punto de vida.",
 
   "tooltip.praxis.tier": "Tier %s",
-  "tooltip.praxis.tier_knowledge": "%1$s / %2$s",
+  "tooltip.praxis.tier_knowledge": "Conocimiento: %1$s / %2$s",
   "tooltip.praxis.tier_max": "Máx.",
 
   "tooltip.praxis.tier_gem.use": "Usar en un yunque sobre una pieza de %s",
