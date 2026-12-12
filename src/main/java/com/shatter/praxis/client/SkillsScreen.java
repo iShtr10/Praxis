@@ -64,7 +64,7 @@ public class SkillsScreen extends Screen {
     private static final int INNER_WIDTH = 234;
     private static final int INNER_HEIGHT = 118;
 
-    // Fondo de calcite
+    // Fondo de madera
     private static final int TILE = 16;
     private static final int[] CUT_TOP_LEFT = {2, 1};
     private static final int[] CUT_TOP_RIGHT = {3, 2, 1};
