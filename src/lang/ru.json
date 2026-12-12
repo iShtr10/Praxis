@@ -10,8 +10,7 @@
   "skill.praxis.vitality": "Живучесть",
 
   "skill.praxis.max_level": "Макс. уровень",
-  "message.praxis.xp": "%1$s | Знания: %2$s / %3$s | Уровень: %4$s",
-  "message.praxis.xp_max": "%1$s | Знания: %2$s | Уровень: %3$s",
+  "message.praxis.level_up": "%1$s | Новый уровень! | Уровень: %2$s",
 
   "hud.praxis.kill_limit": "Знания снижены: %1$s (%2$s)",
 
@@ -24,6 +23,12 @@
   "gui.praxis.skills.max": "Макс.",
   "gui.praxis.skills.level": "%s",
   "gui.praxis.skills.transfer": "+%s",
+
+  "gui.praxis.knowledge.info_title": "Знания игрока",
+  "gui.praxis.knowledge.info.1": "Копятся, когда ваши навыки получают знания.",
+  "gui.praxis.knowledge.info.2": "Тратьте их на навык кнопками +",
+  "gui.praxis.knowledge.info.3": "или на предмет с Tier, нажав %s",
+  "gui.praxis.knowledge.info.4": "на нём в инвентаре.",
 
   "key.categories.praxis": "Praxis",
   "key.praxis.open_skills": "Открыть навыки",
@@ -85,7 +90,7 @@
   "skill.praxis.vitality.info.4": "2 знания за единицу здоровья.",
 
   "tooltip.praxis.tier": "Tier %s",
-  "tooltip.praxis.tier_knowledge": "%1$s / %2$s",
+  "tooltip.praxis.tier_knowledge": "Знания: %1$s / %2$s",
   "tooltip.praxis.tier_max": "Макс.",
 
   "tooltip.praxis.tier_gem.use": "Использовать на наковальне для предмета %s",

@@ -34,12 +34,7 @@ public final class AddXpSkillCommand {
         long amount = LongArgumentType.getLong(context, AMOUNT_ARG);
 
         String description = (amount >= 0 ? "Added " : "Removed ") + Math.abs(amount) + " Knowledge";
-        return SkillCommandSupport.apply(context, targets, selection, description, (player, skill) -> {
-            SkillManager.addXp(player, skill, amount);
-
-            if (!selection.all() && amount > 0) {
-                XpNotifier.show(player, skill);
-            }
-        });
+        return SkillCommandSupport.apply(context, targets, selection, description,
+                (player, skill) -> SkillManager.addXp(player, skill, amount));
     }
 }

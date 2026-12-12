@@ -10,8 +10,7 @@
   "skill.praxis.vitality": "Vitalidade",
 
   "skill.praxis.max_level": "Nível máximo",
-  "message.praxis.xp": "%1$s | Conhecimento: %2$s / %3$s | Nível: %4$s",
-  "message.praxis.xp_max": "%1$s | Conhecimento: %2$s | Nível: %3$s",
+  "message.praxis.level_up": "%1$s | Subida de nível! | Nível: %2$s",
 
   "hud.praxis.kill_limit": "Conhecimento reduzido: %1$s (%2$s)",
 
@@ -24,6 +23,12 @@
   "gui.praxis.skills.max": "Máx.",
   "gui.praxis.skills.level": "%s",
   "gui.praxis.skills.transfer": "+%s",
+
+  "gui.praxis.knowledge.info_title": "Conhecimento do jogador",
+  "gui.praxis.knowledge.info.1": "Obtido quando as habilidades ganham conhecimento.",
+  "gui.praxis.knowledge.info.2": "Gasto em uma habilidade com os botões +",
+  "gui.praxis.knowledge.info.3": "ou em uma peça com Tier ao pressionar %s",
+  "gui.praxis.knowledge.info.4": "sobre ela no inventário.",
 
   "key.categories.praxis": "Praxis",
   "key.praxis.open_skills": "Abrir habilidades",
@@ -85,7 +90,7 @@
   "skill.praxis.vitality.info.4": "2 de conhecimento por ponto de vida.",
 
   "tooltip.praxis.tier": "Tier %s",
-  "tooltip.praxis.tier_knowledge": "%1$s / %2$s",
+  "tooltip.praxis.tier_knowledge": "Conhecimiento: %1$s / %2$s",
   "tooltip.praxis.tier_max": "Máx.",
 
   "tooltip.praxis.tier_gem.use": "Usar na bigorna em uma peça %s",

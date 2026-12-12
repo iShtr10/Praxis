@@ -1,0 +1,17 @@
+Praxis License
+
+Copyright (c) 2026 Shatter. All rights reserved, except as granted below.
+
+Permission is granted, free of charge, to any person to do the following with the unmodified Praxis mod file:
+
+1. Use and play it, on any client or server.
+2. Include it in modpacks, distributed on any platform, without asking for permission.
+3. Redistribute it on any website or platform, provided that (a) the file is distributed unmodified, (b) Shatter is credited as the author, and (c) this license is kept with it.
+
+Addons and extensions: anyone may create a separate mod that depends on, extends or interacts with Praxis (for example through its public classes, events, registries, tags or data files) and distribute it under any license they choose, as long as it does not include any code, textures or other assets copied from Praxis.
+
+Configuration: changing the behavior of Praxis through datapacks, resource packs or configuration files is not a modification of Praxis and is allowed.
+
+Not permitted without written permission from the author: modifying the Praxis files, copying its code, textures or other assets into another project, and distributing a modified version of Praxis.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.

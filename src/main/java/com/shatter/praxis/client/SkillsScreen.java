@@ -36,15 +36,16 @@ public class SkillsScreen extends Screen {
 
     private static final ResourceLocation WINDOW =
             ResourceLocation.fromNamespaceAndPath(Praxis.MOD_ID, "textures/gui/window.png");
-    private static final ResourceLocation CALCITE =
-            ResourceLocation.fromNamespaceAndPath(Praxis.MOD_ID, "textures/gui/calcite.png");
+    private static final ResourceLocation SPRUCE_PLANK =
+            ResourceLocation.fromNamespaceAndPath(Praxis.MOD_ID, "textures/gui/spruce_planks.png");
     private static final ResourceLocation LOCKED_BANNER =
-            ResourceLocation.fromNamespaceAndPath(Praxis.MOD_ID, "textures/gui/banner/locked_skill.banner.png");
-    private ResourceLocation bannerTexture(Skill skill) {
-        // retorna -> textures/gui/banner/<id>.banner.png
-        return bannerTextures.computeIfAbsent(skill, s -> ResourceLocation.fromNamespaceAndPath(
-                Praxis.MOD_ID, "textures/gui/banner/" + s.getId().getPath() + ".banner.png"));
-    };
+            ResourceLocation.fromNamespaceAndPath(Praxis.MOD_ID, "textures/gui/banner/banner.locked_skill.png");
+    private static final ResourceLocation BANNER_CLOTH =
+            ResourceLocation.fromNamespaceAndPath(Praxis.MOD_ID, "textures/gui/banner/banner.fondo.png");
+    private static final ResourceLocation BANNER_WOOD =
+            ResourceLocation.fromNamespaceAndPath(Praxis.MOD_ID, "textures/gui/banner/banner.madera.png");
+    private static final ResourceLocation BANNER_TRIM =
+            ResourceLocation.fromNamespaceAndPath(Praxis.MOD_ID, "textures/gui/banner/banner.decoradores.png");
     private static final ResourceLocation BUTTON_SPRITE = ResourceLocation.withDefaultNamespace("widget/button");
     private static final ResourceLocation BUTTON_HIGHLIGHTED_SPRITE = ResourceLocation.withDefaultNamespace("widget/button_highlighted");
     private static final ResourceLocation BUTTON_DISABLED_SPRITE = ResourceLocation.withDefaultNamespace("widget/button_disabled");
@@ -63,7 +64,7 @@ public class SkillsScreen extends Screen {
     private static final int INNER_WIDTH = 234;
     private static final int INNER_HEIGHT = 118;
 
-    // Fondo de calcite
+    // Fondo de madera
     private static final int TILE = 16;
     private static final int[] CUT_TOP_LEFT = {2, 1};
     private static final int[] CUT_TOP_RIGHT = {3, 2, 1};
@@ -71,7 +72,7 @@ public class SkillsScreen extends Screen {
     private static final int[] CUT_BOTTOM_RIGHT = {2, 1};
 
     // Estandartes (se usan para calcular el ancho total del contenido)
-    private static final int BANNER_WIDTH = 50;
+    private static final int BANNER_WIDTH = 60;
     private static final int BANNER_HEIGHT = 97;
     private static final int BANNER_GAP = 3;
     private static final int CONTENT_MARGIN_X = 10;
@@ -95,7 +96,13 @@ public class SkillsScreen extends Screen {
     private static final String LOGO_PATH = "textures/gui/logo/";
     private static final int LOGO_SIZE = 32;
     private static final int LOGO_X = (BANNER_WIDTH - LOGO_SIZE) / 2;
-    private static final int LOGO_Y = 4;  // desde la parte superior del estandarte
+    private static final int LOGO_Y = 5;  // desde la parte superior del estandarte
+
+    private static final String LOCKED_MARK = "?";
+    private static final int LOCKED_MARK_SIZE = LOGO_SIZE;
+    private static final float LOCKED_MARK_GLYPH_HEIGHT = 7f;
+    private static final int LOCKED_MARK_COLOR = 0xAAAAAA;
+    private static final boolean LOCKED_MARK_SHADOW = false;
 
     // Textos del estandarte: debajo del logo, centrados en el estandarte
     private static final int TEXT_GAP = 4;             // separacion entre el logo y el nombre
@@ -131,6 +138,9 @@ public class SkillsScreen extends Screen {
     private static final int INFO_ICON_MARGIN_X = 3;  // distancia al borde derecho del estandarte
     private static final int INFO_ICON_MARGIN_Y = 1;  // distancia al borde superior del estandarte
 
+    private static final int KNOWLEDGE_BOX_OFFSET_X = 0;
+    private static final int KNOWLEDGE_BOX_OFFSET_Y = -2;
+
     private double scroll = 0.0;
     private boolean dragging = false;
     private final Map<Skill, ResourceLocation> bannerTextures = new HashMap<>();
@@ -145,6 +155,14 @@ public class SkillsScreen extends Screen {
 
     private int windowY() {
         return (height - WINDOW_HEIGHT) / 2;
+    }
+
+    private int knowledgeBoxX() {
+        return windowX() + KNOWLEDGE_BOX_OFFSET_X;
+    }
+
+    private int knowledgeBoxY() {
+        return windowY() + WINDOW_HEIGHT + KNOWLEDGE_BOX_OFFSET_Y;
     }
 
     private int contentWidth() {
@@ -191,6 +209,8 @@ public class SkillsScreen extends Screen {
         int innerTop = y + INNER_Y;
         List<Skill> skills = orderedSkills(player);
 
+        KnowledgeInventoryDisplay.renderBox(graphics, knowledgeBoxX(), knowledgeBoxY());
+
         renderWall(graphics, x, y);
 
         graphics.enableScissor(innerLeft, innerTop, innerLeft + INNER_WIDTH, innerTop + INNER_HEIGHT);
@@ -203,6 +223,10 @@ public class SkillsScreen extends Screen {
         graphics.drawString(font, title, x + TITLE_X, y + TITLE_Y, TITLE_COLOR, false);
 
         renderBannerTooltip(graphics, player, skills, innerLeft, innerTop, mouseX, mouseY);
+
+        if (KnowledgeInventoryDisplay.isOverBox(knowledgeBoxX(), knowledgeBoxY(), mouseX, mouseY)) {
+            KnowledgeInventoryDisplay.renderTooltip(graphics, mouseX, mouseY);
+        }
     }
 
     private void renderWall(GuiGraphics graphics, int left, int top) {
@@ -266,13 +290,13 @@ public class SkillsScreen extends Screen {
             Skill skill = skills.get(i);
 
             if (isDiscovered(player, skill)) {
-                graphics.blit(bannerTexture(skill), bx, by,
-                        0, 0, BANNER_WIDTH, BANNER_HEIGHT, BANNER_WIDTH, BANNER_HEIGHT);
+                renderBannerLayers(graphics, skill, bx, by);
                 renderBannerInfo(graphics, player, skill, bx, by);
                 renderTransferButtons(graphics, player, skill, bx, by, mouseX, mouseY);
             } else {
                 graphics.blit(LOCKED_BANNER, bx, by,
                         0, 0, BANNER_WIDTH, BANNER_HEIGHT, BANNER_WIDTH, BANNER_HEIGHT);
+                renderLockedMark(graphics, bx, by);
             }
         }
     }
@@ -316,6 +340,21 @@ public class SkillsScreen extends Screen {
         drawFitted(graphics,
                 Component.translatable("gui.praxis.skills.level", SkillManager.getLevel(player, skill)),
                 centerX, levelY(by), LEVEL_COLOR, LEVEL_SCALE);
+    }
+
+    private void renderLockedMark(GuiGraphics graphics, int bx, int by) {
+        Component mark = Component.literal(LOCKED_MARK);
+        float scale = LOCKED_MARK_SIZE / LOCKED_MARK_GLYPH_HEIGHT;
+        float width = font.width(mark) - 1;
+
+        graphics.pose().pushPose();
+        graphics.pose().translate(
+                bx + BANNER_WIDTH / 2f - width * scale / 2f,
+                by + 10 + LOGO_Y,
+                0f);
+        graphics.pose().scale(scale, scale, 1f);
+        graphics.drawString(font, mark, 0, 0, LOCKED_MARK_COLOR, LOCKED_MARK_SHADOW);
+        graphics.pose().popPose();
     }
 
     private void drawFitted(GuiGraphics graphics, Component text, int centerX, int y, int color, float baseScale) {
@@ -425,18 +464,15 @@ public class SkillsScreen extends Screen {
             if (mouseX < bx || mouseX >= bx + BANNER_WIDTH) continue;
 
             Skill skill = skills.get(i);
-            boolean discovered = isDiscovered(player, skill);
 
-            if (discovered && isOverInfoIcon(mouseX, mouseY, bx, bannerTop)) {
-                graphics.renderComponentTooltip(font, infoLines(skill), mouseX, mouseY);
+            if (!isDiscovered(player, skill)) {
+                graphics.renderTooltip(font, Component.translatable("gui.praxis.skills.locked"), mouseX, mouseY);
                 return;
             }
 
-            Component text = discovered
-                    ? skill.getDisplayName()
-                    : Component.translatable("gui.praxis.skills.locked");
-
-            graphics.renderTooltip(font, text, mouseX, mouseY);
+            if (isOverInfoIcon(mouseX, mouseY, bx, bannerTop)) {
+                graphics.renderComponentTooltip(font, infoLines(skill), mouseX, mouseY);
+            }
             return;
         }
     }
@@ -470,7 +506,7 @@ public class SkillsScreen extends Screen {
         graphics.enableScissor(x0, y0, x1, y1);
         for (int tx = left - offset; tx < x1; tx += TILE) {
             for (int ty = startY; ty < y1; ty += TILE) {
-                graphics.blit(CALCITE, tx, ty, 0, 0, TILE, TILE, TILE, TILE);
+                graphics.blit(SPRUCE_PLANK, tx, ty, 0, 0, TILE, TILE, TILE, TILE);
             }
         }
         graphics.disableScissor();
@@ -546,6 +582,31 @@ public class SkillsScreen extends Screen {
         Component amount = Component.literal(BuffDisplay.format(entry.buff(), value))
                 .withStyle(Style.EMPTY.withBold(true).withColor(BUFF_VALUE_COLOR));
         return Component.translatable(Util.makeDescriptionId("buff", entry.buff()), amount);
+    }
+
+    private void renderBannerLayers(GuiGraphics graphics, Skill skill, int bx, int by) {
+        setTint(skill.getColor());
+        blitBannerLayer(graphics, BANNER_CLOTH, bx, by);
+
+        RenderSystem.setShaderColor(1f, 1f, 1f, 1f);
+        blitBannerLayer(graphics, BANNER_WOOD, bx, by);
+
+        setTint(skill.getSecondaryColor());
+        blitBannerLayer(graphics, BANNER_TRIM, bx, by);
+
+        RenderSystem.setShaderColor(1f, 1f, 1f, 1f);
+    }
+
+    private void blitBannerLayer(GuiGraphics graphics, ResourceLocation texture, int bx, int by) {
+        graphics.blit(texture, bx, by, 0, 0, BANNER_WIDTH, BANNER_HEIGHT, BANNER_WIDTH, BANNER_HEIGHT);
+    }
+
+    private static void setTint(int rgb) {
+        RenderSystem.setShaderColor(
+                ((rgb >> 16) & 0xFF) / 255f,
+                ((rgb >> 8) & 0xFF) / 255f,
+                (rgb & 0xFF) / 255f,
+                1f);
     }
 
     @Override

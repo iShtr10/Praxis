@@ -10,8 +10,7 @@
   "skill.praxis.vitality": "Vitalité",
 
   "skill.praxis.max_level": "Niveau max",
-  "message.praxis.xp": "%1$s | Connaissances : %2$s / %3$s | Niveau : %4$s",
-  "message.praxis.xp_max": "%1$s | Connaissances : %2$s | Niveau : %3$s",
+  "message.praxis.level_up": "%1$s | Niveau supérieur ! | Niveau : %2$s",
 
   "hud.praxis.kill_limit": "Connaissances réduites : %1$s (%2$s)",
 
@@ -24,6 +23,12 @@
   "gui.praxis.skills.max": "Max",
   "gui.praxis.skills.level": "%s",
   "gui.praxis.skills.transfer": "+%s",
+
+  "gui.praxis.knowledge.info_title": "Connaissances du joueur",
+  "gui.praxis.knowledge.info.1": "Elles augmentent quand tes compétences gagnent des connaissances.",
+  "gui.praxis.knowledge.info.2": "Dépense-les dans une compétence avec les boutons +",
+  "gui.praxis.knowledge.info.3": "ou dans une pièce avec Tier en appuyant sur %s",
+  "gui.praxis.knowledge.info.4": "dessus dans ton inventaire.",
 
   "key.categories.praxis": "Praxis",
   "key.praxis.open_skills": "Ouvrir les compétences",
@@ -85,7 +90,7 @@
   "skill.praxis.vitality.info.4": "2 connaissances par point de vie.",
 
   "tooltip.praxis.tier": "Tier %s",
-  "tooltip.praxis.tier_knowledge": "%1$s / %2$s",
+  "tooltip.praxis.tier_knowledge": "Connaissances: %1$s / %2$s",
   "tooltip.praxis.tier_max": "Max",
 
   "tooltip.praxis.tier_gem.use": "Utiliser dans une enclume sur une pièce %s",

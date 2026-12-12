@@ -10,8 +10,7 @@
   "skill.praxis.vitality": "Vitalidad",
 
   "skill.praxis.max_level": "Nivel máximo",
-  "message.praxis.xp": "%1$s | Conocimiento: %2$s / %3$s | Nivel: %4$s",
-  "message.praxis.xp_max": "%1$s | Conocimiento: %2$s | Nivel: %3$s",
+  "message.praxis.level_up": "%1$s | ¡Subida de nivel! | Nivel: %2$s",
 
   "hud.praxis.kill_limit": "Conocimiento reducido: %1$s (%2$s)",
 
@@ -24,6 +23,12 @@
   "gui.praxis.skills.max": "Máx.",
   "gui.praxis.skills.level": "%s",
   "gui.praxis.skills.transfer": "+%s",
+
+  "gui.praxis.knowledge.info_title": "Conocimiento del jugador",
+  "gui.praxis.knowledge.info.1": "Se gana cuando tus habilidades ganan conocimiento.",
+  "gui.praxis.knowledge.info.2": "Se gasta en una habilidad con los botones +",
+  "gui.praxis.knowledge.info.3": "o en una pieza con Tier al presionar %s",
+  "gui.praxis.knowledge.info.4": "sobre ella en el inventario.",
 
   "key.categories.praxis": "Praxis",
   "key.praxis.open_skills": "Abrir habilidades",
@@ -85,7 +90,7 @@
   "skill.praxis.vitality.info.4": "2 de conocimiento por punto de vida.",
 
   "tooltip.praxis.tier": "Tier %s",
-  "tooltip.praxis.tier_knowledge": "%1$s / %2$s",
+  "tooltip.praxis.tier_knowledge": "Conocimiento: %1$s / %2$s",
   "tooltip.praxis.tier_max": "Máx.",
 
   "tooltip.praxis.tier_gem.use": "Usar en un yunque sobre una pieza de %s",
