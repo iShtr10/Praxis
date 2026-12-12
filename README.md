@@ -4,8 +4,6 @@ A skills-and-gear progression mod for Minecraft, built with NeoForge.
 
 You get better by doing: the player levels up skills through play, and each skill grants permanent benefits. Armor and tools also gain Knowledge through use and can be upgraded through seven Tiers.
 
-> **Status:** Beta. All nine skills earn Knowledge and grant level benefits, and the skills screen is available. Gear has Tiers, Knowledge, gems and scrolls, and each Tier gives benefits to the piece. The player's Knowledge can be spent on skills and on gear. The mod is available in English, Spanish, French, Portuguese and Russian.
-
 ## Target version
 
 - Minecraft 1.21.1
