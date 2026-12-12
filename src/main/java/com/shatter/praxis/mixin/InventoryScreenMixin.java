@@ -15,4 +15,9 @@ public class InventoryScreenMixin {
     private void praxis$renderKnowledgeBehind(GuiGraphics graphics, float partialTick, int mouseX, int mouseY, CallbackInfo ci) {
         KnowledgeInventoryDisplay.render((InventoryScreen) (Object) this, graphics);
     }
+
+    @Inject(method = "render", at = @At("TAIL"))
+    private void praxis$renderKnowledgeTooltip(GuiGraphics graphics, int mouseX, int mouseY, float partialTick, CallbackInfo ci) {
+        KnowledgeInventoryDisplay.renderTooltip((InventoryScreen) (Object) this, graphics, mouseX, mouseY);
+    }
 }

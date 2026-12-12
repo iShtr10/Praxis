@@ -96,7 +96,7 @@ public class SkillsScreen extends Screen {
     private static final String LOGO_PATH = "textures/gui/logo/";
     private static final int LOGO_SIZE = 32;
     private static final int LOGO_X = (BANNER_WIDTH - LOGO_SIZE) / 2;
-    private static final int LOGO_Y = 4;  // desde la parte superior del estandarte
+    private static final int LOGO_Y = 5;  // desde la parte superior del estandarte
 
     private static final String LOCKED_MARK = "?";
     private static final int LOCKED_MARK_SIZE = LOGO_SIZE;
@@ -138,6 +138,9 @@ public class SkillsScreen extends Screen {
     private static final int INFO_ICON_MARGIN_X = 3;  // distancia al borde derecho del estandarte
     private static final int INFO_ICON_MARGIN_Y = 1;  // distancia al borde superior del estandarte
 
+    private static final int KNOWLEDGE_BOX_OFFSET_X = 0;
+    private static final int KNOWLEDGE_BOX_OFFSET_Y = -2;
+
     private double scroll = 0.0;
     private boolean dragging = false;
     private final Map<Skill, ResourceLocation> bannerTextures = new HashMap<>();
@@ -152,6 +155,14 @@ public class SkillsScreen extends Screen {
 
     private int windowY() {
         return (height - WINDOW_HEIGHT) / 2;
+    }
+
+    private int knowledgeBoxX() {
+        return windowX() + KNOWLEDGE_BOX_OFFSET_X;
+    }
+
+    private int knowledgeBoxY() {
+        return windowY() + WINDOW_HEIGHT + KNOWLEDGE_BOX_OFFSET_Y;
     }
 
     private int contentWidth() {
@@ -198,6 +209,8 @@ public class SkillsScreen extends Screen {
         int innerTop = y + INNER_Y;
         List<Skill> skills = orderedSkills(player);
 
+        KnowledgeInventoryDisplay.renderBox(graphics, knowledgeBoxX(), knowledgeBoxY());
+
         renderWall(graphics, x, y);
 
         graphics.enableScissor(innerLeft, innerTop, innerLeft + INNER_WIDTH, innerTop + INNER_HEIGHT);
@@ -210,6 +223,10 @@ public class SkillsScreen extends Screen {
         graphics.drawString(font, title, x + TITLE_X, y + TITLE_Y, TITLE_COLOR, false);
 
         renderBannerTooltip(graphics, player, skills, innerLeft, innerTop, mouseX, mouseY);
+
+        if (KnowledgeInventoryDisplay.isOverBox(knowledgeBoxX(), knowledgeBoxY(), mouseX, mouseY)) {
+            KnowledgeInventoryDisplay.renderTooltip(graphics, mouseX, mouseY);
+        }
     }
 
     private void renderWall(GuiGraphics graphics, int left, int top) {

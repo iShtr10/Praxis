@@ -24,6 +24,12 @@
   "gui.praxis.skills.level": "%s",
   "gui.praxis.skills.transfer": "+%s",
 
+  "gui.praxis.knowledge.info_title": "Conocimiento del jugador",
+  "gui.praxis.knowledge.info.1": "Se gana cuando tus habilidades ganan conocimiento.",
+  "gui.praxis.knowledge.info.2": "Se gasta en una habilidad con los botones +",
+  "gui.praxis.knowledge.info.3": "o en una pieza con Tier al presionar %s",
+  "gui.praxis.knowledge.info.4": "sobre ella en el inventario.",
+
   "key.categories.praxis": "Praxis",
   "key.praxis.open_skills": "Abrir habilidades",
   "key.praxis.transfer_knowledge": "Transferir conocimiento a la pieza",

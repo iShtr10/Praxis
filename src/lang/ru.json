@@ -24,6 +24,12 @@
   "gui.praxis.skills.level": "%s",
   "gui.praxis.skills.transfer": "+%s",
 
+  "gui.praxis.knowledge.info_title": "Знания игрока",
+  "gui.praxis.knowledge.info.1": "Копятся, когда ваши навыки получают знания.",
+  "gui.praxis.knowledge.info.2": "Тратьте их на навык кнопками +",
+  "gui.praxis.knowledge.info.3": "или на предмет с Tier, нажав %s",
+  "gui.praxis.knowledge.info.4": "на нём в инвентаре.",
+
   "key.categories.praxis": "Praxis",
   "key.praxis.open_skills": "Открыть навыки",
   "key.praxis.transfer_knowledge": "Передать знания предмету",

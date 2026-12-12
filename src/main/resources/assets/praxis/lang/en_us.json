@@ -24,6 +24,12 @@
   "gui.praxis.skills.level": "%s",
   "gui.praxis.skills.transfer": "+%s",
 
+  "gui.praxis.knowledge.info_title": "Player Knowledge",
+  "gui.praxis.knowledge.info.1": "Earned whenever your skills earn Knowledge.",
+  "gui.praxis.knowledge.info.2": "Spend it on a skill with the + buttons",
+  "gui.praxis.knowledge.info.3": "or on a piece with a Tier by pressing %s",
+  "gui.praxis.knowledge.info.4": "over it in your inventory.",
+
   "key.categories.praxis": "Praxis",
   "key.praxis.open_skills": "Open Skills",
   "key.praxis.transfer_knowledge": "Transfer Knowledge to Item",
