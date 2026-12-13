@@ -12,7 +12,10 @@ You get better by doing: the player levels up skills through play, and each skil
 
 ## Installation
 
-Put the `.jar` in the `mods` folder. Praxis must be installed on both the client and the server, and it has no dependencies besides NeoForge.
+[![CurseForge](https://img.shields.io/badge/CurseForge-Download-F16436?logo=curseforge&logoColor=white&style=for-the-badge)](https://www.curseforge.com/minecraft/mc-mods/TU-SLUG)
+[![Modrinth](https://img.shields.io/badge/Modrinth-Download-1BD96A?logo=modrinth&logoColor=white&style=for-the-badge)](https://modrinth.com/mod/TU-SLUG)
+
+Install the `.jar` from your favourite site or the realeses page in GitHub. Put it in the `mods` folder. Praxis must be installed on both the client and the server, and it has no dependencies besides NeoForge.
 
 ## Features
 
