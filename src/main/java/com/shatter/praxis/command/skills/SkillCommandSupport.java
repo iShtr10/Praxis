@@ -64,7 +64,7 @@ public final class SkillCommandSupport {
         }
 
         Identifier id = Identifier.tryBuild(Praxis.MOD_ID, name.toLowerCase(Locale.ROOT));
-        Skill skill = id == null ? null : PraxisRegistries.SKILL_REGISTRY.get(id);
+        Skill skill = id == null ? null : PraxisRegistries.SKILL_REGISTRY.getValue(id);
         if (skill == null) {
             throw UNKNOWN_SKILL.create(name);
         }

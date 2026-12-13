@@ -5,19 +5,22 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.shatter.praxis.tier.TierRoller;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import net.minecraft.core.RegistryAccess;
+import net.minecraft.core.Holder;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 import net.neoforged.neoforge.common.loot.IGlobalLootModifier;
 import net.neoforged.neoforge.common.loot.LootModifier;
 
+import java.util.Optional;
+
 public class RollItemTiersModifier extends LootModifier {
 
     public static final MapCodec<RollItemTiersModifier> CODEC = RecordCodecBuilder.mapCodec(instance ->
             LootModifier.codecStart(instance).apply(instance, RollItemTiersModifier::new));
 
-    public RollItemTiersModifier(LootItemCondition[] conditions) {
-        super(conditions);
+    public RollItemTiersModifier(Optional<Holder<LootItemCondition>> condition, int priority) {
+        super(condition, priority);
     }
 
     @Override
