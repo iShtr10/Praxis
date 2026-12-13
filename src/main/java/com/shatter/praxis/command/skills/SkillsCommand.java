@@ -14,7 +14,7 @@ public final class SkillsCommand {
         return Commands.literal("skills")
                 .then(ListSkillsCommand.build())
                 .then(Commands.argument(SkillCommandSupport.SKILL_ARG, StringArgumentType.word())
-                        .requires(source -> source.hasPermission(SkillCommandSupport.PERMISSION_LEVEL))
+                        .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
                         .suggests(SkillCommandSupport.SKILL_SUGGESTIONS)
                         .then(MaxSkillCommand.build())
                         .then(MinSkillCommand.build())

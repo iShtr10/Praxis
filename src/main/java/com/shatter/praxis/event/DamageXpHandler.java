@@ -21,7 +21,7 @@ public class DamageXpHandler {
 
         if (!(event.getSource().getEntity() instanceof Enemy)) return;
 
-        float damage = event.getNewDamage();
+        float damage = event.getHealthDamage();
         if (damage <= 0f) return;
 
         long milli = ProtectionXp.milliXpFor(damage);

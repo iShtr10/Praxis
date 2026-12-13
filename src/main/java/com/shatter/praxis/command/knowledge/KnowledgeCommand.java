@@ -11,7 +11,7 @@ public final class KnowledgeCommand {
 
     public static ArgumentBuilder<CommandSourceStack, ?> build() {
         return Commands.literal("knowledge")
-                .requires(source -> source.hasPermission(SkillCommandSupport.PERMISSION_LEVEL))
+                .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
                 .then(SetKnowledgeCommand.build())
                 .then(AddKnowledgeCommand.build())
                 .then(ResetKnowledgeCommand.build());

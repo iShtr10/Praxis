@@ -60,6 +60,6 @@ public class RangedBuffHandler {
     private static float drawScale(AbstractArrow arrow) {
         CompoundTag data = arrow.getPersistentData();
         if (!data.contains(LAUNCH_SPEED_TAG)) return 1.0F;
-        return Mth.clamp(data.getFloat(LAUNCH_SPEED_TAG) / FULL_DRAW_SPEED, 0.0F, 1.0F);
+        return Mth.clamp(data.getFloatOr(LAUNCH_SPEED_TAG, 0.0F) / FULL_DRAW_SPEED, 0.0F, 1.0F);
     }
 }
