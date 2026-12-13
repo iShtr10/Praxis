@@ -3,7 +3,7 @@ package com.shatter.praxis.skill;
 import com.mojang.serialization.Codec;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import io.netty.buffer.ByteBuf;
 
 import java.util.HashMap;
@@ -12,27 +12,27 @@ import java.util.Map;
 public class PlayerSkills {
 
     public static final Codec<PlayerSkills> CODEC =
-            Codec.unboundedMap(ResourceLocation.CODEC, Codec.LONG)
+            Codec.unboundedMap(Identifier.CODEC, Codec.LONG)
                     .xmap(data -> new PlayerSkills(data), PlayerSkills::asMap);
 
     public static final StreamCodec<ByteBuf, PlayerSkills> STREAM_CODEC =
-            ByteBufCodecs.<ByteBuf, ResourceLocation, Long, Map<ResourceLocation, Long>>map(
+            ByteBufCodecs.<ByteBuf, Identifier, Long, Map<Identifier, Long>>map(
                     HashMap::new,
-                    ResourceLocation.STREAM_CODEC,
+                    Identifier.STREAM_CODEC,
                     ByteBufCodecs.VAR_LONG)
                     .map(data -> new PlayerSkills(data), PlayerSkills::asMap);
 
-    private final Map<ResourceLocation, Long> xp;
+    private final Map<Identifier, Long> xp;
 
     public PlayerSkills() {
         this.xp = new HashMap<>();
     }
 
-    public PlayerSkills(Map<ResourceLocation, Long> data) {
+    public PlayerSkills(Map<Identifier, Long> data) {
         this.xp = new HashMap<>(data); // Copia mutable
     }
 
-    public Map<ResourceLocation, Long> asMap() {
+    public Map<Identifier, Long> asMap() {
         return Map.copyOf(xp);
     }
 

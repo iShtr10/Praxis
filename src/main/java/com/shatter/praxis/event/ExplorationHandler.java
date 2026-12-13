@@ -50,7 +50,7 @@ public class ExplorationHandler {
 
         Holder<Biome> biome = player.level().getBiome(pos);
         biome.unwrapKey().ifPresent(key -> {
-            if (data.addBiome(key.location())) {
+            if (data.addBiome(key.identifier())) {
                 SkillManager.awardXp(player, PraxisSkills.EXPLORATION.get(),
                         ExplorationXp.biomeXp(biome));
             }

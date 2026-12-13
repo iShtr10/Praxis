@@ -1,8 +1,7 @@
 package com.shatter.praxis.client;
 
 import com.shatter.praxis.registry.PraxisBuffs;
-import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
@@ -14,7 +13,7 @@ public final class BuffDisplay {
 
     private static final Format PERCENT = new Format(100.0, true);
 
-    private static final Map<ResourceLocation, Format> FORMATS = Map.of(
+    private static final Map<Identifier, Format> FORMATS = Map.of(
             PraxisBuffs.COMBAT_DAMAGE.getId(), new Format(1.0, false),
             PraxisBuffs.ARROW_DAMAGE.getId(), new Format(1.0, false),
             PraxisBuffs.DAMAGE_RESISTANCE.getId(), new Format(PraxisBuffs.ARMOR_POINTS_PER_UNIT, false),
@@ -22,7 +21,7 @@ public final class BuffDisplay {
 
     private BuffDisplay() {}
 
-    public static String format(ResourceLocation buff, double value) {
+    public static String format(Identifier buff, double value) {
         Format format = FORMATS.getOrDefault(buff, PERCENT);
         String number = BigDecimal.valueOf(value * format.factor())
                 .setScale(2, RoundingMode.HALF_UP)

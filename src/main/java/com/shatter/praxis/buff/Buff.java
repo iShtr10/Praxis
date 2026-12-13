@@ -1,13 +1,13 @@
 package com.shatter.praxis.buff;
 
 import com.shatter.praxis.registry.PraxisRegistries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 
 public abstract class Buff {
 
     // ID registrado de este buffo, por ejemplo praxis:mining_speed
-    public ResourceLocation getId() {
+    public Identifier getId() {
         return PraxisRegistries.BUFF_REGISTRY.getKey(this);
     }
 

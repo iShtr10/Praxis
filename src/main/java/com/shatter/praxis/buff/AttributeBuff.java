@@ -1,7 +1,7 @@
 package com.shatter.praxis.buff;
 
 import net.minecraft.core.Holder;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
@@ -27,7 +27,7 @@ public class AttributeBuff extends Buff {
     @Override
     public void apply(ServerPlayer player, double value) {
         AttributeInstance instance = player.getAttribute(attribute);
-        ResourceLocation id = getId();
+        Identifier id = getId();
         if (instance == null || id == null) return;
 
         if (value <= 0.0) {

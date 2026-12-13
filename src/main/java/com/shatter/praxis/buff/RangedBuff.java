@@ -1,7 +1,7 @@
 package com.shatter.praxis.buff;
 
 import net.minecraft.tags.TagKey;
-import net.minecraft.world.entity.projectile.AbstractArrow;
+import net.minecraft.world.entity.projectile.arrow.AbstractArrow;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 

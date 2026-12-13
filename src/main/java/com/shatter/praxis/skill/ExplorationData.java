@@ -2,7 +2,7 @@ package com.shatter.praxis.skill;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 import java.util.HashSet;
 import java.util.List;
@@ -14,13 +14,13 @@ public class ExplorationData {
 
     public static final Codec<ExplorationData> CODEC = RecordCodecBuilder.create(instance ->
             instance.group(
-                    ResourceLocation.CODEC.listOf().fieldOf("visited_biomes")
+                    Identifier.CODEC.listOf().fieldOf("visited_biomes")
                             .forGetter(data -> List.copyOf(data.visitedBiomes)),
                     Codec.LONG.fieldOf("last_total_cm").forGetter(data -> data.lastTotalCm),
                     Codec.LONG.fieldOf("pending_cm").forGetter(data -> data.pendingCm)
             ).apply(instance, (biomes, last, pending) -> new ExplorationData(biomes, last, pending)));
 
-    private final Set<ResourceLocation> visitedBiomes;
+    private final Set<Identifier> visitedBiomes;
     private long lastTotalCm;
     private long pendingCm;
 
@@ -30,13 +30,13 @@ public class ExplorationData {
         this.pendingCm = 0L;
     }
 
-    public ExplorationData(List<ResourceLocation> biomes, long lastTotalCm, long pendingCm) {
+    public ExplorationData(List<Identifier> biomes, long lastTotalCm, long pendingCm) {
         this.visitedBiomes = new HashSet<>(biomes);
         this.lastTotalCm = lastTotalCm;
         this.pendingCm = pendingCm;
     }
 
-    public boolean addBiome(ResourceLocation id) {
+    public boolean addBiome(Identifier id) {
         return visitedBiomes.add(id);
     }
 

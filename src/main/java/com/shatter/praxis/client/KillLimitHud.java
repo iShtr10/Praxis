@@ -8,7 +8,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.ResourceManagerReloadListener;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -41,16 +41,16 @@ public final class KillLimitHud {
     private static final int BOTTOM_STRIP = 40;
     private static final int COLOR = 0xFF5555;
 
-    private static final Map<ResourceLocation, Long> ENDS = new LinkedHashMap<>();
+    private static final Map<Identifier, Long> ENDS = new LinkedHashMap<>();
 
-    private static final Map<ResourceLocation, ItemStack> ICONS = new HashMap<>();
+    private static final Map<Identifier, ItemStack> ICONS = new HashMap<>();
 
-    private record Entry(ResourceLocation type, long seconds) {}
+    private record Entry(Identifier type, long seconds) {}
 
 
     private KillLimitHud() {}
 
-    public static void start(ResourceLocation entityType, int remainingTicks) {
+    public static void start(Identifier entityType, int remainingTicks) {
         ENDS.put(entityType, System.currentTimeMillis() + remainingTicks * 50L);
     }
 
@@ -62,9 +62,9 @@ public final class KillLimitHud {
 
         long now = System.currentTimeMillis();
         List<Entry> entries = new ArrayList<>();
-        Iterator<Map.Entry<ResourceLocation, Long>> it = ENDS.entrySet().iterator();
+        Iterator<Map.Entry<Identifier, Long>> it = ENDS.entrySet().iterator();
         while (it.hasNext()) {
-            Map.Entry<ResourceLocation, Long> e = it.next();
+            Map.Entry<Identifier, Long> e = it.next();
             long remaining = e.getValue() - now;
             if (remaining <= 0) {
                 it.remove();
@@ -135,7 +135,7 @@ public final class KillLimitHud {
         }
     }
 
-    private static ItemStack resolveIcon(ResourceLocation type) {
+    private static ItemStack resolveIcon(Identifier type) {
         SpawnEggItem egg = SpawnEggItem.byId(BuiltInRegistries.ENTITY_TYPE.get(type));
         return new ItemStack((egg != null ? egg : Items.BARRIER));
     }
@@ -146,7 +146,7 @@ public final class KillLimitHud {
         @SubscribeEvent
         public static void onRegisterLayers(RegisterGuiLayersEvent event) {
             event.registerAboveAll(
-                    ResourceLocation.fromNamespaceAndPath(Praxis.MOD_ID, "kill_limit"),
+                    Identifier.fromNamespaceAndPath(Praxis.MOD_ID, "kill_limit"),
                     KillLimitHud::render);
         }
 

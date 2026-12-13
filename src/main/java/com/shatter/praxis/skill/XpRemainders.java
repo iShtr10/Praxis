@@ -1,7 +1,7 @@
 package com.shatter.praxis.skill;
 
 import com.mojang.serialization.Codec;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -11,25 +11,25 @@ public class XpRemainders {
     public static final int UNITS_PER_XP = 1000;
 
     public static final Codec<XpRemainders> CODEC =
-            Codec.unboundedMap(ResourceLocation.CODEC, Codec.INT)
+            Codec.unboundedMap(Identifier.CODEC, Codec.INT)
                     .xmap(data -> new XpRemainders(data), XpRemainders::asMap);
 
-    private final Map<ResourceLocation, Integer> remainders;
+    private final Map<Identifier, Integer> remainders;
 
     public XpRemainders() {
         this.remainders = new HashMap<>();
     }
 
-    public XpRemainders(Map<ResourceLocation, Integer> data) {
+    public XpRemainders(Map<Identifier, Integer> data) {
         this.remainders = new HashMap<>(data); // copia mutable
     }
 
-    public Map <ResourceLocation, Integer> asMap() {
+    public Map <Identifier, Integer> asMap() {
         return Map.copyOf(remainders);
     }
 
     public long add(Skill skill, long units) {
-        ResourceLocation id = skill.getId();
+        Identifier id = skill.getId();
         long total = remainders.getOrDefault(id, 0) + units;
         remainders.put(id, (int) (total % UNITS_PER_XP));
         return total / UNITS_PER_XP;

@@ -5,7 +5,7 @@ import com.shatter.praxis.Praxis;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 public class TierDecorationComponent implements ClientTooltipComponent {
 
@@ -24,14 +24,14 @@ public class TierDecorationComponent implements ClientTooltipComponent {
     private static final int TOP_LINE_OFFSET = -1;
     private static final int TOP_RESERVED_HEIGHT = 0;
 
-    private static final ResourceLocation LEFT_FADE = texture("left.fade.png");
-    private static final ResourceLocation RIGHT_FADE = texture("right.fade.png");
-    private static final ResourceLocation MID_PIXEL = texture("mid.pixel.png");
-    private static final ResourceLocation TOP_CENTER = texture("top.center.png");
-    private static final ResourceLocation SEPARATOR_CENTER = texture("separator.center.png");
+    private static final Identifier LEFT_FADE = texture("left.fade.png");
+    private static final Identifier RIGHT_FADE = texture("right.fade.png");
+    private static final Identifier MID_PIXEL = texture("mid.pixel.png");
+    private static final Identifier TOP_CENTER = texture("top.center.png");
+    private static final Identifier SEPARATOR_CENTER = texture("separator.center.png");
 
-    private static ResourceLocation texture(String name) {
-        return ResourceLocation.fromNamespaceAndPath(Praxis.MOD_ID, "textures/gui/tooltip/" + name);
+    private static Identifier texture(String name) {
+        return Identifier.fromNamespaceAndPath(Praxis.MOD_ID, "textures/gui/tooltip/" + name);
     }
 
     private static int tooltipWidth = MIN_WIDTH;
@@ -65,7 +65,7 @@ public class TierDecorationComponent implements ClientTooltipComponent {
     public void renderImage(Font font, int x, int y, GuiGraphics graphics) {
         boolean top = data.part() == TierTooltipDecoration.Part.TOP;
 
-        ResourceLocation center = top ? TOP_CENTER : SEPARATOR_CENTER;
+        Identifier center = top ? TOP_CENTER : SEPARATOR_CENTER;
         int centerWidth = top ? TOP_CENTER_WIDTH : SEPARATOR_CENTER_WIDTH;
         int centerHeight = top ? TOP_HEIGHT : LINE_HEIGHT;
 

@@ -7,7 +7,7 @@ import com.shatter.praxis.tier.Tier;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.api.distmarker.Dist;
@@ -18,8 +18,8 @@ import net.neoforged.neoforge.client.event.RegisterItemDecorationsEvent;
 @EventBusSubscriber(modid = Praxis.MOD_ID, value = Dist.CLIENT)
 public class TierFrame {
 
-    private static final ResourceLocation FRAME =
-            ResourceLocation.fromNamespaceAndPath(Praxis.MOD_ID, "textures/gui/tier.frame.png");
+    private static final Identifier FRAME =
+            Identifier.fromNamespaceAndPath(Praxis.MOD_ID, "textures/gui/tier.frame.png");
     private static final int SIZE = 16;
 
     @SubscribeEvent

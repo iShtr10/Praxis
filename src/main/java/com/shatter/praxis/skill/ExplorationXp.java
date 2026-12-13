@@ -1,7 +1,7 @@
 package com.shatter.praxis.skill;
 
 import net.minecraft.core.Holder;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.stats.Stats;
 import net.minecraft.tags.BiomeTags;
@@ -23,7 +23,7 @@ public final class ExplorationXp {
 
     public static final long MAX_CM_PER_CHECK = 800;
 
-    private static final List<ResourceLocation> DISTANCE_STATS = List.of(
+    private static final List<Identifier> DISTANCE_STATS = List.of(
             Stats.WALK_ONE_CM,
             Stats.CROUCH_ONE_CM,
             Stats.SPRINT_ONE_CM,
@@ -44,7 +44,7 @@ public final class ExplorationXp {
 
     public static long totalDistanceCm(ServerPlayer player) {
         long total = 0L;
-        for (ResourceLocation stat : DISTANCE_STATS) {
+        for (Identifier stat : DISTANCE_STATS) {
             total += player.getStats().getValue(Stats.CUSTOM.get(stat));
         }
         return total;

@@ -7,7 +7,7 @@ import com.shatter.praxis.tier.Tier;
 import com.shatter.praxis.tier.TierBenefit;
 import com.shatter.praxis.tier.TierBenefits;
 import net.minecraft.core.Holder;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.ai.attributes.Attribute;
@@ -27,12 +27,12 @@ public class TierAttributeHandler {
 
     private static final double PLAYER_BASE_ATTACK_SPEED = 4.0;
 
-    private static final ResourceLocation DAMAGE_ID = id("tier_attack_damage");
-    private static final ResourceLocation ATTACK_SPEED_ID = id("tier_attack_speed");
-    private static final ResourceLocation REACH_ID = id("tier_reach");
+    private static final Identifier DAMAGE_ID = id("tier_attack_damage");
+    private static final Identifier ATTACK_SPEED_ID = id("tier_attack_speed");
+    private static final Identifier REACH_ID = id("tier_reach");
 
-    private static ResourceLocation id(String path) {
-        return ResourceLocation.fromNamespaceAndPath(Praxis.MOD_ID, path);
+    private static Identifier id(String path) {
+        return Identifier.fromNamespaceAndPath(Praxis.MOD_ID, path);
     }
 
     @SubscribeEvent

@@ -1,6 +1,6 @@
 package com.shatter.praxis.tier;
 
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.ArmorItem;
@@ -37,7 +37,7 @@ public enum ItemCategory {
     private static final TagKey<Item> SHIELDS = common("tools/shield");
 
     private static TagKey<Item> common(String path) {
-        return ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", path));
+        return ItemTags.create(Identifier.fromNamespaceAndPath("c", path));
     }
 
     @Nullable

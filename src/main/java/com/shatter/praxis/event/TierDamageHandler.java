@@ -3,7 +3,7 @@ package com.shatter.praxis.event;
 import com.shatter.praxis.Praxis;
 import com.shatter.praxis.tier.TierBenefit;
 import com.shatter.praxis.tier.TierBenefits;
-import net.minecraft.world.entity.projectile.ThrownTrident;
+import net.minecraft.world.entity.projectile.arrow.ThrownTrident;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;

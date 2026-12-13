@@ -2,7 +2,7 @@ package com.shatter.praxis.skill;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -21,28 +21,28 @@ public class KillCounters {
     }
 
     public static final Codec<KillCounters> CODEC =
-        Codec.unboundedMap(ResourceLocation.CODEC, Counter.CODEC)
+        Codec.unboundedMap(Identifier.CODEC, Counter.CODEC)
             .xmap(data -> new KillCounters(data), KillCounters::asMap);
 
-    private final Map<ResourceLocation, Counter> counters;
+    private final Map<Identifier, Counter> counters;
 
     public KillCounters() {
         this.counters = new HashMap<>();
     }
 
-    public KillCounters(Map<ResourceLocation, Counter> data) {
+    public KillCounters(Map<Identifier, Counter> data) {
         this.counters = new HashMap<>(data); // copia mutable
     }
 
-    public Map<ResourceLocation, Counter> asMap() {
+    public Map<Identifier, Counter> asMap() {
         return Map.copyOf(counters);
     }
 
-    public Counter get(ResourceLocation id) {
+    public Counter get(Identifier id) {
         return counters.getOrDefault(id, Counter.EMPTY);
     }
 
-    public void put(ResourceLocation id, Counter counter) {
+    public void put(Identifier id, Counter counter) {
         counters.put(id, counter);
     }
 }

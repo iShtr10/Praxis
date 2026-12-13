@@ -10,7 +10,7 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import com.mojang.blaze3d.systems.RenderSystem;
 import org.lwjgl.glfw.GLFW;
@@ -23,7 +23,7 @@ import net.neoforged.neoforge.network.PacketDistributor;
 import com.shatter.praxis.buff.BuffDefinition;
 import com.shatter.praxis.skill.SkillDefinition;
 import net.minecraft.ChatFormatting;
-import net.minecraft.Util;
+import net.minecraft.util.Util;
 import net.minecraft.network.chat.Style;
 import net.minecraft.client.resources.language.I18n;
 
@@ -34,24 +34,24 @@ import java.util.Map;
 
 public class SkillsScreen extends Screen {
 
-    private static final ResourceLocation WINDOW =
-            ResourceLocation.fromNamespaceAndPath(Praxis.MOD_ID, "textures/gui/window.png");
-    private static final ResourceLocation SPRUCE_PLANK =
-            ResourceLocation.fromNamespaceAndPath(Praxis.MOD_ID, "textures/gui/spruce_planks.png");
-    private static final ResourceLocation LOCKED_BANNER =
-            ResourceLocation.fromNamespaceAndPath(Praxis.MOD_ID, "textures/gui/banner/banner.locked_skill.png");
-    private static final ResourceLocation BANNER_CLOTH =
-            ResourceLocation.fromNamespaceAndPath(Praxis.MOD_ID, "textures/gui/banner/banner.fondo.png");
-    private static final ResourceLocation BANNER_WOOD =
-            ResourceLocation.fromNamespaceAndPath(Praxis.MOD_ID, "textures/gui/banner/banner.madera.png");
-    private static final ResourceLocation BANNER_TRIM =
-            ResourceLocation.fromNamespaceAndPath(Praxis.MOD_ID, "textures/gui/banner/banner.decoradores.png");
-    private static final ResourceLocation BUTTON_SPRITE = ResourceLocation.withDefaultNamespace("widget/button");
-    private static final ResourceLocation BUTTON_HIGHLIGHTED_SPRITE = ResourceLocation.withDefaultNamespace("widget/button_highlighted");
-    private static final ResourceLocation BUTTON_DISABLED_SPRITE = ResourceLocation.withDefaultNamespace("widget/button_disabled");
-    private static final ResourceLocation INFO_ICON =
-            ResourceLocation.fromNamespaceAndPath(Praxis.MOD_ID, "textures/gui/info.button.png");
-    private final Map<Skill, ResourceLocation> logoTextures = new HashMap<>();
+    private static final Identifier WINDOW =
+            Identifier.fromNamespaceAndPath(Praxis.MOD_ID, "textures/gui/window.png");
+    private static final Identifier SPRUCE_PLANK =
+            Identifier.fromNamespaceAndPath(Praxis.MOD_ID, "textures/gui/spruce_planks.png");
+    private static final Identifier LOCKED_BANNER =
+            Identifier.fromNamespaceAndPath(Praxis.MOD_ID, "textures/gui/banner/banner.locked_skill.png");
+    private static final Identifier BANNER_CLOTH =
+            Identifier.fromNamespaceAndPath(Praxis.MOD_ID, "textures/gui/banner/banner.fondo.png");
+    private static final Identifier BANNER_WOOD =
+            Identifier.fromNamespaceAndPath(Praxis.MOD_ID, "textures/gui/banner/banner.madera.png");
+    private static final Identifier BANNER_TRIM =
+            Identifier.fromNamespaceAndPath(Praxis.MOD_ID, "textures/gui/banner/banner.decoradores.png");
+    private static final Identifier BUTTON_SPRITE = Identifier.withDefaultNamespace("widget/button");
+    private static final Identifier BUTTON_HIGHLIGHTED_SPRITE = Identifier.withDefaultNamespace("widget/button_highlighted");
+    private static final Identifier BUTTON_DISABLED_SPRITE = Identifier.withDefaultNamespace("widget/button_disabled");
+    private static final Identifier INFO_ICON =
+            Identifier.fromNamespaceAndPath(Praxis.MOD_ID, "textures/gui/info.button.png");
+    private final Map<Skill, Identifier> logoTextures = new HashMap<>();
 
     // Marco de la ventana (el PNG es de 256x256, el marco ocupa 252x140 arriba a la izquierda)
     private static final int WINDOW_WIDTH = 252;
@@ -143,7 +143,7 @@ public class SkillsScreen extends Screen {
 
     private double scroll = 0.0;
     private boolean dragging = false;
-    private final Map<Skill, ResourceLocation> bannerTextures = new HashMap<>();
+    private final Map<Skill, Identifier> bannerTextures = new HashMap<>();
 
     public SkillsScreen() {
         super(Component.translatable("gui.praxis.skills.title"));
@@ -302,8 +302,8 @@ public class SkillsScreen extends Screen {
     }
 
     // textures/gui/logo/<id>.logo.png
-    private ResourceLocation logoTexture(Skill skill) {
-        return logoTextures.computeIfAbsent(skill, s -> ResourceLocation.fromNamespaceAndPath(
+    private Identifier logoTexture(Skill skill) {
+        return logoTextures.computeIfAbsent(skill, s -> Identifier.fromNamespaceAndPath(
                 Praxis.MOD_ID, LOGO_PATH + s.getId().getPath() + ".logo.png"));
     }
 
@@ -414,7 +414,7 @@ public class SkillsScreen extends Screen {
             boolean enabled = canTransfer(player, skill, amount);
             boolean hovered = enabled && isInsideInner(mouseX, mouseY) && isOverButton(mouseX, mouseY, x, y);
 
-            ResourceLocation sprite = !enabled ? BUTTON_DISABLED_SPRITE
+            Identifier sprite = !enabled ? BUTTON_DISABLED_SPRITE
                     : hovered ? BUTTON_HIGHLIGHTED_SPRITE : BUTTON_SPRITE;
             graphics.blitSprite(sprite, x, y, TRANSFER_BUTTON_WIDTH, TRANSFER_BUTTON_HEIGHT);
 
@@ -597,7 +597,7 @@ public class SkillsScreen extends Screen {
         RenderSystem.setShaderColor(1f, 1f, 1f, 1f);
     }
 
-    private void blitBannerLayer(GuiGraphics graphics, ResourceLocation texture, int bx, int by) {
+    private void blitBannerLayer(GuiGraphics graphics, Identifier texture, int bx, int by) {
         graphics.blit(texture, bx, by, 0, 0, BANNER_WIDTH, BANNER_HEIGHT, BANNER_WIDTH, BANNER_HEIGHT);
     }
 

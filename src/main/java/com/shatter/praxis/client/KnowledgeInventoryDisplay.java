@@ -8,7 +8,7 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.client.resources.language.I18n;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -18,8 +18,8 @@ public final class KnowledgeInventoryDisplay {
     private static final String LANG_KEY = "gui.praxis.knowledge";
     private static final String INFO_TITLE_KEY = "gui.praxis.knowledge.info_title";
     private static final String INFO_LINE_KEY = "gui.praxis.knowledge.info.";
-    private static final ResourceLocation BACKGROUND =
-            ResourceLocation.fromNamespaceAndPath(Praxis.MOD_ID, "textures/gui/knowledge.background.png");
+    private static final Identifier BACKGROUND =
+            Identifier.fromNamespaceAndPath(Praxis.MOD_ID, "textures/gui/knowledge.background.png");
 
     // Posicion de la extension respecto de la esquina inferior izquierda del panel del inventario.
     // X: positivo = a la derecha, negativo = a la izquierda.

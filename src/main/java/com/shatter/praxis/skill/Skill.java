@@ -1,9 +1,9 @@
 package com.shatter.praxis.skill;
 
-import net.minecraft.Util;
+import net.minecraft.util.Util;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.TextColor;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import com.shatter.praxis.registry.PraxisRegistries;
 
 public class Skill {
@@ -29,7 +29,7 @@ public class Skill {
     }
 
     // ID registrado de esta skill, por ejemplo praxis:mining
-    public ResourceLocation getId() {
+    public Identifier getId() {
         return PraxisRegistries.SKILL_REGISTRY.getKey(this);
     }
 
