@@ -8,12 +8,13 @@ import com.shatter.praxis.tier.TierBenefit;
 import com.shatter.praxis.tier.TierBenefits;
 import net.minecraft.core.Holder;
 import net.minecraft.resources.Identifier;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.world.item.equipment.Equippable;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -52,12 +53,15 @@ public class TierAttributeHandler {
     }
 
     private static void applyProtection(ItemAttributeModifierEvent event, ItemStack stack, ItemCategory category, Tier tier) {
-        if (category != ItemCategory.ARMOR || !(stack.getItem() instanceof ArmorItem armor)) return;
+        if (category != ItemCategory.ARMOR ) return;
+
+        Equippable equippable = stack.get(DataComponents.EQUIPPABLE);
+        if (equippable == null) return;
 
         double protection = TierBenefits.value(category, TierBenefit.PROTECTION, tier);
         if (protection <= 0.0) return;
 
-        EquipmentSlot slot = armor.getEquipmentSlot();
+        EquipmentSlot slot = equippable.slot();
         EquipmentSlotGroup group = EquipmentSlotGroup.bySlot(slot);
 
         if (mergeIntoBase(event, Attributes.ARMOR, group, amount -> amount + protection)) return;

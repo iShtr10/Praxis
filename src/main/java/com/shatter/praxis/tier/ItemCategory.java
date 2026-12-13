@@ -3,7 +3,11 @@ package com.shatter.praxis.tier;
 import net.minecraft.resources.Identifier;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
-import net.minecraft.world.item.ArmorItem;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.world.entity.ai.attributes.Attribute;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.item.component.ItemAttributeModifiers;
+import net.minecraft.world.item.equipment.Equippable;
 import net.minecraft.world.item.BowItem;
 import net.minecraft.world.item.CrossbowItem;
 import net.minecraft.world.item.FishingRodItem;
@@ -13,6 +17,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.ShieldItem;
 import net.neoforged.neoforge.common.ItemAbilities;
 import org.jetbrains.annotations.Nullable;
+import org.w3c.dom.Attr;
 
 public enum ItemCategory {
     PICKAXE,
@@ -51,7 +56,7 @@ public enum ItemCategory {
             El orden importa y pueden confundirse los beneficios si se modifica el orden
             actual de los condicionales.
         */
-        if (item instanceof ArmorItem || stack.is(Items.TURTLE_HELMET)) return ARMOR;
+        if (isArmor(stack) || stack.is(Items.TURTLE_HELMET)) return ARMOR;
         if (stack.is(Items.ELYTRA)) return ELYTRA;
         if (item instanceof ShieldItem || stack.is(SHIELDS)) return SHIELD;
         if (item instanceof BowItem || stack.is(BOWS)) return BOW;
@@ -65,5 +70,14 @@ public enum ItemCategory {
         if (stack.canPerformAction(ItemAbilities.SHOVEL_DIG)) return SHOVEL;
         if (stack.canPerformAction(ItemAbilities.HOE_DIG)) return HOE;
         return null;
+    }
+
+    private static boolean isArmor(ItemStack stack) {
+        Equippable equippable = stack.get(DataComponents.EQUIPPABLE);
+        if (equippable == null || !equippable.slot().isArmor()) return false;
+
+        return stack.getOrDefault(DataComponents.ATTRIBUTE_MODIFIERS, ItemAttributeModifiers.EMPTY)
+                .modifiers().stream()
+                .anyMatch(entry -> entry.attribute().value() == Attributes.ARMOR.value());
     }
 }
