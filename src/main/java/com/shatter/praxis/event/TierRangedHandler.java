@@ -52,7 +52,7 @@ public class TierRangedHandler {
         float rate = (float) (reduction / (1.0 - reduction));
 
         CompoundTag data = player.getPersistentData();
-        float carry = data.getFloat(USE_CARRY_TAG) + rate;
+        float carry = data.getFloatOr(USE_CARRY_TAG, 0.0F) + rate;
         int extra = (int) carry;
         data.putFloat(USE_CARRY_TAG, carry - extra);
 

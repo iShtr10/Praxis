@@ -3,6 +3,7 @@ package com.shatter.praxis.event;
 import com.shatter.praxis.Praxis;
 import com.shatter.praxis.skill.ProtectionXp;
 import com.shatter.praxis.tier.ItemKnowledge;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.monster.Enemy;
@@ -32,12 +33,12 @@ public class ShieldKnowledgeHandler {
 
     private static ItemStack findShield(ServerPlayer player) {
         ItemStack inUse = player.getItemInHand(player.getUsedItemHand());
-        if (inUse.canPerformAction(ItemAbilities.SHIELD_BLOCK)) {
+        if (inUse.has(DataComponents.BLOCKS_ATTACKS)) {
             return inUse;
         }
         for (InteractionHand hand : InteractionHand.values()) {
             ItemStack held = player.getItemInHand(hand);
-            if (held.canPerformAction(ItemAbilities.SHIELD_BLOCK)) {
+            if (held.has(DataComponents.BLOCKS_ATTACKS)) {
                 return held;
             }
         }
