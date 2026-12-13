@@ -58,3 +58,4 @@ gradle/
 .github/
 src/main/templates/
 .planning/
+docs/
