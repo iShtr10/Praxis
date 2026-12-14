@@ -1,41 +1,112 @@
 {
   "type": "neoforge:add_table",
-  "conditions": [
-    {
-      "condition": "minecraft:any_of",
-      "terms": [
-        { "condition": "neoforge:loot_table_id", "loot_table_id": "minecraft:chests/ancient_city_ice_box" },
-        { "condition": "neoforge:loot_table_id", "loot_table_id": "minecraft:chests/trial_chambers/reward_ominous_unique" },
-
-        { "condition": "neoforge:loot_table_id", "loot_table_id": "minecraft:chests/ancient_city" },
-        { "condition": "neoforge:loot_table_id", "loot_table_id": "minecraft:chests/trial_chambers/reward_ominous_rare" },
-
-        { "condition": "neoforge:loot_table_id", "loot_table_id": "minecraft:chests/end_city_treasure" },
-        { "condition": "neoforge:loot_table_id", "loot_table_id": "minecraft:chests/trial_chambers/reward_unique" },
-        { "condition": "neoforge:loot_table_id", "loot_table_id": "minecraft:chests/trial_chambers/reward_ominous" },
-
-        { "condition": "neoforge:loot_table_id", "loot_table_id": "minecraft:chests/woodland_mansion" },
-        { "condition": "neoforge:loot_table_id", "loot_table_id": "minecraft:chests/bastion_treasure" },
-        { "condition": "neoforge:loot_table_id", "loot_table_id": "minecraft:chests/trial_chambers/reward_rare" },
-
-        { "condition": "neoforge:loot_table_id", "loot_table_id": "minecraft:chests/stronghold_corridor" },
-        { "condition": "neoforge:loot_table_id", "loot_table_id": "minecraft:chests/stronghold_crossing" },
-        { "condition": "neoforge:loot_table_id", "loot_table_id": "minecraft:chests/stronghold_library" },
-        { "condition": "neoforge:loot_table_id", "loot_table_id": "minecraft:chests/nether_bridge" },
-        { "condition": "neoforge:loot_table_id", "loot_table_id": "minecraft:chests/bastion_other" },
-        { "condition": "neoforge:loot_table_id", "loot_table_id": "minecraft:chests/bastion_bridge" },
-        { "condition": "neoforge:loot_table_id", "loot_table_id": "minecraft:chests/bastion_hoglin_stable" },
-        { "condition": "neoforge:loot_table_id", "loot_table_id": "minecraft:chests/trial_chambers/reward" },
-        { "condition": "neoforge:loot_table_id", "loot_table_id": "minecraft:chests/trial_chambers/corridor" },
-        { "condition": "neoforge:loot_table_id", "loot_table_id": "minecraft:chests/trial_chambers/entrance" },
-        { "condition": "neoforge:loot_table_id", "loot_table_id": "minecraft:chests/trial_chambers/intersection" },
-        { "condition": "neoforge:loot_table_id", "loot_table_id": "minecraft:chests/trial_chambers/intersection_barrel" },
-        { "condition": "neoforge:loot_table_id", "loot_table_id": "minecraft:chests/trial_chambers/reward_common" },
-        { "condition": "neoforge:loot_table_id", "loot_table_id": "minecraft:chests/trial_chambers/reward_ominous_common" },
-        { "condition": "neoforge:loot_table_id", "loot_table_id": "minecraft:chests/trial_chambers/supply" },
-        { "condition":  "praxis:modded_chest" }
-      ]
-    }
-  ],
+  "condition": {
+    "type": "minecraft:any_of",
+    "terms": [
+      {
+        "type": "neoforge:loot_table_id",
+        "loot_table_id": "minecraft:chests/ancient_city_ice_box"
+      },
+      {
+        "type": "neoforge:loot_table_id",
+        "loot_table_id": "minecraft:chests/trial_chambers/reward_ominous_unique"
+      },
+      {
+        "type": "neoforge:loot_table_id",
+        "loot_table_id": "minecraft:chests/ancient_city"
+      },
+      {
+        "type": "neoforge:loot_table_id",
+        "loot_table_id": "minecraft:chests/trial_chambers/reward_ominous_rare"
+      },
+      {
+        "type": "neoforge:loot_table_id",
+        "loot_table_id": "minecraft:chests/end_city_treasure"
+      },
+      {
+        "type": "neoforge:loot_table_id",
+        "loot_table_id": "minecraft:chests/trial_chambers/reward_unique"
+      },
+      {
+        "type": "neoforge:loot_table_id",
+        "loot_table_id": "minecraft:chests/trial_chambers/reward_ominous"
+      },
+      {
+        "type": "neoforge:loot_table_id",
+        "loot_table_id": "minecraft:chests/woodland_mansion"
+      },
+      {
+        "type": "neoforge:loot_table_id",
+        "loot_table_id": "minecraft:chests/bastion_treasure"
+      },
+      {
+        "type": "neoforge:loot_table_id",
+        "loot_table_id": "minecraft:chests/trial_chambers/reward_rare"
+      },
+      {
+        "type": "neoforge:loot_table_id",
+        "loot_table_id": "minecraft:chests/stronghold_corridor"
+      },
+      {
+        "type": "neoforge:loot_table_id",
+        "loot_table_id": "minecraft:chests/stronghold_crossing"
+      },
+      {
+        "type": "neoforge:loot_table_id",
+        "loot_table_id": "minecraft:chests/stronghold_library"
+      },
+      {
+        "type": "neoforge:loot_table_id",
+        "loot_table_id": "minecraft:chests/nether_bridge"
+      },
+      {
+        "type": "neoforge:loot_table_id",
+        "loot_table_id": "minecraft:chests/bastion_other"
+      },
+      {
+        "type": "neoforge:loot_table_id",
+        "loot_table_id": "minecraft:chests/bastion_bridge"
+      },
+      {
+        "type": "neoforge:loot_table_id",
+        "loot_table_id": "minecraft:chests/bastion_hoglin_stable"
+      },
+      {
+        "type": "neoforge:loot_table_id",
+        "loot_table_id": "minecraft:chests/trial_chambers/reward"
+      },
+      {
+        "type": "neoforge:loot_table_id",
+        "loot_table_id": "minecraft:chests/trial_chambers/corridor"
+      },
+      {
+        "type": "neoforge:loot_table_id",
+        "loot_table_id": "minecraft:chests/trial_chambers/entrance"
+      },
+      {
+        "type": "neoforge:loot_table_id",
+        "loot_table_id": "minecraft:chests/trial_chambers/intersection"
+      },
+      {
+        "type": "neoforge:loot_table_id",
+        "loot_table_id": "minecraft:chests/trial_chambers/intersection_barrel"
+      },
+      {
+        "type": "neoforge:loot_table_id",
+        "loot_table_id": "minecraft:chests/trial_chambers/reward_common"
+      },
+      {
+        "type": "neoforge:loot_table_id",
+        "loot_table_id": "minecraft:chests/trial_chambers/reward_ominous_common"
+      },
+      {
+        "type": "neoforge:loot_table_id",
+        "loot_table_id": "minecraft:chests/trial_chambers/supply"
+      },
+      {
+        "type": "praxis:modded_chest"
+      }
+    ]
+  },
   "table": "praxis:gems/tier_3"
 }

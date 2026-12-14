@@ -1,12 +1,19 @@
 {
   "type": "minecraft:crafting_shaped",
   "category": "misc",
-  "pattern": ["CTC", "SXS", "CTC"],
+  "pattern": [
+    "CTC",
+    "SXS",
+    "CTC"
+  ],
   "key": {
-    "C": { "item": "minecraft:netherite_scrap" },
-    "T": { "item": "minecraft:breeze_rod" },
-    "S": { "item": "minecraft:shulker_shell" },
-    "X": { "item": "praxis:tier_gem_6" }
+    "C": "minecraft:netherite_scrap",
+    "T": "minecraft:breeze_rod",
+    "S": "minecraft:shulker_shell",
+    "X": "praxis:tier_gem_6"
   },
-  "result": { "id": "praxis:tier_gem_7", "count": 1 }
+  "result": {
+    "id": "praxis:tier_gem_7",
+    "count": 1
+  }
 }
