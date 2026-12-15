@@ -1,5 +1,6 @@
 package com.shatter.praxis.skill;
 
+import com.shatter.praxis.network.PlayerSounds;
 import com.shatter.praxis.registry.PraxisAttachments;
 import com.shatter.praxis.tier.ItemKnowledge;
 import net.minecraft.core.RegistryAccess;
@@ -69,8 +70,14 @@ public final class KnowledgeManager {
         if (getMilli(player) < cost) return;
 
         long applied = Math.min(amount, room);
+        int levelBefore = SkillManager.getLevel(player, skill);
+
         addMilli(player, -applied * PlayerKnowledge.UNITS_PER_KNOWLEDGE);
         SkillManager.addXp(player, skill, applied);
+
+        if (SkillManager.getLevel(player, skill) == levelBefore) {
+            PlayerSounds.knowledgeTransferred(player);
+        }
     }
 
 
