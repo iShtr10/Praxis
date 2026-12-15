@@ -6,16 +6,31 @@ You get better by doing: the player levels up skills through play, and each skil
 
 ## Target version
 
-- Minecraft 1.21.1
-- NeoForge 21.1.264 or newer
-- Java 21
+- Minecraft 26.3
+- NeoForge 26.3.0.119 or newer
+- Java 25
 
-## Installation
+## Versions
 
-[![CurseForge](https://img.shields.io/badge/CurseForge-Download-F16436?logo=curseforge&logoColor=white&style=for-the-badge)](https://www.curseforge.com/minecraft/mc-mods/TU-SLUG)
-[![Modrinth](https://img.shields.io/badge/Modrinth-Download-1BD96A?logo=modrinth&logoColor=white&style=for-the-badge)](https://modrinth.com/mod/TU-SLUG)
+Praxis has one branch per Minecraft version. Install the `.jar` from your favourite site or the releases page in GitHub. Put it in the `mods` folder. Praxis must be installed on both the client and the server, and it has no dependencies besides NeoForge.
 
-Install the `.jar` from your favourite site or the realeses page in GitHub. Put it in the `mods` folder. Praxis must be installed on both the client and the server, and it has no dependencies besides NeoForge.
+Progress is kept between Praxis updates for the same Minecraft version and between 26.x versions. Worlds from Minecraft 1.21.1 cannot be carried over to 26.x with their Praxis progress.
+
+### 26.4
+
+Coming soon.
+
+### 26.3
+
+[![CurseForge](https://img.shields.io/badge/CurseForge-Download-F16436?logo=curseforge&logoColor=white&style=for-the-badge)](https://www.curseforge.com/minecraft/mc-mods/praxis-skills-gear/files/all?page=1&pageSize=20&showAlphaFiles=hide&version=26.3)
+[![Modrinth](https://img.shields.io/badge/Modrinth-Download-1BD96A?logo=modrinth&logoColor=white&style=for-the-badge)](https://modrinth.com/mod/praxis-skills-gear/versions?g=26.3)
+[![GitHub](https://img.shields.io/badge/GitHub-26.3%2Fmain-181717?logo=github&logoColor=white&style=for-the-badge)](https://github.com/iShtr10/Praxis/tree/26.3/main)
+
+### 1.21.1
+
+[![CurseForge](https://img.shields.io/badge/CurseForge-Download-F16436?logo=curseforge&logoColor=white&style=for-the-badge)](https://www.curseforge.com/minecraft/mc-mods/praxis-skills-gear/files/all?page=1&pageSize=20&showAlphaFiles=hide&version=1.21.1)
+[![Modrinth](https://img.shields.io/badge/Modrinth-Download-1BD96A?logo=modrinth&logoColor=white&style=for-the-badge)](https://modrinth.com/mod/praxis-skills-gear/versions?g=1.21.1)
+[![GitHub](https://img.shields.io/badge/GitHub-1.21.1%2Fmain-181717?logo=github&logoColor=white&style=for-the-badge)](https://github.com/iShtr10/Praxis/tree/1.21.1/main)
 
 ## Features
 
@@ -177,7 +192,7 @@ Weapons from other mods that use the vanilla or common tags are picked up automa
   "values": [ "yourmod:your_sword" ]
 }
 ```
- 
+
 ---
 
 ### Tiers
@@ -288,7 +303,7 @@ How each benefit works:
 
 The vanilla attribute lines of the tooltip show the combined value (for example `+9.5 Armor` on a Tier VII netherite chestplate, or `11 Attack Damage` on a Tier VII netherite sword), and the benefit lines show only what the Tier adds (`+1.5 Armor`, `+3 Damage`). The reach line of vanilla is hidden, because the benefit line already shows it.
 
-Pieces are matched to a category by their tool abilities and by the common tags `c:tools/mace`, `c:tools/trident`, `c:tools/bow`, `c:tools/crossbow`, `c:tools/fishing_rod` and `c:tools/shield`, so items from other mods that use them are picked up automatically. Armor from other mods is recognized when it is a regular armor item.
+Pieces are matched to a category by their tool abilities and by the common tags `c:tools/mace`, `c:tools/trident`, `c:tools/bow`, `c:tools/crossbow`, `c:tools/fishing_rod` and `c:tools/shield`, so items from other mods that use them are picked up automatically. Armor from other mods is recognized when it can be worn in an armor slot and gives armor points.
 
 ### Upgrading a Tier
 
@@ -369,7 +384,7 @@ About 13 of every 100 pieces get a Tier. It applies to:
 - Pieces caught by fishing.
 - Pieces dropped by mobs, including the equipment they were wearing when they died. The drops of players are never rolled.
 - Pieces that piglins give in bartering.
-- Pieces sold by villagers. The Tier is rolled when the trade is created and stays with it. The wandering trader is not affected.
+- Pieces sold by villagers and by the wandering trader. The Tier is rolled when the trade is created and stays with it.
 
 Pieces that already have a Tier are never rolled again, and upgrading in the smithing table keeps the Tier.
 
@@ -484,25 +499,24 @@ data/praxis/loot_modifiers/tier_scroll_<1-7>.json            chests that give ea
 data/praxis/loot_modifiers/roll_item_tiers.json              initial Tier of pieces in chests
 data/praxis/loot_modifiers/roll_item_tiers_fishing.json      initial Tier of pieces caught by fishing
 data/praxis/loot_modifiers/roll_item_tiers_bartering.json    initial Tier of pieces from piglin bartering
-data/neoforge/loot_modifiers/global_loot_modifiers.json      list that activates them
 ```
 
-Mob drops and villager trades are not loot tables, so their initial Tier is set in code (`MobDropTierHandler` and `VillagerTradeTierHandler`) and uses the same chances as the rest.
+Every file in a `loot_modifiers` folder is loaded automatically: there is no list to edit, so a modifier cannot be turned off by leaving it out of a list.
 
-To make a chest of another mod give higher Tiers, add a file like this to your datapack and list it in your own `global_loot_modifiers.json` (with `"replace": false`):
+Mob drops and villager trades are not loot tables, so their initial Tier is set in code (`MobDropTierHandler` and `VillagerTradeMixin`) and uses the same chances as the rest.
+
+To make a chest of another mod give higher Tiers, add a file like this to your datapack. It is loaded automatically:
 
 ```json
 // data/yourpack/loot_modifiers/praxis_tier_2_extra.json
 {
   "type": "neoforge:add_table",
-  "conditions": [
-    {
-      "condition": "minecraft:any_of",
-      "terms": [
-        { "condition": "neoforge:loot_table_id", "loot_table_id": "yourmod:chests/your_chest" }
-      ]
-    }
-  ],
+  "condition": {
+    "type": "minecraft:any_of",
+    "terms": [
+      { "type": "neoforge:loot_table_id", "loot_table_id": "yourmod:chests/your_chest" }
+    ]
+  },
   "table": "praxis:gems/tier_2"
 }
 ```
@@ -529,13 +543,15 @@ A key missing from a translation is shown in English. The `%1$s` style placehold
 
 ## Building
 
+Building needs Java 25.
+
 ```
 ./gradlew build       # compile and package
 ./gradlew runClient   # launch a development client
 ./gradlew runServer   # launch a development server
 ```
 
-The jar is written to `build/libs` as `praxis-neoforge-1.21.1-<version>.jar` and includes the `LICENSE` file. The build fails if `LICENSE` or one of the language sources in `src/lang/` is missing.
+The jar is written to `build/libs` as `praxis-neoforge-26.3-<version>.jar` and includes the `LICENSE` file. The build fails if `LICENSE` or one of the language sources in `src/lang/` is missing.
 
 The language files of the regional variants are generated by `processResources`, so build and run through Gradle.
 
