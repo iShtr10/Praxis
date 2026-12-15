@@ -1,5 +1,6 @@
 package com.shatter.praxis.skill;
 
+import com.shatter.praxis.network.PlayerSounds;
 import com.shatter.praxis.network.ServerPayloadHandler;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
@@ -24,5 +25,6 @@ public final class XpNotifier {
         }
 
         player.displayClientMessage(message, true);
+        PlayerSounds.levelUp(player);
     }
 }
