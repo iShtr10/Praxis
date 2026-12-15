@@ -10,12 +10,27 @@ You get better by doing: the player levels up skills through play, and each skil
 - NeoForge 21.1.264 or newer
 - Java 21
 
-## Installation
+## Versions
 
-[![CurseForge](https://img.shields.io/badge/CurseForge-Download-F16436?logo=curseforge&logoColor=white&style=for-the-badge)](https://www.curseforge.com/minecraft/mc-mods/TU-SLUG)
-[![Modrinth](https://img.shields.io/badge/Modrinth-Download-1BD96A?logo=modrinth&logoColor=white&style=for-the-badge)](https://modrinth.com/mod/TU-SLUG)
+Praxis has one branch per Minecraft version. Install the `.jar` from your favourite site or the releases page in GitHub. Put it in the `mods` folder. Praxis must be installed on both the client and the server, and it has no dependencies besides NeoForge.
 
-Install the `.jar` from your favourite site or the realeses page in GitHub. Put it in the `mods` folder. Praxis must be installed on both the client and the server, and it has no dependencies besides NeoForge.
+Progress is kept between Praxis updates for the same Minecraft version and between 26.x versions. Worlds from Minecraft 1.21.1 cannot be carried over to 26.x with their Praxis progress.
+
+### 26.4
+
+Coming soon.
+
+### 26.3
+
+[![CurseForge](https://img.shields.io/badge/CurseForge-Download-F16436?logo=curseforge&logoColor=white&style=for-the-badge)](https://www.curseforge.com/minecraft/mc-mods/praxis-skills-gear/files/all?page=1&pageSize=20&showAlphaFiles=hide&version=26.3)
+[![Modrinth](https://img.shields.io/badge/Modrinth-Download-1BD96A?logo=modrinth&logoColor=white&style=for-the-badge)](https://modrinth.com/mod/praxis-skills-gear/versions?g=26.3)
+[![GitHub](https://img.shields.io/badge/GitHub-26.3%2Fmain-181717?logo=github&logoColor=white&style=for-the-badge)](https://github.com/iShtr10/Praxis/tree/26.3/main)
+
+### 1.21.1
+
+[![CurseForge](https://img.shields.io/badge/CurseForge-Download-F16436?logo=curseforge&logoColor=white&style=for-the-badge)](https://www.curseforge.com/minecraft/mc-mods/praxis-skills-gear/files/all?page=1&pageSize=20&showAlphaFiles=hide&version=1.21.1)
+[![Modrinth](https://img.shields.io/badge/Modrinth-Download-1BD96A?logo=modrinth&logoColor=white&style=for-the-badge)](https://modrinth.com/mod/praxis-skills-gear/versions?g=1.21.1)
+[![GitHub](https://img.shields.io/badge/GitHub-1.21.1%2Fmain-181717?logo=github&logoColor=white&style=for-the-badge)](https://github.com/iShtr10/Praxis/tree/1.21.1/main)
 
 ## Features
 
