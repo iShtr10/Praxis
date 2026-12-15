@@ -4,9 +4,10 @@ import com.shatter.praxis.Praxis;
 import com.shatter.praxis.skill.KnowledgeManager;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
-import net.minecraft.client.resources.language.I18n;
+import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.locale.Language;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 
@@ -21,19 +22,13 @@ public final class KnowledgeInventoryDisplay {
     private static final Identifier BACKGROUND =
             Identifier.fromNamespaceAndPath(Praxis.MOD_ID, "textures/gui/knowledge.background.png");
 
-    // Posicion de la extension respecto de la esquina inferior izquierda del panel del inventario.
-    // X: positivo = a la derecha, negativo = a la izquierda.
-    // Y: positivo = hacia abajo, negativo = hacia arriba (por ejemplo -3 para solapar el borde).
     private static final int BOX_OFFSET_X = 0;
     private static final int BOX_OFFSET_Y = -2;
-
     private static final int TEXT_OFFSET_X = 4;
     private static final int TEXT_OFFSET_Y = 3;
-
     private static final int BOX_WIDTH = 106;
     private static final int BOX_HEIGHT = 15;
 
-    // Colores
     private static final int LABEL_COLOR = 0xFFAA00;
     private static final int NUMBER_COLOR = 0xFFFFFF;
     private static final boolean TEXT_SHADOW = true;
@@ -41,51 +36,58 @@ public final class KnowledgeInventoryDisplay {
     private KnowledgeInventoryDisplay() {}
 
     private static int boxX(InventoryScreen screen) {
-        return screen.getGuiLeft() + BOX_OFFSET_X;
+        return screen.leftPos + BOX_OFFSET_X;
     }
 
     private static int boxY(InventoryScreen screen) {
-        return screen.getGuiTop() + screen.getYSize() + BOX_OFFSET_Y;
+        return screen.topPos + screen.imageHeight + BOX_OFFSET_Y;
     }
 
-    public static void render(InventoryScreen screen, GuiGraphics graphics) {
-        renderBox(graphics, boxX(screen), boxY(screen));
+    public static void render(InventoryScreen screen, GuiGraphicsExtractor graphics) {
+        int x = boxX(screen);
+        int panelBottom = screen.topPos + screen.imageHeight;
+
+        graphics.enableScissor(x, panelBottom, x + BOX_WIDTH, boxY(screen) + BOX_HEIGHT);
+        renderBox(graphics, x, boxY(screen));
+        graphics.disableScissor();
     }
 
-    public static void renderTooltip(InventoryScreen screen, GuiGraphics graphics, int mouseX, int mouseY) {
+    public static void renderTooltip(InventoryScreen screen, GuiGraphicsExtractor graphics,
+                                     int mouseX, int mouseY) {
         if (isOverBox(boxX(screen), boxY(screen), mouseX, mouseY)) {
             renderTooltip(graphics, mouseX, mouseY);
         }
     }
 
     public static boolean isOverBox(int x, int y, double mouseX, double mouseY) {
-        return mouseX >= x && mouseX < x + BOX_WIDTH && mouseY >= y &&  mouseY < y + BOX_HEIGHT;
+        return mouseX >= x && mouseX < x + BOX_WIDTH && mouseY >= y && mouseY < y + BOX_HEIGHT;
     }
 
-    public static void renderBox(GuiGraphics graphics, int x, int y) {
+    public static void renderBox(GuiGraphicsExtractor graphics, int x, int y) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null) return;
 
-        graphics.blit(BACKGROUND, x, y, 0, 0, BOX_WIDTH, BOX_HEIGHT, BOX_WIDTH, BOX_HEIGHT);
+        graphics.blit(RenderPipelines.GUI_TEXTURED, BACKGROUND, x, y, 0, 0,
+                BOX_WIDTH, BOX_HEIGHT, BOX_WIDTH, BOX_HEIGHT);
 
         Component number = Component.literal(String.valueOf(KnowledgeManager.get(mc.player)))
                 .withColor(NUMBER_COLOR);
         Component text = Component.translatable(LANG_KEY, number).withColor(LABEL_COLOR);
 
-        graphics.drawString(mc.font, text, x + TEXT_OFFSET_X, y + TEXT_OFFSET_Y, 0xFFFFFFFF, TEXT_SHADOW);
+        graphics.text(mc.font, text, x + TEXT_OFFSET_X, y + TEXT_OFFSET_Y, -1, TEXT_SHADOW);
     }
 
-    public static void renderTooltip(GuiGraphics graphics, int mouseX, int mouseY) {
+    public static void renderTooltip(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
         Minecraft mc = Minecraft.getInstance();
         Component key = PraxisKeys.TRANSFER_KNOWLEDGE.getTranslatedKeyMessage();
 
         List<Component> lines = new ArrayList<>();
         lines.add(Component.translatable(INFO_TITLE_KEY).withStyle(ChatFormatting.GOLD));
 
-        for (int i = 1; I18n.exists(INFO_LINE_KEY + i); i++) {
+        for (int i = 1; Language.getInstance().has(INFO_LINE_KEY + i); i++) {
             lines.add(Component.translatable(INFO_LINE_KEY + i, key).withStyle(ChatFormatting.GRAY));
         }
 
-        graphics.renderComponentTooltip(mc.font, lines, mouseX, mouseY);
+        graphics.setComponentTooltipForNextFrame(mc.font, lines, mouseX, mouseY);
     }
 }

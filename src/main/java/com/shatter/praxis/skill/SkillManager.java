@@ -13,8 +13,8 @@ public class SkillManager {
     @Nullable
     public static SkillDefinition getDefinition(Player player, Skill skill) {
         return player.level().registryAccess()
-                .registryOrThrow(PraxisRegistries.SKILL_DEFINITION_KEY)
-                .get(skill.getId());
+                .lookupOrThrow(PraxisRegistries.SKILL_DEFINITION_KEY)
+                .getValue(skill.getId());
     }
 
     public static long getXp(Player player, Skill skill) {
