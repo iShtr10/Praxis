@@ -18,12 +18,10 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.renderer.RenderPipelines;
-import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.locale.Language;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.Style;
 import net.minecraft.resources.Identifier;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Mth;
 import net.minecraft.util.Util;
 import net.minecraft.world.entity.player.Player;
@@ -424,7 +422,6 @@ public class SkillsScreen extends Screen {
                 if (!isOverButton(mouseX, mouseY, transferButtonX(bx, k), y)) continue;
                 if (!canTransfer(player, skill, amount)) return false;
 
-                minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
                 ClientPacketDistributor.sendToServer(new TransferKnowledgePayload(skill.getId(), amount));
                 return true;
             }
