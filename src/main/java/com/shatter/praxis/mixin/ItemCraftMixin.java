@@ -14,8 +14,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public class ItemCraftMixin {
 
     @Inject(method = "onCraftedBy", at = @At("HEAD"))
-    private void praxis$rollOnPlayerCraft(ItemStack stack, Level level, Player player, CallbackInfo ci) {
-        praxis$roll(stack, level);
+    private void praxis$rollOnPlayerCraft(ItemStack stack, Player player, CallbackInfo ci) {
+        praxis$roll(stack, player.level());
     }
 
     @Inject(method = "onCraftedPostProcess", at = @At("HEAD"))

@@ -44,7 +44,7 @@ public final class AnvilUpgradeSupport {
 
     public static void finish(AnvilUpdateEvent event, ItemStack output,  int cost) {
         event.setOutput(output);
-        event.setCost(Math.min(cost, MAX_ANVIL_COST));
+        event.setXpCost(Math.min(cost, MAX_ANVIL_COST));
         event.setMaterialCost(1);
     }
 }

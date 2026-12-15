@@ -2,7 +2,7 @@ package com.shatter.praxis.buff;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 import java.util.List;
 import java.util.Optional;
@@ -16,11 +16,11 @@ import java.util.Optional;
 *       Sin extra_per_level, se queda en el ultimo.
 *   3. Si hay cap, el valor nunca lo supera
 */
-public record BuffDefinition(ResourceLocation buff, List<Double> values, Optional<Double> extraPerLevel, Optional<Double> cap) {
+public record BuffDefinition(Identifier buff, List<Double> values, Optional<Double> extraPerLevel, Optional<Double> cap) {
 
     public static final Codec<BuffDefinition> CODEC = RecordCodecBuilder.create( instance ->
             instance.group(
-                    ResourceLocation.CODEC.fieldOf("buff").forGetter(BuffDefinition::buff),
+                    Identifier.CODEC.fieldOf("buff").forGetter(BuffDefinition::buff),
                     Codec.DOUBLE.listOf().fieldOf("values").forGetter(BuffDefinition::values),
                     Codec.DOUBLE.optionalFieldOf("extra_per_level").forGetter(BuffDefinition::extraPerLevel),
                     Codec.DOUBLE.optionalFieldOf("cap").forGetter(BuffDefinition::cap)

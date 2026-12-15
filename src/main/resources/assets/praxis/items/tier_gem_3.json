@@ -1,0 +1,12 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "praxis:item/tier_gem_3",
+    "tints": [
+      {
+        "type": "minecraft:constant",
+        "value": 5592575
+      }
+    ]
+  }
+}

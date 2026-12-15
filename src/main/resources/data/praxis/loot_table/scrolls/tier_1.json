@@ -6,7 +6,10 @@
         {
           "type": "minecraft:item",
           "name": "praxis:tier_scroll_1",
-          "conditions": [ { "condition": "minecraft:random_chance", "chance": 0.05 } ]
+          "condition": {
+            "type": "minecraft:random_chance",
+            "chance": 0.05
+          }
         }
       ]
     }

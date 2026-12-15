@@ -1,7 +1,7 @@
 package com.shatter.praxis.buff;
 
 import net.minecraft.core.Holder;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.ai.attributes.Attribute;
@@ -31,7 +31,7 @@ public class HeldItemAttributeBuff extends Buff {
     public void apply(ServerPlayer player, double value) {
 
         AttributeInstance instance = player.getAttribute(attribute);
-        ResourceLocation id = getId();
+        Identifier id = getId();
         if (instance == null || id == null) return;
 
         if (value <= 0.0 || !player.getMainHandItem().is(heldItems)) {

@@ -5,16 +5,16 @@ import io.netty.buffer.ByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
-public record KillLimitPayload(ResourceLocation entityType, int remainingTicks)
+public record KillLimitPayload(Identifier entityType, int remainingTicks)
     implements CustomPacketPayload {
 
     public static final Type<KillLimitPayload> TYPE = new Type<>(
-            ResourceLocation.fromNamespaceAndPath(Praxis.MOD_ID, "kill_limit"));
+            Identifier.fromNamespaceAndPath(Praxis.MOD_ID, "kill_limit"));
 
     public static final StreamCodec<ByteBuf, KillLimitPayload> STREAM_CODEC = StreamCodec.composite(
-            ResourceLocation.STREAM_CODEC, KillLimitPayload::entityType,
+            Identifier.STREAM_CODEC, KillLimitPayload::entityType,
             ByteBufCodecs.VAR_INT, KillLimitPayload::remainingTicks,
             KillLimitPayload::new);
 

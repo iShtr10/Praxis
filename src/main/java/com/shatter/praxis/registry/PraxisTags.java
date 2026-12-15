@@ -2,7 +2,7 @@ package com.shatter.praxis.registry;
 
 import com.shatter.praxis.Praxis;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 
@@ -12,6 +12,6 @@ public class PraxisTags {
 
     private static TagKey<Item> item(String name) {
         return TagKey.create(Registries.ITEM,
-                ResourceLocation.fromNamespaceAndPath(Praxis.MOD_ID, name));
+                Identifier.fromNamespaceAndPath(Praxis.MOD_ID, name));
     }
 }

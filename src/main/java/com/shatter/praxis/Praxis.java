@@ -7,7 +7,7 @@ import com.shatter.praxis.tier.TierDefinition;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.registries.NewRegistryEvent;
-import net.neoforged.neoforge.registries.DataPackRegistryEvent;
+import net.neoforged.neoforge.registries.NewDatapackRegistryEvent;
 
 @Mod(Praxis.MOD_ID)
 public class Praxis {
@@ -33,13 +33,13 @@ public class Praxis {
         event.register(PraxisRegistries.BUFF_REGISTRY);
     }
 
-    private void onNewDatapackRegistry(DataPackRegistryEvent.NewRegistry event) {
-        event.dataPackRegistry(
+    private void onNewDatapackRegistry(NewDatapackRegistryEvent event) {
+        event.worldRegistry(
                 PraxisRegistries.SKILL_DEFINITION_KEY,
                 SkillDefinition.CODEC,
                 SkillDefinition.CODEC);
 
-        event.dataPackRegistry(
+        event.worldRegistry(
                 PraxisRegistries.TIER_DEFINITION_KEY,
                 TierDefinition.CODEC,
                 TierDefinition.CODEC);

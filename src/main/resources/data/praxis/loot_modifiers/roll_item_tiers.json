@@ -1,16 +1,27 @@
 {
   "type": "praxis:roll_item_tiers",
-  "conditions": [
-    { "condition": "praxis:chest_table" },
-    {
-      "condition": "minecraft:inverted",
-      "term": {
-        "condition": "minecraft:any_of",
-        "terms": [
-          { "condition": "neoforge:loot_table_id", "loot_table_id": "minecraft:chests/spawn_bonus_chest" },
-          { "condition": "neoforge:loot_table_id", "loot_table_id": "minecraft:chests/jungle_temple_dispenser" }
-        ]
+  "condition": {
+    "type": "minecraft:all_of",
+    "terms": [
+      {
+        "type": "praxis:chest_table"
+      },
+      {
+        "type": "minecraft:inverted",
+        "term": {
+          "type": "minecraft:any_of",
+          "terms": [
+            {
+              "type": "neoforge:loot_table_id",
+              "loot_table_id": "minecraft:chests/spawn_bonus_chest"
+            },
+            {
+              "type": "neoforge:loot_table_id",
+              "loot_table_id": "minecraft:chests/jungle_temple_dispenser"
+            }
+          ]
+        }
       }
-    }
-  ]
+    ]
+  }
 }

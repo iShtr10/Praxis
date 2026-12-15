@@ -11,7 +11,7 @@ public final class TierCommand {
 
     public static ArgumentBuilder<CommandSourceStack, ?> build() {
         return Commands.literal("tier")
-                .requires(source -> source.hasPermission(SkillCommandSupport.PERMISSION_LEVEL))
+                .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
                 .then(SetTierCommand.build())
                 .then(TierKnowledgeCommand.build());
     }

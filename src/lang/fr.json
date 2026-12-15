@@ -30,7 +30,7 @@
   "gui.praxis.knowledge.info.3": "ou dans une pièce avec Tier en appuyant sur %s",
   "gui.praxis.knowledge.info.4": "dessus dans ton inventaire.",
 
-  "key.categories.praxis": "Praxis",
+  "key.categories.praxis.main": "Praxis",
   "key.praxis.open_skills": "Ouvrir les compétences",
   "key.praxis.transfer_knowledge": "Transférer des connaissances à la pièce",
 

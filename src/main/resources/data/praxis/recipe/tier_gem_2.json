@@ -1,12 +1,19 @@
 {
   "type": "minecraft:crafting_shaped",
   "category": "misc",
-  "pattern": ["CTC", "SXS", "CTC"],
+  "pattern": [
+    "CTC",
+    "SXS",
+    "CTC"
+  ],
   "key": {
-    "C": { "item": "minecraft:emerald" },
-    "T": { "item": "minecraft:amethyst_shard" },
-    "S": { "item": "minecraft:amethyst_shard" },
-    "X": { "item": "praxis:tier_gem_1" }
+    "C": "minecraft:emerald",
+    "T": "minecraft:amethyst_shard",
+    "S": "minecraft:amethyst_shard",
+    "X": "praxis:tier_gem_1"
   },
-  "result": { "id": "praxis:tier_gem_2", "count": 1 }
+  "result": {
+    "id": "praxis:tier_gem_2",
+    "count": 1
+  }
 }

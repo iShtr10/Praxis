@@ -1,14 +1,13 @@
 package com.shatter.praxis.client;
 
-import com.mojang.blaze3d.systems.RenderSystem;
-import com.mojang.blaze3d.vertex.PoseStack;
 import com.shatter.praxis.Praxis;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.ResourceManagerReloadListener;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -17,15 +16,10 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
-import net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent;
+import net.neoforged.neoforge.client.event.AddClientReloadListenersEvent;
 import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 public final class KillLimitHud {
 
@@ -41,30 +35,29 @@ public final class KillLimitHud {
     private static final int BOTTOM_STRIP = 40;
     private static final int COLOR = 0xFF5555;
 
-    private static final Map<ResourceLocation, Long> ENDS = new LinkedHashMap<>();
+    private static final Map<Identifier, Long> ENDS = new LinkedHashMap<>();
 
-    private static final Map<ResourceLocation, ItemStack> ICONS = new HashMap<>();
+    private static final Map<Identifier, ItemStack> ICONS = new HashMap<>();
 
-    private record Entry(ResourceLocation type, long seconds) {}
+    private record Entry(Identifier type, long seconds) {}
 
 
     private KillLimitHud() {}
 
-    public static void start(ResourceLocation entityType, int remainingTicks) {
+    public static void start(Identifier entityType, int remainingTicks) {
         ENDS.put(entityType, System.currentTimeMillis() + remainingTicks * 50L);
     }
 
-    public static void render(GuiGraphics graphics, DeltaTracker deltaTracker) {
+    public static void render(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker) {
         if (ENDS.isEmpty()) return;
 
         Minecraft mc = Minecraft.getInstance();
-        if (mc.options.hideGui) return;
 
         long now = System.currentTimeMillis();
         List<Entry> entries = new ArrayList<>();
-        Iterator<Map.Entry<ResourceLocation, Long>> it = ENDS.entrySet().iterator();
+        Iterator<Map.Entry<Identifier, Long>> it = ENDS.entrySet().iterator();
         while (it.hasNext()) {
-            Map.Entry<ResourceLocation, Long> e = it.next();
+            Map.Entry<Identifier, Long> e = it.next();
             long remaining = e.getValue() - now;
             if (remaining <= 0) {
                 it.remove();
@@ -104,10 +97,10 @@ public final class KillLimitHud {
         int rows = Math.max(1, availH / cellH);
         int visible = Math.min(entries.size(), cols * rows);
 
-        PoseStack pose = graphics.pose();
-        pose.pushPose();
-        pose.translate(MARGIN, top ? MARGIN : screenH - MARGIN - ICON_SIZE * scale, 0);
-        pose.scale(scale, scale, 1f);
+        var pose = graphics.pose();
+        pose.pushMatrix();
+        pose.translate(MARGIN, top ? MARGIN : screenH - MARGIN - ICON_SIZE * scale);
+        pose.scale(scale, scale);
 
         for (int i = 0; i < visible; i++) {
             int col = i / rows;
@@ -117,27 +110,29 @@ public final class KillLimitHud {
             drawEntry(graphics, font, entries.get(i), x, y, showTime);
         }
 
-        pose.popPose();
+        pose.popMatrix();
     }
 
     private static float snap(float scale, double guiScale) {
         return (float) (Math.max(1.0, Math.floor(scale * guiScale)) / guiScale);
     }
 
-    private static void drawEntry(GuiGraphics graphics, Font font, Entry entry, int x, int y, boolean showTime) {
+    private static void drawEntry(GuiGraphicsExtractor graphics, Font font, Entry entry, int x, int y, boolean showTime) {
 
         ItemStack icon = ICONS.computeIfAbsent(entry.type(), KillLimitHud::resolveIcon);
-        graphics.renderItem(icon, x, y);
+        graphics.item(icon, x, y);
 
         if (showTime) {
             String time = String.format("%d:%02d", entry.seconds() / 60, entry.seconds() % 60);
-            graphics.drawString(font, time, x + ICON_SIZE + GAP, y + (ICON_SIZE - font.lineHeight) / 2, COLOR, true);
+            graphics.text(font, time, x + ICON_SIZE + GAP, y + (ICON_SIZE - font.lineHeight) / 2, COLOR, true);
         }
     }
 
-    private static ItemStack resolveIcon(ResourceLocation type) {
-        SpawnEggItem egg = SpawnEggItem.byId(BuiltInRegistries.ENTITY_TYPE.get(type));
-        return new ItemStack((egg != null ? egg : Items.BARRIER));
+    private static ItemStack resolveIcon(Identifier type) {
+        EntityType<?> entityType = BuiltInRegistries.ENTITY_TYPE.getValue(type);
+        return SpawnEggItem.byId(entityType)
+                .map(ItemStack::new)
+                .orElseGet(() -> new ItemStack(Items.BARRIER));
     }
 
     @EventBusSubscriber(modid = Praxis.MOD_ID, value = Dist.CLIENT)
@@ -146,13 +141,14 @@ public final class KillLimitHud {
         @SubscribeEvent
         public static void onRegisterLayers(RegisterGuiLayersEvent event) {
             event.registerAboveAll(
-                    ResourceLocation.fromNamespaceAndPath(Praxis.MOD_ID, "kill_limit"),
+                    Identifier.fromNamespaceAndPath(Praxis.MOD_ID, "kill_limit"),
                     KillLimitHud::render);
         }
 
         @SubscribeEvent
-        public static void onRegisterReloadListeners(RegisterClientReloadListenersEvent event) {
-            event.registerReloadListener((ResourceManagerReloadListener) manager -> ICONS.clear());
+        public static void onRegisterReloadListeners(AddClientReloadListenersEvent event) {
+            event.addListener(Identifier.fromNamespaceAndPath(Praxis.MOD_ID, "kill_limit_icons"),
+                    (ResourceManagerReloadListener) manager -> ICONS.clear());
         }
     }
 

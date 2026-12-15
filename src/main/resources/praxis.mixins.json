@@ -2,13 +2,14 @@
    "required": true,
   "minVersion": "0.8",
   "package": "com.shatter.praxis.mixin",
-  "compatibilityLevel": "JAVA_21",
+  "compatibilityLevel": "JAVA_25",
   "mixins": [
     "FoodDataMixin",
     "AnvilMenuMixin",
     "ItemCraftMixin",
     "ItemStackMixin",
-    "FishingHookMixin"
+    "FishingHookMixin",
+    "VillagerTradeMixin"
   ],
   "client": [
     "InventoryScreenMixin"

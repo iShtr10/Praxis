@@ -5,17 +5,13 @@ import com.shatter.praxis.network.KillLimitPayload;
 import com.shatter.praxis.registry.PraxisAttachments;
 import com.shatter.praxis.skill.KillCounters.Counter;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.EntityType;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
-
-import java.util.HashMap;
-import java.util.Map;
-import java.util.UUID;
 
 @EventBusSubscriber(modid = Praxis.MOD_ID)
 public final class KillTracker {
@@ -31,7 +27,7 @@ public final class KillTracker {
 
     public static long adjustXp(ServerPlayer player, EntityType<?> type, long xp) {
         long now = player.level().getGameTime();
-        ResourceLocation id = BuiltInRegistries.ENTITY_TYPE.getKey(type);
+        Identifier id = BuiltInRegistries.ENTITY_TYPE.getKey(type);
 
         KillCounters counters = player.getData(PraxisAttachments.KILL_COUNTERS);
         Counter current = counters.get(id);

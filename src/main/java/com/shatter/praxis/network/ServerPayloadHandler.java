@@ -10,6 +10,8 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.protocol.game.ClientboundSoundPacket;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 
 public final class ServerPayloadHandler {
@@ -50,11 +52,18 @@ public final class ServerPayloadHandler {
         switch (result) {
             case APPLIED -> {
                 slot.setChanged();
-                player.playNotifySound(SUCCESS_SOUND, SoundSource.PLAYERS, SUCCESS_VOLUME, SUCCESS_PITCH);
+                notifySound(player, SUCCESS_SOUND, SUCCESS_VOLUME, SUCCESS_PITCH);
             }
             case NOT_ENOUGH ->
-                player.playNotifySound(ERROR_SOUND, SoundSource.PLAYERS, ERROR_VOLUME, ERROR_PITCH);
+                notifySound(player, ERROR_SOUND, ERROR_VOLUME, ERROR_PITCH);
             case INVALID -> { }
         }
+    }
+
+    private static void notifySound(ServerPlayer player, SoundEvent sound, float volume, float pitch) {
+        player.connection.send(new ClientboundSoundPacket(
+                BuiltInRegistries.SOUND_EVENT.wrapAsHolder(sound), SoundSource.PLAYERS,
+                player.getX(), player.getY(), player.getZ(),
+                volume, pitch, player.getRandom().nextLong()));
     }
 }

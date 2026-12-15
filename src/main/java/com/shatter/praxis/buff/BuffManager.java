@@ -4,7 +4,7 @@ import com.shatter.praxis.registry.PraxisRegistries;
 import com.shatter.praxis.skill.Skill;
 import com.shatter.praxis.skill.SkillDefinition;
 import com.shatter.praxis.skill.SkillManager;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
 
@@ -18,7 +18,7 @@ public final class BuffManager {
     */
     public static double getValue(Player player, Buff buff) {
 
-        ResourceLocation id = buff.getId();
+        Identifier id = buff.getId();
         if (id == null) return 0.0;
 
         double total = 0.0;

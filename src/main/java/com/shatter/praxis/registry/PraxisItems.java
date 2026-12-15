@@ -22,17 +22,11 @@ public class PraxisItems {
 
     static {
         for (Tier tier : Tier.values()) {
-            TIER_GEMS.put(tier, ITEMS.register("tier_gem_" + tier.level(),
-                    () -> new TierGemItem(tier, new Item.Properties()
-                            .stacksTo(16)
-                            .component(DataComponents.ITEM_NAME,
-                                    Component.translatable("item.praxis.tier_gem", tier.displayNameBold())))));
+            TIER_GEMS.put(tier, ITEMS.registerItem("tier_gem_" + tier.level(),
+                    properties -> new TierGemItem(tier, properties.stacksTo(16))));
 
-            TIER_SCROLLS.put(tier, ITEMS.register("tier_scroll_" + tier.level(),
-                    () -> new TierScrollItem(tier, new Item.Properties()
-                            .stacksTo(1)
-                            .component(DataComponents.ITEM_NAME,
-                                    Component.translatable("item.praxis.tier_scroll", tier.displayNameBold())))));
+            TIER_SCROLLS.put(tier, ITEMS.registerItem("tier_scroll_" + tier.level(),
+                    properties -> new TierScrollItem(tier, properties.stacksTo(1))));
         }
     }
 

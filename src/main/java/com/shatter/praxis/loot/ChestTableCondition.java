@@ -1,11 +1,9 @@
 package com.shatter.praxis.loot;
 
 import com.mojang.serialization.MapCodec;
-import com.shatter.praxis.registry.PraxisLootConditions;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
-import net.minecraft.world.level.storage.loot.predicates.LootItemConditionType;
 
 public class ChestTableCondition implements LootItemCondition {
 
@@ -15,13 +13,13 @@ public class ChestTableCondition implements LootItemCondition {
     private ChestTableCondition() {}
 
     @Override
-    public LootItemConditionType getType() {
-        return PraxisLootConditions.CHEST_TABLE.get();
+    public MapCodec<? extends LootItemCondition> codec() {
+        return CODEC;
     }
 
     @Override
     public boolean test(LootContext context) {
-        ResourceLocation id = context.getQueriedLootTableId();
+        Identifier id = context.getQueriedLootTableId();
         if (id == null) return false;
 
         String path = id.getPath();
