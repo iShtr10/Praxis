@@ -1,11 +1,11 @@
 package com.shatter.praxis.client.tooltip;
 
-import com.mojang.blaze3d.systems.RenderSystem;
 import com.shatter.praxis.Praxis;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 public class TierDecorationComponent implements ClientTooltipComponent {
 
@@ -24,14 +24,14 @@ public class TierDecorationComponent implements ClientTooltipComponent {
     private static final int TOP_LINE_OFFSET = -1;
     private static final int TOP_RESERVED_HEIGHT = 0;
 
-    private static final ResourceLocation LEFT_FADE = texture("left.fade.png");
-    private static final ResourceLocation RIGHT_FADE = texture("right.fade.png");
-    private static final ResourceLocation MID_PIXEL = texture("mid.pixel.png");
-    private static final ResourceLocation TOP_CENTER = texture("top.center.png");
-    private static final ResourceLocation SEPARATOR_CENTER = texture("separator.center.png");
+    private static final Identifier LEFT_FADE = texture("left.fade.png");
+    private static final Identifier RIGHT_FADE = texture("right.fade.png");
+    private static final Identifier MID_PIXEL = texture("mid.pixel.png");
+    private static final Identifier TOP_CENTER = texture("top.center.png");
+    private static final Identifier SEPARATOR_CENTER = texture("separator.center.png");
 
-    private static ResourceLocation texture(String name) {
-        return ResourceLocation.fromNamespaceAndPath(Praxis.MOD_ID, "textures/gui/tooltip/" + name);
+    private static Identifier texture(String name) {
+        return Identifier.fromNamespaceAndPath(Praxis.MOD_ID, "textures/gui/tooltip/" + name);
     }
 
     private static int tooltipWidth = MIN_WIDTH;
@@ -49,7 +49,7 @@ public class TierDecorationComponent implements ClientTooltipComponent {
     }
 
     @Override
-    public int getHeight() {
+    public int getHeight(Font font) {
         if (data.part() == TierTooltipDecoration.Part.TOP) {
             return TOP_RESERVED_HEIGHT;
         }
@@ -62,16 +62,17 @@ public class TierDecorationComponent implements ClientTooltipComponent {
     }
 
     @Override
-    public void renderImage(Font font, int x, int y, GuiGraphics graphics) {
+    public void extractImage(Font font, int x, int y, int width, int height, GuiGraphicsExtractor graphics) {
         boolean top = data.part() == TierTooltipDecoration.Part.TOP;
 
-        ResourceLocation center = top ? TOP_CENTER : SEPARATOR_CENTER;
+        Identifier center = top ? TOP_CENTER : SEPARATOR_CENTER;
         int centerWidth = top ? TOP_CENTER_WIDTH : SEPARATOR_CENTER_WIDTH;
         int centerHeight = top ? TOP_HEIGHT : LINE_HEIGHT;
 
         int lineY = top ? y + TOP_LINE_OFFSET : y + SEPARATOR_GAP_ABOVE;
         int centerY = top ? lineY - (TOP_HEIGHT - LINE_HEIGHT) : lineY;
 
+        int tooltipWidth = Math.max(MIN_WIDTH, width);
         int totalWidth = top ? tooltipWidth : tooltipWidth - SEPARATOR_SHRINK;
 
         int middle = totalWidth - 2 * FADE_WIDTH - centerWidth;
@@ -80,38 +81,34 @@ public class TierDecorationComponent implements ClientTooltipComponent {
         }
         int leftMiddle = middle / 2;
         int rightMiddle = middle - leftMiddle;
-
-        int color = data.tier().color();
-        float r = ((color >> 16) & 0xFF) / 255f;
-        float g = ((color >> 8) & 0xFF) / 255f;
-        float b = (color & 0xFF) / 255f;
-
-        RenderSystem.enableBlend();
-        RenderSystem.defaultBlendFunc();
-        graphics.setColor(r, g, b, 1f);
+        int color = data.tier().argb();
 
         int cursor = x + (tooltipWidth - totalWidth) / 2;
 
-        graphics.blit(LEFT_FADE, cursor, lineY, 0, 0, FADE_WIDTH, LINE_HEIGHT, FADE_WIDTH, LINE_HEIGHT);
+        draw(graphics, LEFT_FADE, cursor, lineY, FADE_WIDTH, LINE_HEIGHT, color);
         cursor += FADE_WIDTH;
 
-        drawMiddle(graphics, cursor, lineY, leftMiddle);
+        drawMiddle(graphics, cursor, lineY, leftMiddle, color);
         cursor += leftMiddle;
 
-        graphics.blit(center, cursor, centerY, 0, 0, centerWidth, centerHeight, centerWidth, centerHeight);
+        draw(graphics, center, cursor, centerY, centerWidth, centerHeight, color);
         cursor += centerWidth;
 
-        drawMiddle(graphics, cursor, lineY, rightMiddle);
+        drawMiddle(graphics, cursor, lineY, rightMiddle, color);
         cursor += rightMiddle;
 
-        graphics.blit(RIGHT_FADE, cursor, lineY, 0, 0, FADE_WIDTH, LINE_HEIGHT, FADE_WIDTH, LINE_HEIGHT);
-
-        graphics.setColor(1f, 1f, 1f, 1f);
+        draw(graphics, RIGHT_FADE, cursor, lineY, FADE_WIDTH, LINE_HEIGHT, color);
     }
 
-    private static void drawMiddle(GuiGraphics graphics, int x, int y, int width) {
+    private static void draw(GuiGraphicsExtractor graphics, Identifier texture,
+                             int x, int y, int width, int height, int color) {
+        graphics.blit(RenderPipelines.GUI_TEXTURED, texture, x, y, 0, 0, width, height, width, height, color);
+    }
+
+    private static void drawMiddle(GuiGraphicsExtractor graphics, int x, int y, int width, int color) {
         if (width > 0) {
-            graphics.blit(MID_PIXEL, x, y, width, LINE_HEIGHT, 0, 0, 1, 1, 1, 1);
+            graphics.blit(RenderPipelines.GUI_TEXTURED, MID_PIXEL, x, y, 0, 0,
+                    width, LINE_HEIGHT, 1, 1, 1, 1, color);
         }
     }
 }

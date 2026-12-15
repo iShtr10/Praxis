@@ -9,9 +9,12 @@ import com.shatter.praxis.skill.FoodRegenTracker;
 import com.shatter.praxis.skill.SkillManager;
 import com.shatter.praxis.skill.VitalityXp;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.world.item.component.Consumable;
+import net.minecraft.world.item.consume_effects.ApplyStatusEffectsConsumeEffect;
+import net.minecraft.world.item.consume_effects.ConsumeEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
-import net.minecraft.world.food.FoodProperties;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -27,14 +30,16 @@ public class HealXpHandler {
 
         if (!(event.getEntity() instanceof ServerPlayer player)) return;
 
-        FoodProperties food = event.getItem().getFoodProperties(player);
-        if(food == null) return;
+        Consumable consumable = event.getItem().get(DataComponents.CONSUMABLE);
+        if(consumable == null) return;
 
         int duration = 0;
-        for (FoodProperties.PossibleEffect possible : food.effects()) {
-            MobEffectInstance effect = possible.effect();
-            if (effect.getEffect().is(MobEffects.REGENERATION)) {
-                duration = Math.max(duration, effect.getDuration());
+        for (ConsumeEffect consumeEffect : consumable.onConsumeEffects()) {
+            if (!(consumeEffect instanceof ApplyStatusEffectsConsumeEffect apply)) continue;
+            for (MobEffectInstance effect : apply.effects()) {
+                if (effect.getEffect().is(MobEffects.REGENERATION)) {
+                    duration = Math.max(duration, effect.getDuration());
+                }
             }
         }
 

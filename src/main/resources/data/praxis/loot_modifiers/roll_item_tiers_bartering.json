@@ -1,9 +1,7 @@
 {
   "type": "praxis:roll_item_tiers",
-  "condtions": [
-    {
-      "condition": "neoforge:loot_table_id",
-      "loot_table_id": "minecraft:gameplay/piglin_bartering"
-    }
-  ]
+  "condition": {
+    "type": "neoforge:loot_table_id",
+    "loot_table_id": "minecraft:gameplay/piglin_bartering"
+  }
 }

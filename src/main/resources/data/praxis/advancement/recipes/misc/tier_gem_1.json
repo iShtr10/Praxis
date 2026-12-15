@@ -1,7 +1,7 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_the_recipe": { "trigger": "minecraft:recipe_unlocked", "conditions": { "recipe": "praxis:tier_gem_1" } },
+    "has_the_recipe": { "trigger": "minecraft:recipe_unlocked", "conditions": { "recipes": "praxis:tier_gem_1" } },
     "has_iron_ingot": { "trigger": "minecraft:inventory_changed", "conditions": { "items": [ { "items": "minecraft:iron_ingot" } ] } },
     "has_amethyst_shard": { "trigger": "minecraft:inventory_changed", "conditions": { "items": [ { "items": "minecraft:amethyst_shard" } ] } },
     "has_ender_pearl": { "trigger": "minecraft:inventory_changed", "conditions": { "items": [ { "items": "minecraft:ender_pearl" } ] } }

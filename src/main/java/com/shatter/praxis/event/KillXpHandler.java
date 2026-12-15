@@ -11,10 +11,10 @@ import com.shatter.praxis.tier.KillWeapons;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.monster.Enemy;
-import net.minecraft.world.entity.projectile.AbstractArrow;
-import net.minecraft.world.entity.projectile.ThrownTrident;
+import net.minecraft.world.entity.projectile.arrow.AbstractArrow;
+import net.minecraft.world.entity.projectile.arrow.ThrownTrident;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -47,7 +47,7 @@ public class KillXpHandler {
     }
 
     private static boolean isFromSpawner(Mob mob) {
-        MobSpawnType type = mob.getSpawnType();
-        return type == MobSpawnType.SPAWNER;
+        EntitySpawnReason type = mob.getSpawnType();
+        return type == EntitySpawnReason.SPAWNER;
     }
 }

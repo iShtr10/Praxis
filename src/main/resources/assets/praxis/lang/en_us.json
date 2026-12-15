@@ -30,7 +30,7 @@
   "gui.praxis.knowledge.info.3": "or on a piece with a Tier by pressing %s",
   "gui.praxis.knowledge.info.4": "over it in your inventory.",
 
-  "key.categories.praxis": "Praxis",
+  "key.categories.praxis.main": "Praxis",
   "key.praxis.open_skills": "Open Skills",
   "key.praxis.transfer_knowledge": "Transfer Knowledge to Item",
 

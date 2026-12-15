@@ -5,7 +5,7 @@ import com.shatter.praxis.tier.TierBenefit;
 import com.shatter.praxis.tier.TierBenefits;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.entity.projectile.AbstractArrow;
+import net.minecraft.world.entity.projectile.arrow.AbstractArrow;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -52,7 +52,7 @@ public class TierRangedHandler {
         float rate = (float) (reduction / (1.0 - reduction));
 
         CompoundTag data = player.getPersistentData();
-        float carry = data.getFloat(USE_CARRY_TAG) + rate;
+        float carry = data.getFloatOr(USE_CARRY_TAG, 0.0F) + rate;
         int extra = (int) carry;
         data.putFloat(USE_CARRY_TAG, carry - extra);
 

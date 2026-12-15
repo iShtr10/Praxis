@@ -23,8 +23,8 @@ public record TierDefinition(Optional<Integer> knowledgeRequired,
 
     @Nullable
     public static TierDefinition get(RegistryAccess access, Tier tier) {
-        return access.registry(PraxisRegistries.TIER_DEFINITION_KEY)
-                .map(registry -> registry.get(tier.id()))
+        return access.lookup(PraxisRegistries.TIER_DEFINITION_KEY)
+                .map(registry -> registry.getValue(tier.id()))
                 .orElse(null);
     }
 }

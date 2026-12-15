@@ -23,6 +23,6 @@ public final class XpNotifier {
                             .withStyle(ChatFormatting.GOLD));
         }
 
-        player.displayClientMessage(message, true);
+        player.sendOverlayMessage(message);
     }
 }

@@ -1,12 +1,19 @@
 {
   "type": "minecraft:crafting_shaped",
   "category": "misc",
-  "pattern": ["CTC", "SXS", "CTC"],
+  "pattern": [
+    "CTC",
+    "SXS",
+    "CTC"
+  ],
   "key": {
-    "C": { "item": "minecraft:iron_ingot" },
-    "T": { "item": "minecraft:amethyst_shard" },
-    "S": { "item": "minecraft:amethyst_shard" },
-    "X": { "item": "minecraft:ender_pearl" }
+    "C": "minecraft:iron_ingot",
+    "T": "minecraft:amethyst_shard",
+    "S": "minecraft:amethyst_shard",
+    "X": "minecraft:ender_pearl"
   },
-  "result": { "id": "praxis:tier_gem_1", "count": 1 }
+  "result": {
+    "id": "praxis:tier_gem_1",
+    "count": 1
+  }
 }

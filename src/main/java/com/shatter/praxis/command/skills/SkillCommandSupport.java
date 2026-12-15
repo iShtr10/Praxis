@@ -14,7 +14,7 @@ import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.SharedSuggestionProvider;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 
 import java.util.ArrayList;
@@ -38,7 +38,7 @@ public final class SkillCommandSupport {
     public static final SuggestionProvider<CommandSourceStack> SKILL_SUGGESTIONS = (context, builder) -> {
         List<String> names = new ArrayList<>();
         names.add(ALL);
-        for (ResourceLocation id : PraxisRegistries.SKILL_REGISTRY.keySet()) {
+        for (Identifier id : PraxisRegistries.SKILL_REGISTRY.keySet()) {
             names.add(id.getPath());
         }
         return SharedSuggestionProvider.suggest(names, builder);
@@ -63,8 +63,8 @@ public final class SkillCommandSupport {
             return new Selection(skills, true);
         }
 
-        ResourceLocation id = ResourceLocation.tryBuild(Praxis.MOD_ID, name.toLowerCase(Locale.ROOT));
-        Skill skill = id == null ? null : PraxisRegistries.SKILL_REGISTRY.get(id);
+        Identifier id = Identifier.tryBuild(Praxis.MOD_ID, name.toLowerCase(Locale.ROOT));
+        Skill skill = id == null ? null : PraxisRegistries.SKILL_REGISTRY.getValue(id);
         if (skill == null) {
             throw UNKNOWN_SKILL.create(name);
         }

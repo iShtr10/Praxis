@@ -1,12 +1,19 @@
 {
   "type": "minecraft:crafting_shaped",
   "category": "misc",
-  "pattern": ["CTC", "SXS", "CTC"],
+  "pattern": [
+    "CTC",
+    "SXS",
+    "CTC"
+  ],
   "key": {
-    "C": { "item": "minecraft:echo_shard" },
-    "T": { "item": "minecraft:ghast_tear" },
-    "S": { "item": "minecraft:phantom_membrane" },
-    "X": { "item": "praxis:tier_gem_4" }
+    "C": "minecraft:echo_shard",
+    "T": "minecraft:ghast_tear",
+    "S": "minecraft:phantom_membrane",
+    "X": "praxis:tier_gem_4"
   },
-  "result": { "id": "praxis:tier_gem_5", "count": 1 }
+  "result": {
+    "id": "praxis:tier_gem_5",
+    "count": 1
+  }
 }

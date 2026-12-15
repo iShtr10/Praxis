@@ -6,7 +6,7 @@ import com.shatter.praxis.buff.EventBuff;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.tags.BlockTags;
@@ -50,7 +50,7 @@ public class PraxisBuffs {
                     BlockTags.MINEABLE_WITH_AXE));
 
     public static final TagKey<Item> MELEE_WEAPONS =
-            ItemTags.create(ResourceLocation.fromNamespaceAndPath(Praxis.MOD_ID, "melee_weapons"));
+            ItemTags.create(Identifier.fromNamespaceAndPath(Praxis.MOD_ID, "melee_weapons"));
 
     // Combat: puntos de daño extra
     public static final DeferredHolder<Buff, HeldItemAttributeBuff> COMBAT_DAMAGE =
@@ -69,7 +69,7 @@ public class PraxisBuffs {
                     MELEE_WEAPONS));
 
     public static final TagKey<Item> RANGED_WEAPONS =
-            ItemTags.create(ResourceLocation.fromNamespaceAndPath(Praxis.MOD_ID, "ranged_weapons"));
+            ItemTags.create(Identifier.fromNamespaceAndPath(Praxis.MOD_ID, "ranged_weapons"));
 
     // Archery: puntos de daño extra por flecha
     public static final DeferredHolder<Buff, RangedBuff> ARROW_DAMAGE =

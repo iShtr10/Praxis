@@ -30,7 +30,7 @@
   "gui.praxis.knowledge.info.3": "или на предмет с Tier, нажав %s",
   "gui.praxis.knowledge.info.4": "на нём в инвентаре.",
 
-  "key.categories.praxis": "Praxis",
+  "key.categories.praxis.main": "Praxis",
   "key.praxis.open_skills": "Открыть навыки",
   "key.praxis.transfer_knowledge": "Передать знания предмету",
 

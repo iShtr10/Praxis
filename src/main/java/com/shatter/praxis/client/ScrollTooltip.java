@@ -35,9 +35,15 @@ public class ScrollTooltip {
         Component paragraph = Component.translatable(
                 "tooltip.praxis.tier_scroll", scroll.getTier().displayName()).withStyle(ChatFormatting.GRAY);
 
+        Minecraft mc = Minecraft.getInstance();
+
+        if (!mc.isSameThread()) {
+            lines.add(1, paragraph);
+            return;
+        }
+
         int index = 1;
-        for (FormattedText part : Minecraft.getInstance().font.getSplitter()
-        .splitLines(paragraph, WRAP_WIDTH, Style.EMPTY)) {
+        for (FormattedText part : mc.font.getSplitter().splitLines(paragraph, WRAP_WIDTH, Style.EMPTY)) {
             lines.add(index++, toComponent(part));
         }
     }

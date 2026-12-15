@@ -6,7 +6,6 @@ import com.shatter.praxis.tier.TierBenefits;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemCooldowns;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -27,12 +26,12 @@ public class TierPlayerTickHandler {
         CompoundTag data = player.getPersistentData();
 
         if (!player.isAutoSpinAttack()) {
-            if (data.getBoolean(RIPTIDE_BOOSTED_TAG)) {
+            if (data.getBooleanOr(RIPTIDE_BOOSTED_TAG, false)) {
                 data.putBoolean(RIPTIDE_BOOSTED_TAG, false);
             }
             return;
         }
-        if (data.getBoolean(RIPTIDE_BOOSTED_TAG)) return;
+        if (data.getBooleanOr(RIPTIDE_BOOSTED_TAG, false)) return;
         data.putBoolean(RIPTIDE_BOOSTED_TAG, true);
 
         double boost = Math.max(
@@ -56,21 +55,20 @@ public class TierPlayerTickHandler {
         if (reduction <= 0.0) return;
 
         ItemCooldowns cooldowns = player.getCooldowns();
-        Item item = stack.getItem();
         CompoundTag data = player.getPersistentData();
 
-        if (!cooldowns.isOnCooldown(item)) {
-            if (data.getBoolean(SHIELD_HANDLED_TAG)) {
+        if (!cooldowns.isOnCooldown(stack)) {
+            if (data.getBooleanOr(SHIELD_HANDLED_TAG, false)) {
                 data.putBoolean(SHIELD_HANDLED_TAG, false);
             }
             return;
         }
-        if (data.getBoolean(SHIELD_HANDLED_TAG)) return;
+        if (data.getBooleanOr(SHIELD_HANDLED_TAG, false)) return;
         data.putBoolean(SHIELD_HANDLED_TAG, true);
 
-        if (cooldowns.getCooldownPercent(item, 0.0F) < FRESH_COOLDOWN_PERCENT) return;
+        if (cooldowns.getCooldownPercent(stack, 0.0F) < FRESH_COOLDOWN_PERCENT) return;
 
         int ticks = Math.max(1, (int) Math.round(VANILLA_SHIELD_COOLDOWN * (1.0 - reduction)));
-        cooldowns.addCooldown(item, ticks);
+        cooldowns.addCooldown(stack, ticks);
     }
 }

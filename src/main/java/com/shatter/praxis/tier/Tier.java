@@ -5,7 +5,7 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.ChatFormatting;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.Style;
 import net.minecraft.network.codec.ByteBufCodecs;
@@ -77,8 +77,8 @@ public enum Tier {
         return Component.translatable("tooltip.praxis.tier", numeral).withStyle(Style.EMPTY.withColor(color)).withStyle(ChatFormatting.BOLD);
     }
 
-    public ResourceLocation id() {
-        return ResourceLocation.fromNamespaceAndPath(Praxis.MOD_ID, "tier_" + level);
+    public Identifier id() {
+        return Identifier.fromNamespaceAndPath(Praxis.MOD_ID, "tier_" + level);
     }
 
     public static Tier byLevel(int level) {

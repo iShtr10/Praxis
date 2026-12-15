@@ -1,11 +1,10 @@
 package com.shatter.praxis.client.tooltip;
 
 import net.minecraft.client.gui.Font;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
-import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.locale.Language;
 import net.minecraft.util.FormattedCharSequence;
-import org.joml.Matrix4f;
 
 public class TierTitleComponent implements ClientTooltipComponent {
 
@@ -16,7 +15,7 @@ public class TierTitleComponent implements ClientTooltipComponent {
     }
 
     @Override
-    public int getHeight() {
+    public int getHeight(Font font) {
         return 10;
     }
 
@@ -26,9 +25,8 @@ public class TierTitleComponent implements ClientTooltipComponent {
     }
 
     @Override
-    public void renderText(Font font, int x, int y, Matrix4f matrix, MultiBufferSource.BufferSource buffer) {
-        int offset = (TierDecorationComponent.getTooltipWidth() - font.width(this.text)) / 2;
-        font.drawInBatch(this.text, (float) (x + Math.max(0, offset)), (float) y, -1, true,
-            matrix, buffer, Font.DisplayMode.NORMAL, 0, 15728880);
+    public void extractImage(Font font, int x, int y, int width, int height, GuiGraphicsExtractor graphics) {
+        int offset = (width - font.width(this.text)) / 2;
+        graphics.text(font, this.text, x + Math.max(0, offset), y, -1, true);
     }
 }

@@ -122,7 +122,7 @@ public class TierTooltip {
     private static List<Component> transferHintLines(ItemStack stack) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null || mc.level == null) { return List.of(); }
-        if (!(mc.screen instanceof AbstractContainerScreen<?> screen)) { return List.of(); }
+        if (!(mc.gui.screen() instanceof AbstractContainerScreen<?> screen)) { return List.of(); }
 
         Slot slot = KnowledgeTransferInput.getHoveredInventorySlot(screen);
         if (slot == null || !ItemStack.isSameItemSameComponents(slot.getItem(), stack)) {
