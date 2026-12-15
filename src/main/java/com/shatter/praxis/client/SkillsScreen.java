@@ -17,8 +17,6 @@ import org.lwjgl.glfw.GLFW;
 import com.shatter.praxis.network.TransferKnowledgePayload;
 import com.shatter.praxis.skill.KnowledgeManager;
 import com.shatter.praxis.skill.PlayerKnowledge;
-import net.minecraft.client.resources.sounds.SimpleSoundInstance;
-import net.minecraft.sounds.SoundEvents;
 import net.neoforged.neoforge.network.PacketDistributor;
 import com.shatter.praxis.buff.BuffDefinition;
 import com.shatter.praxis.skill.SkillDefinition;
@@ -444,7 +442,6 @@ public class SkillsScreen extends Screen {
                 if (!isOverButton(mouseX, mouseY, transferButtonX(bx, k), y)) continue;
                 if (!canTransfer(player, skill, amount)) return false;
 
-                minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
                 PacketDistributor.sendToServer(new TransferKnowledgePayload(skill.getId(), amount));
                 return true;
             }

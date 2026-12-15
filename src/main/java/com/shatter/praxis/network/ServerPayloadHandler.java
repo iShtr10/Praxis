@@ -4,8 +4,6 @@ import com.shatter.praxis.registry.PraxisRegistries;
 import com.shatter.praxis.skill.KnowledgeManager;
 import com.shatter.praxis.skill.Skill;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvent;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.Slot;
@@ -13,14 +11,6 @@ import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 
 public final class ServerPayloadHandler {
-
-    private static final SoundEvent SUCCESS_SOUND = SoundEvents.EXPERIENCE_ORB_PICKUP;
-    private static final float SUCCESS_VOLUME = 0.5f;
-    private static final float SUCCESS_PITCH = 1.0f;
-
-    private static final SoundEvent ERROR_SOUND = SoundEvents.CRAFTER_FAIL;
-    private static final float ERROR_VOLUME = 0.6f;
-    private static final float ERROR_PITCH = 1.0f;
 
     private ServerPayloadHandler() {}
 
@@ -50,10 +40,10 @@ public final class ServerPayloadHandler {
         switch (result) {
             case APPLIED -> {
                 slot.setChanged();
-                player.playNotifySound(SUCCESS_SOUND, SoundSource.PLAYERS, SUCCESS_VOLUME, SUCCESS_PITCH);
+                PlayerSounds.knowledgeTransferred(player);
             }
             case NOT_ENOUGH ->
-                player.playNotifySound(ERROR_SOUND, SoundSource.PLAYERS, ERROR_VOLUME, ERROR_PITCH);
+                PlayerSounds.notEnoughKnowledge(player);
             case INVALID -> { }
         }
     }
