@@ -26,6 +26,11 @@ public class TierGemItem extends Item {
     }
 
     @Override
+    public Component getName(ItemStack stack) {
+        return Component.translatable("item.praxis.tier_gem", tier.displayNameBold());
+    }
+
+    @Override
     public void appendHoverText(ItemStack stack, Item.TooltipContext context, TooltipDisplay display, Consumer<Component> lines, TooltipFlag flag) {
 
         Tier previous = tier.previous();

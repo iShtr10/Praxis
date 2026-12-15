@@ -2,6 +2,10 @@ package com.shatter.praxis.item;
 
 import com.shatter.praxis.tier.Tier;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.network.chat.Component;
+
+import java.awt.*;
 
 public class TierScrollItem extends Item {
 
@@ -14,5 +18,10 @@ public class TierScrollItem extends Item {
 
     public Tier getTier() {
         return tier;
+    }
+
+    @Override
+    public Component getName(ItemStack stack) {
+        return Component.translatable("item.praxis.tier_scroll", tier.displayNameBold());
     }
 }
