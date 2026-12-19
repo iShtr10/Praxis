@@ -8,6 +8,9 @@
   "skill.praxis.protection": "Защита",
   "skill.praxis.archery": "Стрельба",
   "skill.praxis.vitality": "Живучесть",
+  "skill.praxis.swimming": "Плавание",
+  "skill.praxis.alchemy": "Алхимия",
+  "skill.praxis.enchanter": "Зачарователь",
 
   "skill.praxis.max_level": "Макс. уровень",
   "message.praxis.level_up": "%1$s | Новый уровень! | Уровень: %2$s",
@@ -88,6 +91,18 @@
   "skill.praxis.vitality.info.2": "Золотые яблоки и еда из модов",
   "skill.praxis.vitality.info.3": "с Регенерацией тоже считаются.",
   "skill.praxis.vitality.info.4": "2 знания за единицу здоровья.",
+
+  "skill.praxis.swimming.info.1": "Передвигайтесь по воде: плавая,",
+  "skill.praxis.swimming.info.2": "идя по ней или на лодке.",
+  "skill.praxis.swimming.info.3": "2 знания за каждые 50 м.",
+
+  "skill.praxis.alchemy.info.1": "Пейте зелья.",
+  "skill.praxis.alchemy.info.2": "Высокие уровни дают больше.",
+  "skill.praxis.alchemy.info.3": "Бутылки с водой не считаются.",
+
+  "skill.praxis.enchanter.info.1": "Зачаровывайте предметы за столом.",
+  "skill.praxis.enchanter.info.2": "Знание = 2,5 × уровень,",
+  "skill.praxis.enchanter.info.3": "требуемый для зачарования.",
 
   "tooltip.praxis.tier": "Tier %s",
   "tooltip.praxis.tier_knowledge": "Знания: %1$s / %2$s",

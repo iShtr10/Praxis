@@ -8,6 +8,9 @@
   "skill.praxis.protection": "Protection",
   "skill.praxis.archery": "Tir à l'arc",
   "skill.praxis.vitality": "Vitalité",
+  "skill.praxis.swimming": "Natation",
+  "skill.praxis.alchemy": "Alchimie",
+  "skill.praxis.enchanter": "Enchanteur",
 
   "skill.praxis.max_level": "Niveau max",
   "message.praxis.level_up": "%1$s | Niveau supérieur ! | Niveau : %2$s",
@@ -88,6 +91,18 @@
   "skill.praxis.vitality.info.2": "Les pommes dorées et la nourriture de mods",
   "skill.praxis.vitality.info.3": "avec Régénération comptent aussi.",
   "skill.praxis.vitality.info.4": "2 connaissances par point de vie.",
+
+  "skill.praxis.swimming.info.1": "Se déplacer dans l'eau : nager,",
+  "skill.praxis.swimming.info.2": "marcher ou naviguer en bateau.",
+  "skill.praxis.swimming.info.3": "2 connaissances tous les 50 m.",
+
+  "skill.praxis.alchemy.info.1": "Boire des potions.",
+  "skill.praxis.alchemy.info.2": "Les niveaux élevés donnent plus.",
+  "skill.praxis.alchemy.info.3": "Les bouteilles d'eau ne comptent pas.",
+
+  "skill.praxis.enchanter.info.1": "Enchanter des objets à la table.",
+  "skill.praxis.enchanter.info.2": "Connaissance = 2,5 × le niveau",
+  "skill.praxis.enchanter.info.3": "requis par l'enchantement.",
 
   "tooltip.praxis.tier": "Tier %s",
   "tooltip.praxis.tier_knowledge": "Connaissances: %1$s / %2$s",

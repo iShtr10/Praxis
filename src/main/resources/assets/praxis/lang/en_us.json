@@ -8,6 +8,9 @@
   "skill.praxis.protection": "Protection",
   "skill.praxis.archery": "Archery",
   "skill.praxis.vitality": "Vitality",
+  "skill.praxis.swimming": "Swimming",
+  "skill.praxis.alchemy": "Alchemy",
+  "skill.praxis.enchanter": "Enchanter",
 
   "skill.praxis.max_level": "Max Level",
   "message.praxis.level_up": "%1$s | Level Up! | Level: %2$s",
@@ -88,6 +91,18 @@
   "skill.praxis.vitality.info.2": "Golden apples and modded food",
   "skill.praxis.vitality.info.3": "with Regeneration also count.",
   "skill.praxis.vitality.info.4": "2 Knowledge per health point.",
+
+  "skill.praxis.swimming.info.1": "Travel through water: swimming,",
+  "skill.praxis.swimming.info.2": "walking in it, or by boat.",
+  "skill.praxis.swimming.info.3": "2 Knowledge every 50 m.",
+
+  "skill.praxis.alchemy.info.1": "Drink potions.",
+  "skill.praxis.alchemy.info.2": "Higher potion levels give more.",
+  "skill.praxis.alchemy.info.3": "Water bottles do not count.",
+
+  "skill.praxis.enchanter.info.1": "Enchant items at the table.",
+  "skill.praxis.enchanter.info.2": "Knowledge is 2.5 times the",
+  "skill.praxis.enchanter.info.3": "level the enchantment requires.",
 
   "tooltip.praxis.tier": "Tier %s",
   "tooltip.praxis.tier_knowledge": "Knowledge: %1$s / %2$s",

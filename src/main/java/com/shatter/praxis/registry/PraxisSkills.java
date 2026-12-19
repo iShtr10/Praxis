@@ -23,4 +23,7 @@ public class PraxisSkills {
     public static final DeferredHolder<Skill, Skill> PROTECTION     = SKILLS.register("protection",     () -> new Skill(0x6484E7, BRONZE));
     public static final DeferredHolder<Skill, Skill> ARCHERY        = SKILLS.register("archery",        () -> new Skill(0xB06AE8, GOLD));
     public static final DeferredHolder<Skill, Skill> VITALITY       = SKILLS.register("vitality",       () -> new Skill(0xFF1A2E, SILVER));
+    public static final DeferredHolder<Skill, Skill> SWIMMING       = SKILLS.register("swimming",       () -> new Skill(0x00D9FF, GOLD));
+    public static final DeferredHolder<Skill, Skill> ALCHEMY        = SKILLS.register("alchemy",        () -> new Skill(0xA900DD, BRONZE));
+    public static final DeferredHolder<Skill, Skill> ENCHANTER      = SKILLS.register("enchanter",      () -> new Skill(0xE700B5, SILVER));
 }
