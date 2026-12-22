@@ -115,4 +115,8 @@ public class PraxisBuffs {
                     NeoForgeMod.SWIM_SPEED,
                     AttributeModifier.Operation.ADD_MULTIPLIED_BASE,
                     1.0));
+
+    // Alchemy: se resuelve en el Mixin del soporte para pociones
+    public static final DeferredHolder<Buff, EventBuff> BREWING_SPEED =
+            BUFFS.register("brewing_speed", () -> new EventBuff());
 }

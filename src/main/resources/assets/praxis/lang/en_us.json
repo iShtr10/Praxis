@@ -51,6 +51,7 @@
   "buff.praxis.extra_health": "%s Extra Hearts",
   "buff.praxis.health_regen": "%s Regen",
   "buff.praxis.swim_speed": "%s Swim speed",
+  "buff.praxis.brewing_speed": "%s Brewing speed",
 
   "gui.praxis.skills.info_title": "How to gain Knowledge",
 

@@ -10,7 +10,8 @@
     "ItemStackMixin",
     "FishingHookMixin",
     "VillagerTradeMixin",
-    "EnchantmentMenuMixin"
+    "EnchantmentMenuMixin",
+    "BrewingStandBlockEntityMixin"
   ],
   "client": [
     "InventoryScreenMixin"
