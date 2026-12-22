@@ -9,7 +9,8 @@
     "ItemCraftMixin",
     "ItemStackMixin",
     "FishingHookMixin",
-    "VillagerTradeMixin"
+    "VillagerTradeMixin",
+    "EnchantmentMenuMixin"
   ],
   "client": [
     "InventoryScreenMixin"
