@@ -11,6 +11,7 @@ import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.tags.BlockTags;
 import net.neoforged.neoforge.common.ItemAbilities;
+import net.neoforged.neoforge.common.NeoForgeMod;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import org.w3c.dom.ranges.Range;
@@ -107,4 +108,11 @@ public class PraxisBuffs {
     // Vitality: fraccion extra sobre las curaciones por saturacion y comida con regeneracion
     public static final DeferredHolder<Buff, EventBuff> HEALTH_REGEN =
             BUFFS.register("health_regen", EventBuff::new);
+
+    // Swimming: porcentaje sobre la velocidad de nado base
+    public static final DeferredHolder<Buff, AttributeBuff> SWIM_SPEED =
+            BUFFS.register("swim_speed", () -> new AttributeBuff(
+                    NeoForgeMod.SWIM_SPEED,
+                    AttributeModifier.Operation.ADD_MULTIPLIED_BASE,
+                    1.0));
 }

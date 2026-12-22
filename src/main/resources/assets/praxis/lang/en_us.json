@@ -33,7 +33,7 @@
   "gui.praxis.knowledge.info.3": "or on a piece with a Tier by pressing %s",
   "gui.praxis.knowledge.info.4": "over it in your inventory.",
 
-  "key.categories.praxis.main": "Praxis",
+  "key.category.praxis.main": "Praxis",
   "key.praxis.open_skills": "Open Skills",
   "key.praxis.transfer_knowledge": "Transfer Knowledge to Item",
 
@@ -50,6 +50,7 @@
   "buff.praxis.armor_penetration": "%s Penetration",
   "buff.praxis.extra_health": "%s Extra Hearts",
   "buff.praxis.health_regen": "%s Regen",
+  "buff.praxis.swim_speed": "%s Swim speed",
 
   "gui.praxis.skills.info_title": "How to gain Knowledge",
 

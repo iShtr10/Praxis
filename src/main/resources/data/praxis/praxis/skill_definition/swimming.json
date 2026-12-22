@@ -2,5 +2,12 @@
   "max_level": 10,
   "base": 100.0,
   "exponent": 2.2,
-  "buffs": []
+  "buffs": [
+    {
+      "buff": "praxis:swim_speed",
+      "values": [0.02, 0.04, 0.06, 0.09, 0.12, 0.15, 0.20, 0.25, 0.30, 0.35],
+      "extra_per_level": 0.02,
+      "cap": 0.80
+    }
+  ]
 }

@@ -33,7 +33,7 @@
   "gui.praxis.knowledge.info.3": "или на предмет с Tier, нажав %s",
   "gui.praxis.knowledge.info.4": "на нём в инвентаре.",
 
-  "key.categories.praxis.main": "Praxis",
+  "key.category.praxis.main": "Praxis",
   "key.praxis.open_skills": "Открыть навыки",
   "key.praxis.transfer_knowledge": "Передать знания предмету",
 
@@ -50,6 +50,7 @@
   "buff.praxis.armor_penetration": "%s Пробитие",
   "buff.praxis.extra_health": "%s Доп. сердца",
   "buff.praxis.health_regen": "%s Регенер.",
+  "buff.praxis.swim_speed": "%s Скор. плавания",
 
   "gui.praxis.skills.info_title": "Как получить знания",
 
