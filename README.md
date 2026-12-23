@@ -279,7 +279,7 @@ Pieces with Tier I to VI earn Knowledge by being used, the same way skills do. W
 
 | Piece                | Earns Knowledge when                                                                                                                                     |
 |----------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Pickaxe              | Breaking ores (same amount as Mining)                                                                                                                    |
+| Pickaxe              | Breaking ores (same amount as Mining). With Silk Touch, instead: 0.5 per block that needs a pickaxe                                                      |
 | Axe                  | Breaking logs (same amount as Woodcutting) and killing hostile mobs (same amount as Combat)                                                              |
 | Shovel               | Breaking blocks that need a shovel: 0.5 per block (1 every 2 blocks)                                                                                     |
 | Hoe                  | Tilling a block into farmland: 2                                                                                                                         |
