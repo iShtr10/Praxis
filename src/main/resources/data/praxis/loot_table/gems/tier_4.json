@@ -6,7 +6,7 @@
         {
           "type": "minecraft:item",
           "name": "praxis:tier_gem_4",
-          "conditions": [ { "condition": "minecraft:random_chance", "chance": 0.09 } ]
+          "conditions": [ { "condition": "minecraft:random_chance", "chance": 0.01 } ]
         }
       ]
     }
