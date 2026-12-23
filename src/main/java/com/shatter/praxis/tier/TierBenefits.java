@@ -21,21 +21,21 @@ public final class TierBenefits {
 
     static {
         put(PICKAXE, DURABILITY, 0.50);
-        put(PICKAXE, EFFICIENCY, 0.35);
+        put(PICKAXE, EFFICIENCY, 0.55);
 
         put(AXE, DURABILITY, 0.50);
-        put(AXE, EFFICIENCY, 0.35);
-        put(AXE, ATTACK_SPEED, 0.25);
+        put(AXE, EFFICIENCY, 0.55);
+        put(AXE, ATTACK_SPEED, 0.35);
         put(AXE, DAMAGE, 3.0);
 
         put(SHOVEL, DURABILITY, 0.50);
-        put(SHOVEL, EFFICIENCY, 0.35);
+        put(SHOVEL, EFFICIENCY, 0.55);
 
         put(HOE, DURABILITY, 0.50);
 
         put(SWORD, DURABILITY, 0.50);
-        put(SWORD, ATTACK_SPEED, 0.18);
-        put(SWORD, REACH, 1.5);
+        put(SWORD, ATTACK_SPEED, 0.28);
+        put(SWORD, REACH, 2.0);
         put(SWORD, DAMAGE, 3.0);
 
         put(MACE, ATTACK_SPEED, 0.30);
@@ -43,23 +43,23 @@ public final class TierBenefits {
 
         put(TRIDENT, DURABILITY, 0.50);
         put(TRIDENT, DAMAGE, 3.0);
-        put(TRIDENT, RIPTIDE_BOOST, 0.50);
+        put(TRIDENT, RIPTIDE_BOOST, 0.75);
 
         put(BOW, DURABILITY, 0.50);
-        put(BOW, ARROW_SPEED, 0.25);
-        put(BOW, CHARGE_TIME_REDUCTION, 0.45);
+        put(BOW, ARROW_SPEED, 0.35);
+        put(BOW, CHARGE_TIME_REDUCTION, 0.75);
 
         put(CROSSBOW, DURABILITY, 0.50);
-        put(CROSSBOW, RELOAD_TIME_REDUCTION, 0.35);
+        put(CROSSBOW, RELOAD_TIME_REDUCTION, 0.55);
 
         put(FISHING_ROD, DURABILITY, 0.50);
-        put(FISHING_ROD, CATCH_TIME_REDUCTION, 0.30);
+        put(FISHING_ROD, CATCH_TIME_REDUCTION, 0.40);
 
-        put(ARMOR, DURABILITY, 0.50);
-        put(ARMOR, PROTECTION, 1.5);
+        put(ARMOR, DURABILITY, 0.70);
+        put(ARMOR, PROTECTION, 3.0);
 
         put(SHIELD, DURABILITY, 0.50);
-        put(SHIELD, SHIELD_COOLDOWN_REDUCTION, 0.50);
+        put(SHIELD, SHIELD_COOLDOWN_REDUCTION, 0.70);
 
         put(ELYTRA, DURABILITY, 1.00);
     }

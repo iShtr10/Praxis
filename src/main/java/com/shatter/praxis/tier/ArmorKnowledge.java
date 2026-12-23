@@ -39,10 +39,8 @@ public final class ArmorKnowledge {
             return;
         }
 
-        long share = milli / elegible.size();
-        long remainder = milli % elegible.size();
-        for (int i = 0; i < elegible.size(); i++) {
-            ItemKnowledge.addMilli(access, elegible.get(i), share + (i < remainder ? 1 : 0));
+        for (ItemStack piece : elegible) {
+            ItemKnowledge.addMilli(access, piece, milli);
         }
     }
 }
