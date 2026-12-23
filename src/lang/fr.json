@@ -52,6 +52,8 @@
   "buff.praxis.health_regen": "%s Régén.",
   "buff.praxis.swim_speed": "%s Vit. de nage",
   "buff.praxis.brewing_speed": "%s Vit. d'alchimie",
+  "buff.praxis.enchanting_power": "%s Puissance d'ench.",
+  "buff.praxis.extra_enchantments": "%s Ench. bonus",
 
   "gui.praxis.skills.info_title": "Comment gagner des connaissances",
 

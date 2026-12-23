@@ -52,6 +52,8 @@
   "buff.praxis.health_regen": "%s Regen",
   "buff.praxis.swim_speed": "%s Swim speed",
   "buff.praxis.brewing_speed": "%s Brewing speed",
+  "buff.praxis.enchanting_power": "%s Enchanting power",
+  "buff.praxis.extra_enchantments": "%s Extra enchants",
 
   "gui.praxis.skills.info_title": "How to gain Knowledge",
 

@@ -52,6 +52,8 @@
   "buff.praxis.health_regen": "%s Regen.",
   "buff.praxis.swim_speed": "%s Vel. de nado",
   "buff.praxis.brewing_speed": "%s Vel. de pociones",
+  "buff.praxis.enchanting_power": "%s Poder de encant.",
+  "buff.praxis.extra_enchantments": "%s Encant. extra",
 
   "gui.praxis.skills.info_title": "Cómo ganar conocimiento",
 

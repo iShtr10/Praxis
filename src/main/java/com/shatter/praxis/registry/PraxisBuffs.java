@@ -119,4 +119,11 @@ public class PraxisBuffs {
     // Alchemy: se resuelve en el Mixin del soporte para pociones
     public static final DeferredHolder<Buff, EventBuff> BREWING_SPEED =
             BUFFS.register("brewing_speed", () -> new EventBuff());
+
+    // Enchanter: los dos se resuelven en el Mixin de la mesa de encantamientos
+    public static final DeferredHolder<Buff, EventBuff> ENCHANTING_POWER =
+            BUFFS.register("enchanting_power", EventBuff::new);
+
+    public static final DeferredHolder<Buff, EventBuff> EXTRA_ENCHANTMENTS =
+            BUFFS.register("extra_enchantments", EventBuff::new);
 }

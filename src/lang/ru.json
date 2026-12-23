@@ -52,6 +52,8 @@
   "buff.praxis.health_regen": "%s Регенер.",
   "buff.praxis.swim_speed": "%s Скор. плавания",
   "buff.praxis.brewing_speed": "%s Скор. варки",
+  "buff.praxis.enchanting_power": "%s Сила чар",
+  "buff.praxis.extra_enchantments": "%s Доп. чары",
 
   "gui.praxis.skills.info_title": "Как получить знания",
 

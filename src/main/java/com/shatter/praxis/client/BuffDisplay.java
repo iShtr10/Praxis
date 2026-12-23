@@ -17,7 +17,9 @@ public final class BuffDisplay {
             PraxisBuffs.COMBAT_DAMAGE.getId(), new Format(1.0, false),
             PraxisBuffs.ARROW_DAMAGE.getId(), new Format(1.0, false),
             PraxisBuffs.DAMAGE_RESISTANCE.getId(), new Format(PraxisBuffs.ARMOR_POINTS_PER_UNIT, false),
-            PraxisBuffs.EXTRA_HEALTH.getId(), new Format(0.5, false));
+            PraxisBuffs.EXTRA_HEALTH.getId(), new Format(0.5, false),
+            PraxisBuffs.EXTRA_ENCHANTMENTS.getId(), new Format(1.0, false)
+    );
 
     private BuffDisplay() {}
 
