@@ -108,22 +108,22 @@ Twelve skills are registered: Mining, Woodcutting, Farming, Combat, Fishing, Exp
 
 - Drinking a potion grants Knowledge. Each effect of the potion is worth a base value by its level, multiplied by a bonus for its duration, and all effects are added up.
 
-| Effect level | I | II | III | IV | V | VI | VII or higher |
-|---|---|---|---|---|---|---|---|
-| Base Knowledge | 10 | 12 | 15 | 20 | 30 | 45 | 70 |
+| Effect level   | I  | II | III | IV | V  | VI | VII or higher |
+|----------------|----|----|-----|----|----|----|---------------|
+| Base Knowledge | 10 | 12 | 15  | 20 | 30 | 45 | 70            |
 
-| Duration, up to | Multiplier |
-|---|---|
-| 1:00 (and instant effects) | ×1 |
-| 2:00 | ×1.25 |
-| 3:00 | ×1.5 |
-| 5:00 | ×1.75 |
-| 8:00 | ×2 |
-| 15:00 | ×2.5 |
-| 30:00 | ×3 |
-| 45:00 | ×3.5 |
-| 1:00:00 | ×4 |
-| Longer or infinite | ×5 |
+| Duration, up to            | Multiplier |
+|----------------------------|------------|
+| 1:00 (and instant effects) | ×1         |
+| 2:00                       | ×1.25      |
+| 3:00                       | ×1.5       |
+| 5:00                       | ×1.75      |
+| 8:00                       | ×2         |
+| 15:00                      | ×2.5       |
+| 30:00                      | ×3         |
+| 45:00                      | ×3.5       |
+| 1:00:00                    | ×4         |
+| Longer or infinite         | ×5         |
 
 - For example, a Swiftness potion (3:00) gives 15, its extended version (8:00) 20 and Swiftness II (1:30) 15.
 - Ominous bottles count too: Bad Omen lasts 1:40:00, so they give from 50 (level I) to 150 (level V).
@@ -139,20 +139,20 @@ Twelve skills are registered: Mining, Woodcutting, Farming, Combat, Fishing, Exp
 
 Every level of a skill grants a permanent benefit. Benefits are applied when the player joins, respawns and levels up, and they are not saved with the player, so they always match the current level.
 
-| Skill | Benefit | At level 10 | Past level 10 |
-|---|---|---|---|
-| Mining | Mining speed with a pickaxe, on blocks a pickaxe can mine | +25% | +3% per level, capped at +75% |
-| Woodcutting | Mining speed with an axe, on blocks an axe can mine | +20% | +2% per level, capped at +75% |
-| Combat | Melee weapon damage and attack speed | +4 damage, +25% attack speed | +1% attack speed per level, capped at +30% |
-| Archery | Arrow damage and armor penetration | +7 damage, 5% penetration | +0.5% penetration per level, capped at 15% |
-| Protection | Armor points and a small knockback resistance | +5 armor points | +0.2 armor points per level, capped at +8 |
-| Farming | Chance of one extra item when harvesting | 25% | +2% per level, capped at 50% |
-| Exploration | Movement speed | +15% | +1% per level, capped at +40% |
-| Fishing | Luck, as in Luck of the Sea but applied to the player | +4.5 Luck | +0.3 Luck per level, capped at +9 |
-| Vitality | Extra max health and extra health from saturation and food regeneration | +5 hearts, +20% | regeneration +1% per level, capped at +40%; +1 heart on each odd level, capped at +10 hearts |
-| Swimming | Swim speed | +35% | +2% per level, capped at +80% |
-| Alchemy | Brewing speed of nearby brewing stands | +25% | +2% per level, capped at +60% |
-| Enchanter | Enchanting power and extra enchantments | +30% power, +2 enchantments | +2% power per level, capped at +75% |
+| Skill       | Benefit                                                                 | At level 10                               | Past level 10                                                                                |
+|-------------|-------------------------------------------------------------------------|-------------------------------------------|----------------------------------------------------------------------------------------------|
+| Mining      | Mining speed with a pickaxe, on blocks a pickaxe can mine               | +45%                                      | +2.5% per level, capped at +75%                                                              |
+| Woodcutting | Mining speed with an axe, on blocks an axe can mine                     | +20%                                      | +2% per level, capped at +75%                                                                |
+| Combat      | Melee weapon damage and attack speed                                    | +4 damage, +25% attack speed              | +1% attack speed per level, capped at +30%                                                   |
+| Archery     | Arrow damage and armor penetration                                      | +7 damage, 5% penetration                 | +0.5% penetration per level, capped at 15%                                                   |
+| Protection  | Armor points and knockback resistance                                   | +5 armor points, 50% knockback resistance | +0.2 armor points per level, capped at +8; +1% knockback resistance, capped at 70%           |
+| Farming     | Chance of one extra item when harvesting                                | 45%                                       | +2% per level, capped at 75%                                                                 |
+| Exploration | Movement speed                                                          | +30%                                      | +1% per level, capped at +45%                                                                |
+| Fishing     | Luck, as in Luck of the Sea but applied to the player                   | +4.5 Luck                                 | +0.3 Luck per level, capped at +9                                                            |
+| Vitality    | Extra max health and extra health from saturation and food regeneration | +5 hearts, +35%                           | regeneration +1% per level, capped at +50%; +1 heart on each odd level, capped at +10 hearts |
+| Swimming    | Swim speed                                                              | +35%                                      | +2% per level, capped at +80%                                                                |
+| Alchemy     | Brewing speed of nearby brewing stands                                  | +25%                                      | +2% per level, capped at +60%                                                                |
+| Enchanter   | Enchanting power and extra enchantments                                 | +30% power, +2 enchantments               | +2% power per level, capped at +75%                                                          |
 
 The exact value for each level is set in the skill's data file (see Configuration). The "past level 10" column only applies if a datapack raises `max_level` above the number of values listed.
 
@@ -237,9 +237,9 @@ Textures live in `assets/praxis/textures/gui/`: `window.png`, `spruce_planks.png
 
 Which weapons receive the Combat and Archery benefits is defined by item tags, so other mods and modpacks can extend them with a datapack.
 
-| Tag | Used by | Default contents |
-|---|---|---|
-| `praxis:melee_weapons` | Combat | `#minecraft:swords`, `#minecraft:axes`, trident, mace |
+| Tag                     | Used by | Default contents                                                              |
+|-------------------------|---------|-------------------------------------------------------------------------------|
+| `praxis:melee_weapons`  | Combat  | `#minecraft:swords`, `#minecraft:axes`, trident, mace                         |
 | `praxis:ranged_weapons` | Archery | bow, crossbow (plus the `c:tools/bow` and `c:tools/crossbow` tags if present) |
 
 Weapons from other mods that use the vanilla or common tags are picked up automatically. To add one that does not, create the same file in your datapack with `"replace": false`, so it adds to the defaults instead of replacing them:
@@ -258,15 +258,15 @@ Weapons from other mods that use the vanilla or common tags are picked up automa
 
 Armor and tools can have a Tier, from I to VII. A piece without a Tier (Tier 0) is a normal Minecraft item and shows nothing extra.
 
-| Tier | Color |
-|---|---|
-| I | Gray |
-| II | Green |
-| III | Blue |
-| IV | Violet |
-| V | Gold |
-| VI | Red |
-| VII | Aqua |
+| Tier | Color  |
+|------|--------|
+| I    | Gray   |
+| II   | Green  |
+| III  | Blue   |
+| IV   | Violet |
+| V    | Gold   |
+| VI   | Red    |
+| VII  | Aqua   |
 
 - Which items can have a Tier is defined by the `praxis:tierable` item tag: swords, axes, pickaxes, shovels, hoes, armor, bow, crossbow, trident, mace, shield, fishing rod, elytra and turtle helmet. Items from other mods that use the vanilla or common tags are picked up automatically. Add more with a datapack file (`"replace": false`), as with the weapon tags.
 - A piece with a Tier shows it right below its name in the tooltip, followed by its Knowledge line (`Knowledge (current / needed)`, with a green check when it is ready to go up) and the benefits the Tier gives it, in the Tier's color. Tier VII shows a gold `Max` instead of the Knowledge. With advanced tooltips (`F3+H`) the benefit scale of the Tier is shown too. When the piece is in your own inventory and can still receive Knowledge, up to three gray hint lines follow the benefits and list the transfer shortcuts you can use (see Transferring Knowledge to gear).
@@ -277,26 +277,26 @@ Armor and tools can have a Tier, from I to VII. A piece without a Tier (Tier 0) 
 
 Pieces with Tier I to VI earn Knowledge by being used, the same way skills do. When an action also earns Knowledge for a skill (mining ores, felling logs, kills, fishing, damage taken), the piece earns the same amount and follows the same anti-farming rules (no Knowledge in creative, spawner mobs from level 4, the kill limit, and so on). The shovel, hoe, shield and elytra have their own fixed values, listed below. Swimming, Alchemy and Enchanter give no gear Knowledge. Tier 0 pieces earn nothing until they get a Tier. Pieces can also receive the player's Knowledge directly (see Transferring Knowledge to gear).
 
-| Piece | Earns Knowledge when |
-|---|---|
-| Pickaxe | Breaking ores (same amount as Mining) |
-| Axe | Breaking logs (same amount as Woodcutting) and killing hostile mobs (same amount as Combat) |
-| Shovel | Breaking blocks that need a shovel: 0.1 per block (1 every 10 blocks) |
-| Hoe | Tilling a block into farmland: 2 |
-| Sword, mace, trident | Killing a hostile mob (same amount as Combat). A thrown trident adds it to the trident itself, so it comes back with the Knowledge when picked up |
-| Bow, crossbow | Killing a hostile mob with an arrow it fired (same amount as Archery). The weapon must still be in a hand |
-| Fishing rod | Every catch (same amount as Fishing) |
-| Armor, turtle helmet | Taking damage from a hostile mob, 1 per health point lost after armor reduction, split equally between the worn pieces that can still gain Knowledge |
-| Shield | Blocking an attack from a hostile mob: 1 per point of damage blocked |
-| Elytra | Gliding: 1 every 10 seconds |
+| Piece                | Earns Knowledge when                                                                                                                                     |
+|----------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Pickaxe              | Breaking ores (same amount as Mining). With Silk Touch, instead: 0.5 per block that needs a pickaxe                                                      |
+| Axe                  | Breaking logs (same amount as Woodcutting) and killing hostile mobs (same amount as Combat)                                                              |
+| Shovel               | Breaking blocks that need a shovel: 0.5 per block (1 every 2 blocks)                                                                                     |
+| Hoe                  | Tilling a block into farmland: 2                                                                                                                         |
+| Sword, mace, trident | Killing a hostile mob (same amount as Combat). A thrown trident adds it to the trident itself, so it comes back with the Knowledge when picked up        |
+| Bow, crossbow        | Killing a hostile mob with an arrow it fired (same amount as Archery). The weapon must still be in a hand                                                |
+| Fishing rod          | Every catch (same amount as Fishing)                                                                                                                     |
+| Armor, turtle helmet | Taking damage from a hostile mob, 1 per health point lost after armor reduction. Every worn piece that can still gain Knowledge receives the full amount |
+| Shield               | Blocking an attack from a hostile mob: 1 per point of damage blocked                                                                                     |
+| Elytra               | Gliding: 1 every 10 seconds                                                                                                                              |
 
 - Mining tools and melee weapons always use the main hand. The hoe is the one used to till. Fishing rods, bows and crossbows are looked for in the main hand first and then in the off hand. The shield is the one used to block.
 - Knowledge is kept in thousandths internally, so fractions are never lost, but it is always shown as a whole number.
 - A piece stops earning Knowledge when it reaches the amount needed for its Tier. At that moment the green check appears.
 - Knowledge needed to go up from each Tier:
 
-| Tier | I | II | III | IV | V | VI |
-|---|---|---|---|---|---|---|
+| Tier             | I   | II    | III   | IV    | V     | VI    |
+|------------------|-----|-------|-------|-------|-------|-------|
 | To the next Tier | 756 | 1,392 | 2,082 | 2,915 | 3,780 | 4,775 |
 
 Going from Tier I to VII adds up to 15,700 Knowledge, close to the Knowledge of a skill at max level.
@@ -305,10 +305,10 @@ Going from Tier I to VII adds up to 15,700 Knowledge, close to the Knowledge of 
 
 The player's Knowledge can be moved into a piece with Tier I to VI, at a rate of 1 to 1. Hover the piece and press `K` (configurable in Controls, under Praxis):
 
-| Keys | Transfers |
-|---|---|
-| `K` | 100 Knowledge |
-| `Ctrl` + `K` | 10 Knowledge |
+| Keys          | Transfers                                                                              |
+|---------------|----------------------------------------------------------------------------------------|
+| `K`           | 100 Knowledge                                                                          |
+| `Ctrl` + `K`  | 10 Knowledge                                                                           |
 | `Shift` + `K` | Max: the Knowledge the piece still needs, or everything the player has if that is less |
 
 - It works in any screen that shows the inventory, such as the inventory itself, chests, barrels, crafting tables and enchanting tables. It only acts on pieces in the player's own inventory, never on the contents of a chest. Worn armor and the off hand can only be reached from the inventory screen.
@@ -324,27 +324,27 @@ The player's Knowledge can be moved into a piece with Tier I to VI, at a rate of
 
 Every Tier gives permanent benefits to the piece. Each benefit has a maximum, reached at Tier VII. The value at lower Tiers is that maximum multiplied by the scale of the Tier:
 
-| Tier | I | II | III | IV | V | VI | VII |
-|---|---|---|---|---|---|---|---|
+| Tier  | I   | II  | III | IV  | V   | VI  | VII  |
+|-------|-----|-----|-----|-----|-----|-----|------|
 | Scale | 10% | 20% | 30% | 40% | 60% | 80% | 100% |
 
-For example, a sword at Tier IV (40%) gives +20% durability, +1.2 damage, +7.2% attack speed and +0.6 blocks of reach.
+For example, a sword at Tier IV (40%) gives +20% durability, +1.2 damage, +11.2% attack speed and +0.8 blocks of reach.
 
-| Piece | Benefits at Tier VII |
-|---|---|
-| Pickaxe | Durability +50%, mining efficiency +35% |
-| Axe | Durability +50%, mining efficiency +35%, attack speed +25%, damage +3 |
-| Shovel | Durability +50%, mining efficiency +35% |
-| Hoe | Durability +50% |
-| Sword | Durability +50%, attack speed +18%, reach +1.5 blocks, damage +3 |
-| Mace | Attack speed +30%, damage +3 |
-| Trident | Durability +50%, damage +3, riptide boost +50% |
-| Bow | Durability +50%, arrow speed +25%, draw time -45% |
-| Crossbow | Durability +50%, reload time -35% |
-| Fishing rod | Durability +50%, time waiting for a bite -30% |
-| Armor and turtle helmet | Durability +50%, +1.5 armor points per piece |
-| Shield | Durability +50%, shield cooldown -50% |
-| Elytra | Durability +100% |
+| Piece                   | Benefits at Tier VII                                                  |
+|-------------------------|-----------------------------------------------------------------------|
+| Pickaxe                 | Durability +50%, mining efficiency +55%                               |
+| Axe                     | Durability +50%, mining efficiency +55%, attack speed +35%, damage +3 |
+| Shovel                  | Durability +50%, mining efficiency +55%                               |
+| Hoe                     | Durability +50%                                                       |
+| Sword                   | Durability +50%, attack speed +28%, reach +2 blocks, damage +3        |
+| Mace                    | Attack speed +30%, damage +3                                          |
+| Trident                 | Durability +50%, damage +3, riptide boost +75%                        |
+| Bow                     | Durability +50%, arrow speed +35%, draw time -75%                     |
+| Crossbow                | Durability +50%, reload time -55%                                     |
+| Fishing rod             | Durability +50%, time waiting for a bite -40%                         |
+| Armor and turtle helmet | Durability +70%, +3 armor points per piece                            |
+| Shield                  | Durability +50%, shield cooldown -70%                                 |
+| Elytra                  | Durability +100%                                                      |
 
 How each benefit works:
 
@@ -360,7 +360,7 @@ How each benefit works:
 - **Armor points:** flat points added to each worn piece. Vanilla caps the armor attribute at 30.
 - **Shield cooldown:** shortens the cooldown a shield gets when an axe disables it. The vanilla cooldown is 5 seconds.
 
-The vanilla attribute lines of the tooltip show the combined value (for example `+9.5 Armor` on a Tier VII netherite chestplate, or `11 Attack Damage` on a Tier VII netherite sword), and the benefit lines show only what the Tier adds (`+1.5 Armor`, `+3 Damage`). The reach line of vanilla is hidden, because the benefit line already shows it.
+The vanilla attribute lines of the tooltip show the combined value (for example `+11 Armor` on a Tier VII netherite chestplate, or `11 Attack Damage` on a Tier VII netherite sword), and the benefit lines show only what the Tier adds (`+3 Armor`, `+3 Damage`). The reach line of vanilla is hidden, because the benefit line already shows it.
 
 Pieces are matched to a category by their tool abilities and by the common tags `c:tools/mace`, `c:tools/trident`, `c:tools/bow`, `c:tools/crossbow`, `c:tools/fishing_rod` and `c:tools/shield`, so items from other mods that use them are picked up automatically. Armor from other mods is recognized when it can be worn in an armor slot and gives armor points.
 
@@ -392,15 +392,15 @@ Gems and scrolls are found in the loot of structure chests, and they get rarer a
 - **Gems stack up:** a chest of Tier N can give gems of Tier I up to Tier N.
 - **Scrolls do not stack up:** a chest only gives the scroll of its own Tier. Scrolls are much rarer than gems.
 
-| Tier | Gem | Scroll | Chests |
-|---|---|---|---|
-| I | 35% | 5% | Dungeons, mineshafts, villages, ruined portals, small shipwrecks and ocean ruins, trial chamber rooms |
-| II | 25% | 4% | Desert and jungle temples, pillager outposts, igloos, shipwreck treasure, big ocean ruins, buried treasure |
-| III | 16% | 3% | Strongholds, Nether fortresses, bastions, trial chamber vaults |
-| IV | 10% | 1.5% | Woodland mansions, bastion treasure rooms |
-| V | 6% | 0.75% | End cities, ominous vaults |
-| VI | 3% | 0.25% | Ancient cities |
-| VII | 1.5% | 0.1% | Ancient city ice boxes |
+| Tier | Gem   | Scroll | Chests                                                                                                     |
+|------|-------|--------|------------------------------------------------------------------------------------------------------------|
+| I    | 7%    | 4%     | Dungeons, mineshafts, villages, ruined portals, small shipwrecks and ocean ruins, trial chamber rooms      |
+| II   | 5%    | 3%     | Desert and jungle temples, pillager outposts, igloos, shipwreck treasure, big ocean ruins, buried treasure |
+| III  | 3%    | 2%     | Strongholds, Nether fortresses, bastions, trial chamber vaults                                             |
+| IV   | 1%    | 1.5%   | Woodland mansions, bastion treasure rooms                                                                  |
+| V    | 0.75% | 0.75%  | End cities, ominous vaults                                                                                 |
+| VI   | 0.50% | 0.25%  | Ancient cities                                                                                             |
+| VII  | 0.30% | 0.1%   | Ancient city ice boxes                                                                                     |
 
 - Every chest from another mod (any loot table with a `chests/` path) can give Tier I gems and scrolls.
 - The bonus chest and the jungle temple dispenser give nothing.
@@ -416,15 +416,15 @@ S X S      C = corners, T = top and bottom, S = sides, X = center
 C T C
 ```
 
-| Gem | C (corners) | T (top and bottom) | S (sides) | X (center) |
-|---|---|---|---|---|
-| Tier I | Iron ingot | Amethyst shard | Amethyst shard | Ender pearl |
-| Tier II | Emerald | Amethyst shard | Amethyst shard | Tier I gem |
-| Tier III | Prismarine shard | Nautilus shell | Lapis lazuli | Tier II gem |
-| Tier IV | Redstone block | Blaze rod | Blaze rod | Tier III gem |
-| Tier V | Echo shard | Ghast tear | Phantom membrane | Tier IV gem |
-| Tier VI | Diamond | Gold block | Ender eye | Tier V gem |
-| Tier VII | Netherite scrap | Breeze rod | Shulker shell | Tier VI gem |
+| Gem      | C (corners)      | T (top and bottom) | S (sides)        | X (center)   |
+|----------|------------------|--------------------|------------------|--------------|
+| Tier I   | Iron ingot       | Amethyst shard     | Amethyst shard   | Ender pearl  |
+| Tier II  | Emerald          | Amethyst shard     | Amethyst shard   | Tier I gem   |
+| Tier III | Prismarine shard | Nautilus shell     | Lapis lazuli     | Tier II gem  |
+| Tier IV  | Redstone block   | Blaze rod          | Blaze rod        | Tier III gem |
+| Tier V   | Echo shard       | Ghast tear         | Phantom membrane | Tier IV gem  |
+| Tier VI  | Diamond          | Gold block         | Ender eye        | Tier V gem   |
+| Tier VII | Netherite scrap  | Breeze rod         | Shulker shell    | Tier VI gem  |
 
 Each recipe is unlocked in the recipe book the first time you hold any of the items it needs. Crafting a Tier VII gem from scratch takes one of each recipe: 4 iron ingots, 4 emeralds, 8 amethyst shards, 1 ender pearl, 2 nautilus shells, 2 lapis lazuli, 4 prismarine shards, 4 redstone blocks, 4 blaze rods, 4 echo shards, 2 ghast tears, 2 phantom membranes, 2 ender eyes, 2 gold blocks, 4 diamonds, 4 netherite scrap, 2 breeze rods and 2 shulker shells. Recipes are datapack files in `data/praxis/recipe/`.
 
@@ -432,9 +432,9 @@ Each recipe is unlocked in the recipe book the first time you hold any of the it
 
 A piece that is crafted or found can come with a Tier already. The chance is rolled for each piece, from Tier VII down to Tier I, and the first Tier that comes up is used.
 
-| Tier | I | II | III | IV | V | VI | VII |
-|---|---|---|---|---|---|---|---|
-| Chance | 6% | 4% | 2% | 1% | 0.5% | 0.25% | 0.1% |
+| Tier   | I  | II | III  | IV    | V     | VI    | VII   |
+|--------|----|----|------|-------|-------|-------|-------|
+| Chance | 2% | 1% | 0.6% | 0.45% | 0.30% | 0.20% | 0.10% |
 
 About 13 of every 100 pieces get a Tier. It applies to:
 
@@ -451,29 +451,29 @@ Pieces that already have a Tier are never rolled again, and upgrading in the smi
 
 Both keys are configurable in Controls, under Praxis.
 
-| Key | Action |
-|---|---|
-| `H` | Opens the skills screen |
+| Key | Action                                                                                                                         |
+|-----|--------------------------------------------------------------------------------------------------------------------------------|
+| `H` | Opens the skills screen                                                                                                        |
 | `K` | Transfers Knowledge to the piece under the cursor, in any screen that shows the inventory (see Transferring Knowledge to gear) |
 
 ### Commands
 
 All commands start with `/praxis`. Listing is open to everyone; the rest require operator permissions (level 2).
 
-| Command | Effect |
-|---|---|
-| `/praxis skills list` | Shows every skill with its level, Knowledge and the Knowledge needed for the next level |
-| `/praxis skills <skill\|all> max [targets]` | Sets the skill to its max level |
-| `/praxis skills <skill\|all> min [targets]` | Sets the skill to level 0, keeping accumulated fractions of knowledge |
-| `/praxis skills <skill\|all> reset [targets]` | Clears the skill completely |
-| `/praxis skills <skill\|all> set <level> [targets]` | Sets the skill to a level |
-| `/praxis skills <skill\|all> addKnowledge <amount> [targets]` | Adds Knowledge (a negative amount removes it) |
-| `/praxis knowledge set <value> [targets]` | Sets the player's Knowledge. Decimals are allowed (for example `0.5`) |
-| `/praxis knowledge add <value> [targets]` | Adds Knowledge to the player (a negative value removes it) |
-| `/praxis knowledge reset [targets]` | Sets the player's Knowledge to 0 |
-| `/praxis tier set <0-7>` | Sets the Tier of the item in your main hand (0 removes it and its Knowledge) |
-| `/praxis tier knowledge set <amount>` | Sets the Knowledge of the item in your main hand, up to what its Tier needs |
-| `/praxis tier knowledge add <amount>` | Adds Knowledge to the item in your main hand, up to what its Tier needs |
+| Command                                                       | Effect                                                                                  |
+|---------------------------------------------------------------|-----------------------------------------------------------------------------------------|
+| `/praxis skills list`                                         | Shows every skill with its level, Knowledge and the Knowledge needed for the next level |
+| `/praxis skills <skill\|all> max [targets]`                   | Sets the skill to its max level                                                         |
+| `/praxis skills <skill\|all> min [targets]`                   | Sets the skill to level 0, keeping accumulated fractions of knowledge                   |
+| `/praxis skills <skill\|all> reset [targets]`                 | Clears the skill completely                                                             |
+| `/praxis skills <skill\|all> set <level> [targets]`           | Sets the skill to a level                                                               |
+| `/praxis skills <skill\|all> addKnowledge <amount> [targets]` | Adds Knowledge (a negative amount removes it)                                           |
+| `/praxis knowledge set <value> [targets]`                     | Sets the player's Knowledge. Decimals are allowed (for example `0.5`)                   |
+| `/praxis knowledge add <value> [targets]`                     | Adds Knowledge to the player (a negative value removes it)                              |
+| `/praxis knowledge reset [targets]`                           | Sets the player's Knowledge to 0                                                        |
+| `/praxis tier set <0-7>`                                      | Sets the Tier of the item in your main hand (0 removes it and its Knowledge)            |
+| `/praxis tier knowledge set <amount>`                         | Sets the Knowledge of the item in your main hand, up to what its Tier needs             |
+| `/praxis tier knowledge add <amount>`                         | Adds Knowledge to the item in your main hand, up to what its Tier needs                 |
 
 `<skill>` is the skill name (for example `mining`) or `all`. `[targets]` is an optional player selector; without it, the command applies to the player running it.
 
@@ -495,8 +495,8 @@ data/praxis/praxis/skill_definition/<skill>.json
   "buffs": [
     {
       "buff": "praxis:mining_speed",
-      "values": [0.01, 0.02, 0.04, 0.06, 0.08, 0.10, 0.12, 0.15, 0.20, 0.25],
-      "extra_per_level": 0.03,
+      "values": [0.02, 0.04, 0.07, 0.11, 0.14, 0.18, 0.22, 0.27, 0.36, 0.45],
+      "extra_per_level": 0.025,
       "cap": 0.75
     }
   ]
@@ -530,7 +530,7 @@ data/praxis/praxis/tier_definition/tier_<1-7>.json
 {
   "knowledge_required": 756,
   "upgrade_cost": 2,
-  "initial_chance": 0.06
+  "initial_chance": 0.02
 }
 ```
 

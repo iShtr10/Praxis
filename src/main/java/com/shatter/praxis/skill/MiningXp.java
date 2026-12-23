@@ -9,18 +9,18 @@ import java.util.Map;
 
 public final class MiningXp {
 
-    private static final long DEFAULT_ORE_XP = 8;
+    private static final long DEFAULT_ORE_XP = 4;
 
     private static final Map<TagKey<Block>, Long> ORE_XP = Map.ofEntries(
-            Map.entry(Tags.Blocks.ORES_COAL, 5L),
-            Map.entry(Tags.Blocks.ORES_COPPER, 6L),
-            Map.entry(Tags.Blocks.ORES_IRON, 10L),
-            Map.entry(Tags.Blocks.ORES_QUARTZ, 10L),
-            Map.entry(Tags.Blocks.ORES_LAPIS, 12L),
-            Map.entry(Tags.Blocks.ORES_REDSTONE, 12L),
-            Map.entry(Tags.Blocks.ORES_GOLD, 20L),
-            Map.entry(Tags.Blocks.ORES_DIAMOND, 40L),
-            Map.entry(Tags.Blocks.ORES_EMERALD, 40L)
+            Map.entry(Tags.Blocks.ORES_COAL, 2L),
+            Map.entry(Tags.Blocks.ORES_COPPER, 3L),
+            Map.entry(Tags.Blocks.ORES_IRON, 4L),
+            Map.entry(Tags.Blocks.ORES_QUARTZ, 2L),
+            Map.entry(Tags.Blocks.ORES_LAPIS, 8L),
+            Map.entry(Tags.Blocks.ORES_REDSTONE, 4L),
+            Map.entry(Tags.Blocks.ORES_GOLD, 8L),
+            Map.entry(Tags.Blocks.ORES_DIAMOND, 10L),
+            Map.entry(Tags.Blocks.ORES_EMERALD, 20L)
     );
 
     private MiningXp() {}

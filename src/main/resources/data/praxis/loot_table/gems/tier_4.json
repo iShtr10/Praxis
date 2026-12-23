@@ -8,7 +8,7 @@
           "name": "praxis:tier_gem_4",
           "condition": {
             "type": "minecraft:random_chance",
-            "chance": 0.09
+            "chance": 0.01
           }
         }
       ]

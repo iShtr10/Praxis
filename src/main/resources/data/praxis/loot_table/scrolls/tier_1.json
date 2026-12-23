@@ -8,7 +8,7 @@
           "name": "praxis:tier_scroll_1",
           "condition": {
             "type": "minecraft:random_chance",
-            "chance": 0.05
+            "chance": 0.04
           }
         }
       ]

@@ -38,7 +38,7 @@ public class BlockBreakXpHandler {
         ItemStack tool = player.getMainHandItem();
         BlockState state = event.getState();
 
-        //Pico en mano y bloque minable con pico
+        //Pico en mano y bloque minable con pico (sin Silk Touch)
         if (tool.canPerformAction(ItemAbilities.PICKAXE_DIG)
                 && !hasSilkTouch(player, tool)
                 && event.getLevel() instanceof ServerLevel level) {
@@ -48,6 +48,13 @@ public class BlockBreakXpHandler {
                 SkillManager.awardXp(player, PraxisSkills.MINING.get(), xp);
                 ItemKnowledge.awardXp(player, tool, xp);
             }
+        }
+
+        // ïco en mano y bloque mineable con pico (con Silk Touch)
+        if (tool.canPerformAction(ItemAbilities.PICKAXE_DIG)
+                && state.is(BlockTags.MINEABLE_WITH_PICKAXE)
+                && hasSilkTouch(player, tool)) {
+            ItemKnowledge.awardMilli(player, tool, ItemKnowledgeXp.SILK_PICKAXE_MILLI);
         }
 
         // Hacha en mano y bloque que se pueda talar
