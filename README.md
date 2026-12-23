@@ -36,7 +36,7 @@ Coming soon.
 
 ### Skills
 
-Nine skills are registered: Mining, Woodcutting, Farming, Combat, Fishing, Exploration, Protection, Archery and Vitality.
+Twelve skills are registered: Mining, Woodcutting, Farming, Combat, Fishing, Exploration, Protection, Archery, Vitality, Swimming, Alchemy and Enchanter.
 
 - Knowledge is stored per player, persists through death and is synced to the client.
 - Levels are computed from total Knowledge, so changing a curve never leaves saved worlds inconsistent.
@@ -85,7 +85,7 @@ Nine skills are registered: Mining, Woodcutting, Farming, Combat, Fishing, Explo
 
 - Discovering a biome for the first time grants Knowledge: 50% more in the Nether and double in the End. Biomes from other mods count too.
 - Cave biomes (lush caves, dripstone caves and the deep dark) count like any other biome.
-- Every 100 m traveled grants Knowledge, counting walking, sneaking & sprinting. Walking in water, swimming, horses, boats, minecarts & elytra do not count.
+- Every 100 m traveled grants Knowledge, counting walking, sneaking & sprinting. Walking in water, swimming, horses, boats, minecarts & elytra do not count (water and boats count for Swimming).
 - Counted speed is capped, so fast vehicles do not out-earn sprinting.
 - Distance traveled before the mod was installed is not counted.
 
@@ -96,6 +96,44 @@ Nine skills are registered: Mining, Woodcutting, Farming, Combat, Fishing, Explo
 - Does not count: Regeneration potions on their own, the beacon, instant health potions, magic from other mods and the passive regeneration of Peaceful difficulty.
 - Only health actually recovered counts, so there is no Knowledge at full health.
 - A mixin on `FoodData` is used to tell saturation healing apart from other sources.
+
+**Swimming**
+
+- Every 50 m traveled in water grants 2 Knowledge.
+- Counts swimming, walking in water, walking under water and traveling by boat, including boats on ice.
+- The unfinished part of the 50 m is kept, also through death.
+- The counted distance is capped at 80 m per second, only as a guard against sudden jumps.
+
+**Alchemy**
+
+- Drinking a potion grants Knowledge. Each effect of the potion is worth a base value by its level, multiplied by a bonus for its duration, and all effects are added up.
+
+| Effect level | I | II | III | IV | V | VI | VII or higher |
+|---|---|---|---|---|---|---|---|
+| Base Knowledge | 10 | 12 | 15 | 20 | 30 | 45 | 70 |
+
+| Duration, up to | Multiplier |
+|---|---|
+| 1:00 (and instant effects) | ×1 |
+| 2:00 | ×1.25 |
+| 3:00 | ×1.5 |
+| 5:00 | ×1.75 |
+| 8:00 | ×2 |
+| 15:00 | ×2.5 |
+| 30:00 | ×3 |
+| 45:00 | ×3.5 |
+| 1:00:00 | ×4 |
+| Longer or infinite | ×5 |
+
+- For example, a Swiftness potion (3:00) gives 15, its extended version (8:00) 20 and Swiftness II (1:30) 15.
+- Ominous bottles count too: Bad Omen lasts 1:40:00, so they give from 50 (level I) to 150 (level V).
+- Potions without effects (water, awkward, mundane and thick), splash and lingering potions, milk and honey give nothing.
+
+**Enchanter**
+
+- Enchanting an item or a book in the enchanting table grants 2.5 Knowledge per level required by the chosen slot: a level 30 enchantment gives 75.
+- The required level is the number shown on the slot, not the levels consumed.
+- The anvil, commands and books bought from villagers do not count.
 
 ### Level benefits
 
@@ -112,6 +150,9 @@ Every level of a skill grants a permanent benefit. Benefits are applied when the
 | Exploration | Movement speed | +15% | +1% per level, capped at +40% |
 | Fishing | Luck, as in Luck of the Sea but applied to the player | +4.5 Luck | +0.3 Luck per level, capped at +9 |
 | Vitality | Extra max health and extra health from saturation and food regeneration | +5 hearts, +20% | regeneration +1% per level, capped at +40%; +1 heart on each odd level, capped at +10 hearts |
+| Swimming | Swim speed | +35% | +2% per level, capped at +80% |
+| Alchemy | Brewing speed of nearby brewing stands | +25% | +2% per level, capped at +60% |
+| Enchanter | Enchanting power and extra enchantments | +30% power, +2 enchantments | +2% power per level, capped at +75% |
 
 The exact value for each level is set in the skill's data file (see Configuration). The "past level 10" column only applies if a datapack raises `max_level` above the number of values listed.
 
@@ -147,6 +188,24 @@ The exact value for each level is set in the skill's data file (see Configuratio
 - The extra health from the bonus does not grant extra Knowledge.
 - If the level goes down (for example with a command), the hearts are recalculated and current health is trimmed to the new maximum.
 - The regeneration bonus does not apply in creative or spectator mode.
+
+**Swimming**
+
+- Raises the NeoForge `swim_speed` attribute. It works alongside Depth Strider and Dolphin's Grace.
+
+**Alchemy**
+
+- Applies to brewing stands within 7 blocks of the player. With several players nearby, only the highest bonus is used; they do not add up. Spectators are ignored.
+- At +25% a brew takes 16 seconds instead of 20. Fuel use does not change.
+- A brewing stand that is receiving the bonus gives off red particles while it brews.
+
+**Enchanter**
+
+- Enchanting power multiplies the level of the chosen slot before the enchantments are rolled. The cost shown by the table and the Knowledge earned do not change.
+- With the bonus, an enchantment whose power range has been exceeded stays available at its highest level instead of disappearing.
+- Extra enchantments: one at level 6 and a second one at level 10. They are compatible with the ones already rolled and follow the power of the roll. An item with no compatible enchantment left gets none.
+- Books can receive any enchantment as an extra, except curses and treasure enchantments. Other items receive only enchantments the table can give them.
+- Only the enchanting table is affected.
 
 ### Player Knowledge
 
@@ -216,7 +275,7 @@ Armor and tools can have a Tier, from I to VII. A piece without a Tier (Tier 0) 
 
 ### Gear Knowledge
 
-Pieces with Tier I to VI earn Knowledge by being used, the same way skills do. When an action also earns Knowledge for a skill (mining ores, felling logs, kills, fishing, damage taken), the piece earns the same amount and follows the same anti-farming rules (no Knowledge in creative, spawner mobs from level 4, the kill limit, and so on). The shovel, hoe, shield and elytra have their own fixed values, listed below. Tier 0 pieces earn nothing until they get a Tier. Pieces can also receive the player's Knowledge directly (see Transferring Knowledge to gear).
+Pieces with Tier I to VI earn Knowledge by being used, the same way skills do. When an action also earns Knowledge for a skill (mining ores, felling logs, kills, fishing, damage taken), the piece earns the same amount and follows the same anti-farming rules (no Knowledge in creative, spawner mobs from level 4, the kill limit, and so on). The shovel, hoe, shield and elytra have their own fixed values, listed below. Swimming, Alchemy and Enchanter give no gear Knowledge. Tier 0 pieces earn nothing until they get a Tier. Pieces can also receive the player's Knowledge directly (see Transferring Knowledge to gear).
 
 | Piece | Earns Knowledge when |
 |---|---|
@@ -451,7 +510,7 @@ All skills ship with base 100 and exponent 2.2 (about 15,850 Knowledge for the m
 Each entry in `buffs` is one level benefit:
 
 - `buff`: the id of the benefit.
-- `values`: the value at each level, starting at level 1. Percentages are fractions (`0.25` is 25%).
+- `values`: the value at each level, starting at level 1. Percentages are fractions (`0.25` is 25%); counts, such as `praxis:extra_enchantments`, are whole numbers.
 - `extra_per_level` (optional): added for every level past the end of `values`. Without it, the last value is kept.
 - `cap` (optional): the maximum value the benefit can reach.
 
@@ -526,6 +585,8 @@ Two loot conditions are added: `praxis:chest_table` (any chest loot table) and `
 ## Extending Praxis
 
 Praxis can be extended without writing code through datapacks (skill and Tier definitions, loot modifiers and recipes) and item tags (`praxis:tierable`, `praxis:melee_weapons`, `praxis:ranged_weapons` and `c:ores`). Addons written as separate mods are allowed by the license (see License). The code of Praxis is not a documented API yet and may change between versions.
+
+Compatibility note: while a player has the Enchanter power benefit, the enchanting table uses Praxis's own copy of the vanilla enchantment selection, so changes another mod makes to that selection do not apply to that player.
 
 ## Languages
 
