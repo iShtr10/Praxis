@@ -50,4 +50,11 @@ public class PraxisAttachments {
                             .copyOnDeath()
                             .sync(PlayerKnowledge.STREAM_CODEC)
                             .build());
+
+    public static final Supplier<AttachmentType<SwimmingData>> SWIMMING_DATA =
+            ATTACHMENTS.register("swimming_data", () ->
+                    AttachmentType.builder(() -> new SwimmingData())
+                            .serialize(MapCodec.assumeMapUnsafe(SwimmingData.CODEC))
+                            .copyOnDeath()
+                            .build());
 }

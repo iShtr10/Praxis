@@ -8,6 +8,9 @@
   "skill.praxis.protection": "Proteção",
   "skill.praxis.archery": "Tiro com arco",
   "skill.praxis.vitality": "Vitalidade",
+  "skill.praxis.swimming": "Natação",
+  "skill.praxis.alchemy": "Alquimia",
+  "skill.praxis.enchanter": "Encantador",
 
   "skill.praxis.max_level": "Nível máximo",
   "message.praxis.level_up": "%1$s | Subida de nível! | Nível: %2$s",
@@ -30,7 +33,7 @@
   "gui.praxis.knowledge.info.3": "ou em uma peça com Tier ao pressionar %s",
   "gui.praxis.knowledge.info.4": "sobre ela no inventário.",
 
-  "key.categories.praxis.main": "Praxis",
+  "key.category.praxis.main": "Praxis",
   "key.praxis.open_skills": "Abrir habilidades",
   "key.praxis.transfer_knowledge": "Transferir conhecimento para a peça",
 
@@ -47,6 +50,10 @@
   "buff.praxis.armor_penetration": "%s Penetração",
   "buff.praxis.extra_health": "%s Corações extras",
   "buff.praxis.health_regen": "%s Regen.",
+  "buff.praxis.swim_speed": "%s Vel. de nado",
+  "buff.praxis.brewing_speed": "%s Vel. de poções",
+  "buff.praxis.enchanting_power": "%s Poder de encant.",
+  "buff.praxis.extra_enchantments": "%s Encant. extra",
 
   "gui.praxis.skills.info_title": "Como ganhar conhecimento",
 
@@ -88,6 +95,18 @@
   "skill.praxis.vitality.info.2": "Maçãs douradas e comida de mods",
   "skill.praxis.vitality.info.3": "com Regeneração também contam.",
   "skill.praxis.vitality.info.4": "2 de conhecimento por ponto de vida.",
+
+  "skill.praxis.swimming.info.1": "Percorra a água: nadando,",
+  "skill.praxis.swimming.info.2": "andando nela ou de barco.",
+  "skill.praxis.swimming.info.3": "2 de conhecimento a cada 50 m.",
+
+  "skill.praxis.alchemy.info.1": "Beba poções.",
+  "skill.praxis.alchemy.info.2": "Níveis altos dão mais.",
+  "skill.praxis.alchemy.info.3": "Água engarrafada não conta.",
+
+  "skill.praxis.enchanter.info.1": "Encante itens na mesa.",
+  "skill.praxis.enchanter.info.2": "O conhecimento é 2,5 vezes o",
+  "skill.praxis.enchanter.info.3": "nível exigido pelo encantamento.",
 
   "tooltip.praxis.tier": "Tier %s",
   "tooltip.praxis.tier_knowledge": "Conhecimiento: %1$s / %2$s",
