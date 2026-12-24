@@ -1,0 +1,10 @@
+{
+  "display": {
+    "icon": { "id": "minecraft:book" },
+    "title": { "text": "Praxis" },
+    "description": { "translate": "advancement.praxis.starting_to_know.description" },
+    "background": "praxis:gui/spruce_planks",
+    "frame": "task"
+  },
+  "criteria": { "done": { "trigger": "minecraft:impossible" } }
+}

@@ -138,5 +138,16 @@
 
   "item.praxis.tier_gem": "%s Gem",
   "item.praxis.tier_scroll": "%s Scroll",
-  "itemGroup.praxis": "Praxis"
+  "itemGroup.praxis": "Praxis",
+
+  "advancement.praxis.starting_to_know.description": "Get a gem in your inventory",
+  "advancement.praxis.tiering.description": "Apply a Tier I gem to an item",
+  "advancement.praxis.doomscrolling.description": "Upgrade an item to any Tier using a scroll",
+  "advancement.praxis.tier_maxxing.description": "Get the Knowledge needed to upgrade an item's Tier",
+  "advancement.praxis.the_end.description": "Get the maximum Tier on an item",
+  "advancement.praxis.ready_to_fight.description": "Equip armor with any Tier on every piece",
+  "advancement.praxis.ball_knowledge.description": "Transfer Knowledge to an item with a Tier",
+  "advancement.praxis.skilled_player.description": "Unlock your first skill",
+  "advancement.praxis.completed_but_not_maxed.description": "Unlock all the skills available in the mod",
+  "advancement.praxis.the_man.description": "Raise all skills to the maximum level"
 }

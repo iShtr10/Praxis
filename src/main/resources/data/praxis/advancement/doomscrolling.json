@@ -1,0 +1,10 @@
+{
+  "parent": "praxis:starting_to_know",
+  "display": {
+    "icon": { "id": "praxis:tier_scroll_1" },
+    "title": { "text": "¡DoomSCROLLing!" },
+    "description": { "translate": "advancement.praxis.doomscrolling.description" },
+    "frame": "task"
+  },
+  "criteria": { "done": { "trigger": "minecraft:impossible" } }
+}

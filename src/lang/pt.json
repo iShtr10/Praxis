@@ -138,5 +138,16 @@
 
   "item.praxis.tier_gem": "Gema de %s",
   "item.praxis.tier_scroll": "Pergaminho de %s",
-  "itemGroup.praxis": "Praxis"
+  "itemGroup.praxis": "Praxis",
+
+  "advancement.praxis.starting_to_know.description": "Obtenha uma gema no seu inventário",
+  "advancement.praxis.tiering.description": "Aplique uma gema Tier I a um item",
+  "advancement.praxis.doomscrolling.description": "Suba um item para qualquer Tier usando um pergaminho",
+  "advancement.praxis.tier_maxxing.description": "Obtenha o Conhecimento necessário para subir o Tier de um item",
+  "advancement.praxis.the_end.description": "Obtenha o Tier máximo em um item",
+  "advancement.praxis.ready_to_fight.description": "Equipe uma armadura com qualquer Tier em todas as peças",
+  "advancement.praxis.ball_knowledge.description": "Transfira Conhecimento para um item com Tier",
+  "advancement.praxis.skilled_player.description": "Desbloqueie sua primeira habilidade",
+  "advancement.praxis.completed_but_not_maxed.description": "Desbloqueie todas as habilidades disponíveis do mod",
+  "advancement.praxis.the_man.description": "Suba todas as habilidades ao nível máximo"
 }

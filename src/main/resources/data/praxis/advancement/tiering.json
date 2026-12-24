@@ -1,0 +1,10 @@
+{
+  "parent": "praxis:starting_to_know",
+  "display": {
+    "icon": { "id": "praxis:tier_gem_1" },
+    "title": { "text": "Tiering" },
+    "description": { "translate": "advancement.praxis.tiering.description" },
+    "frame": "task"
+  },
+  "criteria": { "done": { "trigger": "minecraft:impossible" } }
+}

@@ -1,0 +1,10 @@
+{
+  "parent": "praxis:tiering",
+  "display": {
+    "icon": { "id": "minecraft:experience_bottle" },
+    "title": { "text": "Ball Knowledge" },
+    "description": { "translate": "advancement.praxis.ball_knowledge.description" },
+    "frame": "task"
+  },
+  "criteria": { "done": { "trigger": "minecraft:impossible" } }
+}

@@ -1,0 +1,10 @@
+{
+  "parent": "praxis:skilled_player",
+  "display": {
+    "icon": { "id": "minecraft:enchanted_book" },
+    "title": { "text": "Completed but not Maxed" },
+    "description": { "translate": "advancement.praxis.completed_but_not_maxed.description" },
+    "frame": "task"
+  },
+  "criteria": { "done": { "trigger": "minecraft:impossible" } }
+}

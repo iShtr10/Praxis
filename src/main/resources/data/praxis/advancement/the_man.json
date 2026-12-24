@@ -1,0 +1,10 @@
+{
+  "parent": "praxis:completed_but_not_maxed",
+  "display": {
+    "icon": { "id": "minecraft:player_head" },
+    "title": { "text": "¡The MAN!" },
+    "description": { "translate": "advancement.praxis.the_man.description" },
+    "frame": "challenge"
+  },
+  "criteria": { "done": { "trigger": "minecraft:impossible" } }
+}

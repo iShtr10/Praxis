@@ -138,5 +138,16 @@
 
   "item.praxis.tier_gem": "Gemme de %s",
   "item.praxis.tier_scroll": "Parchemin de %s",
-  "itemGroup.praxis": "Praxis"
+  "itemGroup.praxis": "Praxis",
+
+  "advancement.praxis.starting_to_know.description": "Obtenez une gemme dans votre inventaire",
+  "advancement.praxis.tiering.description": "Appliquez une gemme Tier I à un objet",
+  "advancement.praxis.doomscrolling.description": "Montez un objet à n'importe quel Tier avec un parchemin",
+  "advancement.praxis.tier_maxxing.description": "Obtenez la Connaissance nécessaire pour monter un objet de Tier",
+  "advancement.praxis.the_end.description": "Obtenez le Tier maximal sur un objet",
+  "advancement.praxis.ready_to_fight.description": "Équipez une armure avec un Tier sur toutes les pièces",
+  "advancement.praxis.ball_knowledge.description": "Transférez de la Connaissance à un objet avec un Tier",
+  "advancement.praxis.skilled_player.description": "Débloquez votre première compétence",
+  "advancement.praxis.completed_but_not_maxed.description": "Débloquez toutes les compétences disponibles du mod",
+  "advancement.praxis.the_man.description": "Montez toutes les compétences au niveau maximal"
 }

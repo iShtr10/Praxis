@@ -1,0 +1,10 @@
+{
+  "parent": "praxis:tiering",
+  "display": {
+    "icon": { "id": "minecraft:diamond_chestplate" },
+    "title": { "text": "Ready to Fight" },
+    "description": { "translate": "advancement.praxis.ready_to_fight.description" },
+    "frame": "task"
+  },
+  "criteria": { "done": { "trigger": "minecraft:impossible" } }
+}

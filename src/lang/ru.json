@@ -138,5 +138,16 @@
 
   "item.praxis.tier_gem": "Самоцвет %s",
   "item.praxis.tier_scroll": "Свиток %s",
-  "itemGroup.praxis": "Praxis"
+  "itemGroup.praxis": "Praxis",
+
+  "advancement.praxis.starting_to_know.description": "Получите самоцвет в инвентарь",
+  "advancement.praxis.tiering.description": "Примените самоцвет Tier I к предмету",
+  "advancement.praxis.doomscrolling.description": "Повысьте предмет до любого Tier с помощью свитка",
+  "advancement.praxis.tier_maxxing.description": "Получите Знания, нужные для повышения Tier предмета",
+  "advancement.praxis.the_end.description": "Получите максимальный Tier на предмете",
+  "advancement.praxis.ready_to_fight.description": "Наденьте броню с любым Tier на всех частях",
+  "advancement.praxis.ball_knowledge.description": "Передайте Знания предмету с Tier",
+  "advancement.praxis.skilled_player.description": "Откройте свой первый навык",
+  "advancement.praxis.completed_but_not_maxed.description": "Откройте все доступные навыки мода",
+  "advancement.praxis.the_man.description": "Повысьте все навыки до максимального уровня"
 }

@@ -1,0 +1,10 @@
+{
+  "parent": "praxis:tiering",
+  "display": {
+    "icon": { "id": "minecraft:paper" },
+    "title": { "text": "Tier-Maxxing" },
+    "description": { "translate": "advancement.praxis.tier_maxxing.description" },
+    "frame": "task"
+  },
+  "criteria": { "done": { "trigger": "minecraft:impossible" } }
+}
