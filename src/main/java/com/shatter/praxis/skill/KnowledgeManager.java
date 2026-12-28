@@ -105,6 +105,7 @@ public final class KnowledgeManager {
         addMilli(player, -whole * PlayerKnowledge.UNITS_PER_KNOWLEDGE);
         ItemKnowledge.addMilli(access, stack, whole * ItemKnowledge.UNITS_PER_KNOWLEDGE);
         PraxisAdvancements.checkItemKnowledge(player, stack);
+        PraxisAdvancements.award(player, PraxisAdvancements.BALL_KNOWLEDGE);
 
         return ItemTransferResult.APPLIED;
     }

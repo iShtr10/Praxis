@@ -1,5 +1,6 @@
 package com.shatter.praxis.skill;
 
+import com.shatter.praxis.advancement.PraxisAdvancements;
 import com.shatter.praxis.registry.PraxisAttachments;
 import com.shatter.praxis.registry.PraxisRegistries;
 import com.shatter.praxis.buff.BuffManager;
@@ -50,6 +51,7 @@ public class SkillManager {
         long newXp = Math.max(0L, Math.min(oldXp + amount, def.maxXp()));
         skills.setXp(skill, newXp);
         player.setData(PraxisAttachments.PLAYER_SKILLS, skills);
+        PraxisAdvancements.checkSkills(player, def, oldXp, newXp);
 
         int oldLevel = def.levelForXp(oldXp);
         int newLevel = def.levelForXp(newXp);
@@ -100,6 +102,7 @@ public class SkillManager {
         long newXp = Math.max(0L, Math.min(xp, def.maxXp()));
         skills.setXp(skill, newXp);
         player.setData(PraxisAttachments.PLAYER_SKILLS, skills);
+        PraxisAdvancements.checkSkills(player, def, oldXp, newXp);
 
         /*
          * Recalcula los buffos al usar el comando setLevel, setMax & resetSkill.
