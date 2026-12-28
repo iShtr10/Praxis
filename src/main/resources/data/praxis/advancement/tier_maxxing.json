@@ -1,7 +1,12 @@
 {
   "parent": "praxis:tiering",
   "display": {
-    "icon": { "id": "minecraft:paper" },
+    "icon": {
+      "id": "minecraft:paper",
+      "components": {
+        "minecraft:item_model": "praxis:achievement_100"
+      }
+    },
     "title": { "text": "Tier-Maxxing" },
     "description": { "translate": "advancement.praxis.tier_maxxing.description" },
     "frame": "task"

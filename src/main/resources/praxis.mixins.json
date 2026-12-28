@@ -14,7 +14,8 @@
     "BrewingStandBlockEntityMixin"
   ],
   "client": [
-    "InventoryScreenMixin"
+    "InventoryScreenMixin",
+    "DisplayInfoMixin"
   ],
   "injectors": {
     "defaultRequire": 1

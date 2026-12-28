@@ -26,5 +26,10 @@ public final class PraxisNetwork {
                 TransferItemKnowledgePayload.TYPE,
                 TransferItemKnowledgePayload.STREAM_CODEC,
                 ServerPayloadHandler::handleTransferItemKnowledge);
+
+        registrar.playToClient(
+                AchievementLogoPayload.TYPE,
+                AchievementLogoPayload.STREAM_CODEC,
+                ClientPayloadHandler::handleAchievementLogos);
     }
 }
