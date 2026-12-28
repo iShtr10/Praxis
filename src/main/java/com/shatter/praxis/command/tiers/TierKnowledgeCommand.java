@@ -4,6 +4,7 @@ import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.builder.ArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
+import com.shatter.praxis.advancement.PraxisAdvancements;
 import com.shatter.praxis.tier.ItemKnowledge;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
@@ -53,6 +54,7 @@ public final class TierKnowledgeCommand {
         long base = additive ? ItemKnowledge.getMilli(held) : 0L;
         ItemKnowledge.setMilli(access, held,
                 base + (long) amount * ItemKnowledge.UNITS_PER_KNOWLEDGE);
+        PraxisAdvancements.checkItemKnowledge(player, held);
 
         long current = ItemKnowledge.getWhole(held);
         source.sendSuccess(() -> Component.literal("Knowledge: " + current + " / " + required), true);

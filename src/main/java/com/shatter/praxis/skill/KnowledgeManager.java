@@ -1,5 +1,6 @@
 package com.shatter.praxis.skill;
 
+import com.shatter.praxis.advancement.PraxisAdvancements;
 import com.shatter.praxis.network.PlayerSounds;
 import com.shatter.praxis.registry.PraxisAttachments;
 import com.shatter.praxis.tier.ItemKnowledge;
@@ -103,6 +104,7 @@ public final class KnowledgeManager {
 
         addMilli(player, -whole * PlayerKnowledge.UNITS_PER_KNOWLEDGE);
         ItemKnowledge.addMilli(access, stack, whole * ItemKnowledge.UNITS_PER_KNOWLEDGE);
+        PraxisAdvancements.checkItemKnowledge(player, stack);
 
         return ItemTransferResult.APPLIED;
     }

@@ -1,5 +1,6 @@
 package com.shatter.praxis.tier;
 
+import com.shatter.praxis.advancement.PraxisAdvancements;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -41,6 +42,7 @@ public final class ArmorKnowledge {
 
         for (ItemStack piece : elegible) {
             ItemKnowledge.addMilli(access, piece, milli);
+            PraxisAdvancements.checkItemKnowledge(player, piece);
         }
     }
 }

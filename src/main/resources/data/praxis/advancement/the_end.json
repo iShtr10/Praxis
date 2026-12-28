@@ -6,5 +6,10 @@
     "description": { "translate": "advancement.praxis.the_end.description" },
     "frame": "challenge"
   },
-  "criteria": { "done": { "trigger": "minecraft:impossible" } }
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": { "items": [ { "components": { "praxis:tier": 7 } } ] }
+    }
+  }
 }

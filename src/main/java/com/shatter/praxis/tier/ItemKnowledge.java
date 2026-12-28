@@ -1,5 +1,6 @@
 package com.shatter.praxis.tier;
 
+import com.shatter.praxis.advancement.PraxisAdvancements;
 import com.shatter.praxis.registry.PraxisDataComponents;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.world.item.ItemStack;
@@ -56,7 +57,10 @@ public final class ItemKnowledge {
         if (player.isCreative() || stack.isEmpty()) {
             return;
         }
-        addMilli(player.level().registryAccess(), stack, milli);
+
+        if (addMilli(player.level().registryAccess(), stack, milli) > 0) {
+            PraxisAdvancements.checkItemKnowledge(player, stack);
+        }
     }
 
     public static void awardXp(ServerPlayer player, ItemStack stack, long xp) {
